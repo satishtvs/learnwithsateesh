@@ -364,3 +364,36 @@ async def test_like_rows_cascade_with_user_unique(client):
     await client.post(f"/api/parts/{pid}/like")
     async with async_session_maker() as s:
         assert len((await s.execute(select(PartLike))).scalars().all()) == 1
+
+
+async def test_youtube_stats_use_analytics_sign_in_without_api_key(monkeypatch):
+    """No API key but the YouTube Analytics sign-in is set: the stats calls use its bearer token and channels mine=true."""
+    from app import yt_analytics
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "youtube_api_key", "")
+    monkeypatch.setattr(settings, "yt_analytics_client_id", "cid")
+    monkeypatch.setattr(settings, "yt_analytics_client_secret", "csecret")
+    monkeypatch.setattr(settings, "yt_analytics_refresh_token", "rtoken")
+    assert youtube_stats.configured()
+
+    async def fake_token(client):
+        return "access-123"
+
+    monkeypatch.setattr(yt_analytics, "_token", fake_token)
+    seen = {}
+
+    class Resp:
+        status_code = 200
+
+        def json(self):
+            return {"items": []}
+
+    class Client:
+        async def get(self, url, params=None, headers=None):
+            seen.update(url=url, params=params, headers=headers)
+            return Resp()
+
+    await youtube_stats._get(Client(), "channels", part="statistics", mine="true")
+    assert seen["headers"] == {"Authorization": "Bearer access-123"}
+    assert "key" not in seen["params"] and seen["params"]["mine"] == "true"

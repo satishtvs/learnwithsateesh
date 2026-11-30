@@ -171,7 +171,7 @@ function YouTubeBody({ d }: { d: GrowthYouTube }) {
   if (!d.configured) {
     return (
       <div className="note small">
-        <strong>Not configured.</strong> Set <code>YOUTUBE_API_KEY</code> on the server (a public YouTube Data API key; no sign-in needed) and
+        <strong>Not configured.</strong> Connect the YouTube Analytics sign-in (or set <code>YOUTUBE_API_KEY</code>) on the server and
         restart the backend. Subscribers, views, likes and comments per video then appear here.
       </div>
     )

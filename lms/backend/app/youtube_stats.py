@@ -28,7 +28,14 @@ class YouTubeError(RuntimeError):
 
 
 def configured() -> bool:
-    return bool(settings.youtube_api_key)
+    """An API key, or else the owner's YouTube Analytics sign-in (its youtube.readonly scope covers these calls)."""
+    return bool(settings.youtube_api_key) or _oauth()
+
+
+def _oauth() -> bool:
+    from app import yt_analytics
+
+    return not settings.youtube_api_key and yt_analytics.configured()
 
 
 def _aware(dt: datetime | None) -> datetime | None:
@@ -36,8 +43,18 @@ def _aware(dt: datetime | None) -> datetime | None:
 
 
 async def _get(client: httpx.AsyncClient, path: str, **params) -> dict:
+    headers = {}
+    if _oauth():
+        from app import yt_analytics
+
+        try:
+            headers["Authorization"] = f"Bearer {await yt_analytics._token(client)}"
+        except (yt_analytics.AnalyticsError, yt_analytics.NeedsReconnect) as exc:  # messages never hold secrets
+            raise YouTubeError(f"YouTube sign-in failed: {exc}") from None
+    else:
+        params = {**params, "key": settings.youtube_api_key}
     try:
-        resp = await client.get(f"{API}/{path}", params={**params, "key": settings.youtube_api_key})
+        resp = await client.get(f"{API}/{path}", params=params, headers=headers)
     except httpx.HTTPError as exc:
         raise YouTubeError(f"Could not reach the YouTube API ({type(exc).__name__})") from None
     if resp.status_code != 200:
@@ -69,7 +86,7 @@ async def is_stale(session: AsyncSession, max_age: timedelta) -> bool:
 async def refresh(session: AsyncSession, *, force: bool = False) -> str:
     """Fetch and cache the numbers. Returns a one-line summary. Raises YouTubeError when the API fails."""
     if not configured():
-        return "YOUTUBE_API_KEY is not set: nothing to do"
+        return "neither YOUTUBE_API_KEY nor the YouTube Analytics sign-in is set: nothing to do"
     if not force and not await is_stale(session, CLI_MIN_AGE):
         return "cache is younger than 12 hours: skipped (use --force to refresh anyway)"
     ids = sorted(
@@ -97,7 +114,9 @@ async def refresh(session: AsyncSession, *, force: bool = False) -> str:
                 )
                 seen += 1
         channel = None
-        if settings.youtube_channel_id:
+        if _oauth():
+            data = await _get(client, "channels", part="statistics,snippet", mine="true")
+        elif settings.youtube_channel_id:
             data = await _get(client, "channels", part="statistics,snippet", id=settings.youtube_channel_id)
         elif settings.youtube_handle:
             data = await _get(client, "channels", part="statistics,snippet", forHandle=settings.youtube_handle)
