@@ -344,3 +344,15 @@ class ChannelStat(Base):
     views: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     videos: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class YtAnalyticsCache(Base):
+    """One cached YouTube Analytics report (see app/yt_analytics.py), keyed by report name, range and end date."""
+
+    __tablename__ = "yt_analytics_cache"
+
+    report: Mapped[str] = mapped_column(String(30), primary_key=True)
+    range_days: Mapped[int] = mapped_column(Integer, primary_key=True)
+    end_date: Mapped[str] = mapped_column(String(10), primary_key=True)  # YYYY-MM-DD
+    payload: Mapped[dict] = mapped_column(JSON)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

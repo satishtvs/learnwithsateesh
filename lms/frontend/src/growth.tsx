@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { growth, type Growth, type GrowthPartRow, type GrowthYouTube } from './api'
+import { growth, type Growth, type GrowthAnalytics, type GrowthPartRow, type GrowthYouTube } from './api'
 import { Gate } from './admin'
 import { useAuth } from './auth'
 import { usePageMeta } from './meta'
@@ -202,15 +202,181 @@ function YouTubeBody({ d }: { d: GrowthYouTube }) {
           </table>
         </div>
       )}
-      <YouTubeAnalyticsSlot connected={d.analytics_connected} />
     </>
   )
 }
 
-/** Room for the later "YouTube Analytics" panel (watch time, traffic sources). It needs the owner to sign in with Google. */
-function YouTubeAnalyticsSlot({ connected }: { connected: boolean }) {
-  if (connected) return null
-  return <p className="muted small analytics-slot">Watch time and traffic sources (YouTube Analytics) will appear here once the channel is connected. That needs a one-time sign-in by the owner.</p>
+/** Plain SVG bars for one number per day. */
+function DayBars({ data, label, unit }: { data: { date: string; value: number }[]; label: string; unit: string }) {
+  const W = 600
+  const H = 130
+  const PAD = { l: 34, r: 6, t: 8, b: 20 }
+  const max = Math.max(1, ...data.map((d) => d.value))
+  const bw = (W - PAD.l - PAD.r) / Math.max(1, data.length)
+  const y = (v: number) => PAD.t + (H - PAD.t - PAD.b) * (1 - v / max)
+  const every = Math.ceil(data.length / 6)
+  const total = data.reduce((a, d) => a + d.value, 0)
+  return (
+    <figure className="chart">
+      <figcaption className="small"><strong>{label}</strong> <span className="muted">· {nf.format(Math.round(total))} {unit} in total</span></figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label} per day, ${Math.round(total)} ${unit} in total`} className="chart-svg">
+        {[0, max / 2, max].map((v) => (
+          <g key={v}>
+            <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="chart-grid" />
+            <text x={PAD.l - 4} y={y(v) + 4} textAnchor="end" className="chart-axis">{nf.format(Math.round(v))}</text>
+          </g>
+        ))}
+        {data.map((d, i) => {
+          const h = (H - PAD.t - PAD.b) * (d.value / max)
+          return (
+            <g key={d.date}>
+              <rect x={PAD.l + i * bw + bw * 0.15} y={H - PAD.b - h} width={Math.max(1, bw * 0.7)} height={h} rx={2} className="chart-bar">
+                <title>{`${d.date}: ${nf.format(Math.round(d.value))} ${unit}`}</title>
+              </rect>
+              {i % every === 0 && <text x={PAD.l + i * bw + bw / 2} y={H - 5} textAnchor="middle" className="chart-axis">{d.date.slice(5)}</text>}
+            </g>
+          )
+        })}
+      </svg>
+    </figure>
+  )
+}
+
+const dur = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+/** Share bars for a name/number list (traffic sources, devices). */
+function ShareList({ rows, empty }: { rows: { name: string; views: number }[]; empty: string }) {
+  if (!rows.length) return <p className="muted small">{empty}</p>
+  const total = rows.reduce((a, r) => a + r.views, 0) || 1
+  return (
+    <ul className="shares">
+      {rows.map((r) => (
+        <li key={r.name}>
+          <span className="share-name">{r.name}</span>
+          <span className="share-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, Math.round((100 * r.views) / total))}%` }} /></span>
+          <span className="share-val">{nf.format(r.views)} <small className="muted">({Math.round((100 * r.views) / total)}%)</small></span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Unavail({ what }: { what: string }) {
+  return <p className="muted small">{what} is not available for this channel or period.</p>
+}
+
+/** YouTube Analytics (owner OAuth, cached on the server): watch time, retention, traffic sources, devices. */
+function AnalyticsPanel({ days }: { days: number }) {
+  const qc = useQueryClient()
+  const { data, isLoading, isError } = useQuery({ queryKey: ['admin', 'growth', 'analytics', days], queryFn: () => growth.analytics(days) })
+  const waiting = !!data && data.configured && (data.refreshing || data.state === 'loading')
+  useEffect(() => {
+    if (!waiting) return
+    const t = window.setTimeout(() => qc.invalidateQueries({ queryKey: ['admin', 'growth', 'analytics', days] }), 5000)
+    return () => window.clearTimeout(t)
+  }, [waiting, data?.fetched_at, qc, days])
+
+  return (
+    <section className="panel block" aria-labelledby="yta-h">
+      <h2 id="yta-h">YouTube Analytics</h2>
+      {isLoading ? <Loading /> : isError || !data ? <p className="error" role="alert">Could not load YouTube Analytics.</p> : <AnalyticsBody d={data} days={days} />}
+    </section>
+  )
+}
+
+function AnalyticsBody({ d, days }: { d: GrowthAnalytics; days: number }) {
+  if (!d.configured || d.state === 'not_configured') {
+    return (
+      <div className="note small">
+        <strong>Not connected.</strong> Watch time, traffic sources and retention need the owner's one-time Google sign-in. Set <code>YT_ANALYTICS_CLIENT_ID</code>,{' '}
+        <code>YT_ANALYTICS_CLIENT_SECRET</code> and <code>YT_ANALYTICS_REFRESH_TOKEN</code> on the server (see deploy/README.md) and restart the backend.
+      </div>
+    )
+  }
+  if (d.state === 'reconnect') {
+    return (
+      <div className="note small" role="alert">
+        <strong>Reconnect needed.</strong> Google no longer accepts the saved sign-in (it was revoked or expired). Sign in again with the pipeline's{' '}
+        <code>python -m lws.yt_analytics_auth auth</code> and <code>finish</code>, then copy the three new values into the server <code>.env</code> and restart.
+      </div>
+    )
+  }
+  if (d.state === 'loading') return <p className="muted" role="status">Loading from YouTube… this can take a few seconds the first time.</p>
+  if (d.state === 'error' && !d.totals && !d.sources) return <p className="error small" role="alert">YouTube Analytics is unavailable right now. {d.message}</p>
+  const t = d.totals
+  const daily = d.daily ?? []
+  return (
+    <>
+      <p className="muted small">
+        Last {days} days{d.end_date ? ` to ${d.end_date}` : ''}. YouTube Analytics runs about 2 to 3 days behind, so the newest days look low.
+        {d.fetched_at && ` Fetched ${new Date(d.fetched_at).toLocaleString()}.`}{d.refreshing && ' Refreshing…'}
+        {d.state === 'error' && d.message && <span className="error"> Last refresh failed: {d.message}</span>}
+      </p>
+      {t ? (
+        <section className="stats" aria-label="YouTube totals">
+          <Tile icon="eye" tone="navy" label="Views" value={t.views} />
+          <Tile icon="clock" tone="orange" label="Watch time (hours)" value={t.watch_hours} />
+          <Tile icon="play" tone="violet" label="Average view duration" value={dur(t.avg_view_seconds)} />
+          <Tile icon="chart" tone="green" label="Average percentage viewed" value={`${t.avg_view_percent}%`} />
+          <Tile icon="youtube" tone="red" label={`Subscribers (${t.subs_gained} gained, ${t.subs_lost} lost)`} value={`${t.subs_gained - t.subs_lost >= 0 ? '+' : ''}${t.subs_gained - t.subs_lost}`} />
+          <Tile icon="heart" tone="red" label="Likes" value={t.likes} />
+        </section>
+      ) : <Unavail what="Channel totals" />}
+
+      <div className="two-col block">
+        <div>
+          {daily.length ? <DayBars data={daily.map((x) => ({ date: x.date, value: x.views }))} label="Views per day" unit="views" /> : <Unavail what="Views per day" />}
+        </div>
+        <div>
+          {daily.length ? <DayBars data={daily.map((x) => ({ date: x.date, value: x.watch_minutes / 60 }))} label="Watch time per day" unit="hours" /> : <Unavail what="Watch time per day" />}
+        </div>
+      </div>
+
+      <div className="two-col block">
+        <section>
+          <h3>Traffic sources</h3>
+          {d.sources ? <ShareList rows={d.sources} empty="No views in this period." /> : <Unavail what="Traffic sources" />}
+        </section>
+        <section>
+          <h3>Top external websites</h3>
+          {d.referrers ? <ShareList rows={d.referrers} empty="None." /> : <p className="muted small">No external referrers reported for this period.</p>}
+          {d.devices && (<><h3 className="subhead">Devices</h3><ShareList rows={d.devices} empty="None." /></>)}
+        </section>
+      </div>
+
+      <h3 className="subhead">Top 15 videos by views</h3>
+      {d.videos ? (
+        <div className="table-wrap">
+          <table className="tbl">
+            <thead><tr><th>Video</th><th>Views</th><th title="Average view duration">Avg. time</th><th title="Average percentage viewed">Avg. %</th></tr></thead>
+            <tbody>
+              {d.videos.map((v) => (
+                <tr key={v.youtube_id}>
+                  <td>
+                    {v.title && v.course_slug ? <Link to={`/courses/${v.course_slug}/parts/${v.part_slug}`}>{v.title}</Link> : <a href={`https://www.youtube.com/watch?v=${v.youtube_id}`} target="_blank" rel="noreferrer noopener">{v.youtube_id}</a>}
+                    {v.course_title && <><br /><small className="muted">{v.course_title.split(':')[0]}</small></>}
+                  </td>
+                  <td>{nf.format(v.views)}</td><td>{dur(v.avg_view_seconds)}</td><td>{v.avg_view_percent}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <Unavail what="Per-video numbers" />}
+
+      {d.demographics && d.demographics.length > 0 && (
+        <>
+          <h3 className="subhead">Viewer age and gender</h3>
+          <div className="table-wrap">
+            <table className="tbl">
+              <thead><tr><th>Age</th><th>Gender</th><th>Share of viewers</th></tr></thead>
+              <tbody>{d.demographics.map((x) => <tr key={`${x.age}-${x.gender}`}><td>{x.age}</td><td>{x.gender}</td><td>{x.percent}%</td></tr>)}</tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </>
+  )
 }
 
 export function AdminGrowth() {
@@ -236,6 +402,7 @@ export function AdminGrowth() {
       </div>
       <Platform days={days} />
       <YouTubeBlock />
+      <AnalyticsPanel days={days} />
     </Gate>
   )
 }

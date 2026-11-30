@@ -232,3 +232,15 @@ views, videos), `videos[]` (views, likes, comments per course video), `total_vie
 was older than 24 h, a background refresh started: ask again shortly) and `analytics_connected` (reserved for the later
 YouTube Analytics panel, always `false` now). Cache tables: `video_stats`, `channel_stats`.
 Refresh by CLI: `python -m app.refresh_youtube_stats [--force]` (skips if younger than 12 h).
+
+## GET /admin/growth/analytics?days=7|30|90  (role `admin` only)
+
+Private YouTube Analytics for the channel, read from the `yt_analytics_cache` table (6 hour cache); it never waits for
+Google. `state` is `not_configured` (the three `YT_ANALYTICS_*` variables are empty), `loading` (nothing cached yet, a
+background refresh started: ask again in a few seconds), `ok`, `reconnect` (Google refused the saved token: revoked or
+expired, sign in again) or `error` (`message` says why). When `ok`, each section is a value or `null`; `unavailable` lists
+reports the API refused or returned no rows for: `totals` (views, watch_hours, avg_view_seconds, avg_view_percent, subs_gained,
+subs_lost, likes), `daily` (date, views, watch_minutes), `sources` (traffic source type with a friendly name), `referrers`
+(external websites), `videos` (top 15 with avg_view_seconds, avg_view_percent and, when known, title/course_slug/part_slug),
+`devices`, `demographics` (age group x gender). `end_date`, `fetched_at` and `refreshing` describe the cache. Data lags 2-3
+days. CLI: `python -m app.refresh_youtube_analytics [--force]`.

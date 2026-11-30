@@ -867,3 +867,13 @@ a.stat:hover { border-color: var(--orange); }
 .chart-bar { fill: var(--steel); }
 .analytics-slot { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
 .table-wrap { overflow-x: auto; }
+
+/* ---------- YouTube Analytics panel ---------- */
+.subhead { margin: 18px 0 8px; font-family: var(--font-h); font-size: 1.05rem; }
+.shares { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.shares li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 0.88rem; }
+.share-name { overflow-wrap: anywhere; }
+.share-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: block; }
+.share-bar > span { display: block; height: 100%; background: var(--steel); border-radius: 999px; }
+.share-val { white-space: nowrap; text-align: right; }
+@container content (max-width: 560px) { .shares li { grid-template-columns: 1fr auto; } .share-bar { grid-column: 1 / -1; order: 3; } }

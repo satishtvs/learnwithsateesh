@@ -74,3 +74,28 @@ to the backend and serves the server-rendered preview pages to link-preview bots
 applied automatically: add it to the site file by hand, then `sudo nginx -t && sudo systemctl reload nginx`. Without it
 everything still works (the same pages are under `/api/share/...` and `/api/sitemap.xml`); only `robots.txt` and the
 sitemap are not at the site root, and pasted normal links preview generically.
+
+## YouTube Analytics panel (Growth tab)
+
+Owner-only private YouTube Analytics: views, watch time, average view duration and percentage, subscribers gained/lost,
+traffic sources, top external websites, devices, per-video retention and (when YouTube returns it) viewer age and gender.
+YouTube Analytics runs 2 to 3 days behind, so the newest days always look low.
+
+**Server `.env`** (all three empty = the panel shows "Not connected"):
+
+    YT_ANALYTICS_CLIENT_ID=...
+    YT_ANALYTICS_CLIENT_SECRET=...
+    YT_ANALYTICS_REFRESH_TOKEN=...
+
+They are the `client_id`, `client_secret` and `refresh_token` fields of the owner's token file
+(`secrets/yt_analytics_token.json` in the pipeline folder, scopes `yt-analytics.readonly` + `youtube.readonly`). Copy the three
+values by hand into the server `.env`; never commit them. Then `docker compose -f docker-compose.prod.yml --env-file .env up -d`.
+
+**Reconnect.** If Google revokes the sign-in (password change, 6 months unused, access removed) the panel shows "Reconnect
+needed" instead of numbers. In the pipeline folder run `python -m lws.yt_analytics_auth auth`, sign in as the channel owner, then
+`python -m lws.yt_analytics_auth finish`, copy the three new values into the server `.env`, and restart the backend.
+
+**Database.** Migration `0013` adds one table, `yt_analytics_cache` (back up first with `deploy/backup.sh`). Reports are cached
+for 6 hours per range; opening Growth refreshes a stale cache in the background (the page never waits for Google). Optional cron:
+`docker compose -f docker-compose.prod.yml --env-file .env exec -T backend python -m app.refresh_youtube_analytics`
+(`--force` ignores the cache; exit code 2 means reconnect needed).

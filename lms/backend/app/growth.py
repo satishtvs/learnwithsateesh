@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app import youtube_stats
+from app import yt_analytics, youtube_stats
 from app.config import settings
 from app.db import get_async_session
 from app.models import (
@@ -263,7 +263,71 @@ async def youtube(background: BackgroundTasks, session: AsyncSession = Depends(g
         total_views=sum(v.views for v in videos),
         fetched_at=await youtube_stats.newest_fetch(session),
         refreshing=refreshing,
+        analytics_connected=yt_analytics.configured(),
     )
+
+
+# ---------------------------------------------------------------- YouTube Analytics (owner OAuth, cached)
+class AnalyticsOut(BaseModel):
+    configured: bool
+    state: str  # not_configured | loading | ok | reconnect | error
+    message: str | None = None
+    days: int
+    end_date: str | None = None
+    fetched_at: datetime | None = None
+    refreshing: bool = False
+    totals: dict | None = None
+    daily: list[dict] | None = None
+    sources: list[dict] | None = None
+    referrers: list[dict] | None = None
+    videos: list[dict] | None = None
+    devices: list[dict] | None = None
+    demographics: list[dict] | None = None
+    unavailable: list[str] = []  # reports the API refused or returned no rows for
+
+
+@router.get("/analytics", response_model=AnalyticsOut)
+async def analytics(*, days: int = Query(30), background: BackgroundTasks, session: AsyncSession = Depends(get_async_session)):
+    if days not in (7, 30, 90):
+        raise HTTPException(422, "days must be 7, 30 or 90")
+    if not yt_analytics.configured():
+        return AnalyticsOut(configured=False, state="not_configured", days=days)
+    refreshing = await yt_analytics.is_stale(session, days)
+    if refreshing:  # never wait for Google: show what is cached and refresh behind the scenes
+        background.add_task(yt_analytics.refresh_in_background, days)
+    cache = await yt_analytics.read_cache(session, days)
+    status = cache.get(yt_analytics.STATUS)
+    st = status.payload.get("state") if status else None
+    out = AnalyticsOut(configured=True, state="loading", days=days, refreshing=refreshing)
+    if st == "reconnect":
+        out.state = "reconnect"
+        return out
+    sections = {k: v for k, v in cache.items() if k != yt_analytics.STATUS}
+    if not sections:
+        if st == "error":
+            out.state, out.message = "error", status.payload.get("message")
+        return out
+    out.state = "ok"
+    out.end_date = max(r.end_date for r in sections.values())
+    out.fetched_at = max(yt_analytics._aware(r.fetched_at) for r in sections.values())
+    if st == "error":
+        out.message = status.payload.get("message")
+    for name, row in sections.items():
+        if row.payload.get("state") == "ok":
+            setattr(out, name, row.payload["data"])
+        else:
+            out.unavailable.append(name)
+    if out.videos:
+        ids = [v["youtube_id"] for v in out.videos]
+        info = {
+            p.youtube_id: (p, c)
+            for p, c in (await session.execute(select(Part, Course).join(Course, Course.id == Part.course_id).where(Part.youtube_id.in_(ids)))).all()
+        }
+        for v in out.videos:
+            if v["youtube_id"] in info:
+                p, c = info[v["youtube_id"]]
+                v.update(title=p.title, course_title=c.title, course_slug=c.slug, part_slug=p.slug)
+    return out
 
 
 # ---------------------------------------------------------------- public

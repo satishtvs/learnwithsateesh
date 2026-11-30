@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     youtube_api_key: str = ""
     # Public "students / videos watched / quizzes taken" strip on the home page. Off until the numbers look good.
     show_public_counters: bool = False
+    # Owner-only YouTube Analytics (watch time, traffic sources): OAuth refresh token with the yt-analytics.readonly and
+    # youtube.readonly scopes, made once in the pipeline folder (python -m lws.yt_analytics_auth). Empty = "not connected".
+    yt_analytics_client_id: str = ""
+    yt_analytics_client_secret: str = ""
+    yt_analytics_refresh_token: str = ""
 
 
 settings = Settings()

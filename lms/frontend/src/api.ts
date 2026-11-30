@@ -706,7 +706,44 @@ export interface GrowthYouTube {
   refreshing: boolean
   analytics_connected: boolean
 }
+export interface AnalyticsVideo {
+  youtube_id: string
+  views: number
+  watch_minutes: number
+  avg_view_seconds: number
+  avg_view_percent: number
+  title?: string
+  course_title?: string
+  course_slug?: string
+  part_slug?: string
+}
+export interface GrowthAnalytics {
+  configured: boolean
+  state: 'not_configured' | 'loading' | 'ok' | 'reconnect' | 'error'
+  message: string | null
+  days: number
+  end_date: string | null
+  fetched_at: string | null
+  refreshing: boolean
+  totals: {
+    views: number
+    watch_hours: number
+    avg_view_seconds: number
+    avg_view_percent: number
+    subs_gained: number
+    subs_lost: number
+    likes: number
+  } | null
+  daily: { date: string; views: number; watch_minutes: number }[] | null
+  sources: { key: string; name: string; views: number; watch_minutes: number }[] | null
+  referrers: { name: string; views: number; watch_minutes: number }[] | null
+  videos: AnalyticsVideo[] | null
+  devices: { name: string; views: number }[] | null
+  demographics: { age: string; gender: string; percent: number }[] | null
+  unavailable: string[]
+}
 export const growth = {
+  analytics: (days: number) => adminCall<GrowthAnalytics>('GET', `/growth/analytics?days=${days}`),
   summary: (days: number) => adminCall<Growth>('GET', `/growth?days=${days}`),
   youtube: () => adminCall<GrowthYouTube>('GET', '/growth/youtube'),
 }
