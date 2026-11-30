@@ -134,18 +134,24 @@ async def growth(days: int = Query(30), session: AsyncSession = Depends(get_asyn
     # By source tag (?src=...). Events without a tag are "direct / unknown".
     src_rows = (
         await session.execute(
+            # Group by the plain column (Postgres treats two bound "(none)" literals as different expressions);
+            # missing tags are named in Python.
             select(
-                func.coalesce(PageEvent.source, "(none)"),
+                PageEvent.source,
                 func.sum(case((PageEvent.type == "visit", 1), else_=0)),
                 func.sum(case((PageEvent.type == "signup", 1), else_=0)),
                 func.sum(case((PageEvent.type == "part_complete", 1), else_=0)),
             )
             .where(PageEvent.ts >= since, PageEvent.type.in_(("visit", "signup", "part_complete")))
-            .group_by(func.coalesce(PageEvent.source, "(none)"))
+            .group_by(PageEvent.source)
         )
     ).all()
+    merged: dict[str, list[int]] = {}
+    for s, v, g, c in src_rows:
+        m = merged.setdefault(s or "(none)", [0, 0, 0])
+        m[0] += int(v or 0); m[1] += int(g or 0); m[2] += int(c or 0)
     by_source = sorted(
-        (SourceRow(source=s, visits=int(v or 0), signups=int(g or 0), completions=int(c or 0)) for s, v, g, c in src_rows),
+        (SourceRow(source=s, visits=v, signups=g, completions=c) for s, (v, g, c) in merged.items()),
         key=lambda r: (-r.visits, -r.signups, r.source),
     )
 
