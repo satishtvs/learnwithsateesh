@@ -1,12 +1,16 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ApiError, getCourse, getCourseProgress, getPart, getQuiz } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { PartList } from './course-detail'
+import { LikeBar, ShareButton } from './engage'
 import { LoginGate } from './courses'
 import { partGroups, shortTitle } from './format'
 import { PartFeedbackBox } from './feedback'
+import { usePageMeta } from './meta'
+import { track } from './track'
 import { QuizRunner } from './quiz'
 import { WatchedVideo } from './watch'
 import { Icon, Loading, PreviewBanner, ProgressBar } from './ui'
@@ -45,6 +49,15 @@ export function PartPage() {
   }
 
   const courseTitle = course.data ? shortTitle(course.data.title) : 'Course'
+  usePageMeta(
+    data ? `${data.title} | ${courseTitle}` : null,
+    data ? `${data.title}: a part of ${courseTitle} for B.Tech students. ${data.is_preview ? 'Watch it free, no account needed.' : 'Free with an account.'}` : null,
+  )
+  // One part_view per time a part page opens (the server ignores bots and never stores who you are).
+  const viewedId = data?.id
+  useEffect(() => {
+    if (viewedId !== undefined) track('part_view', { course: slug, part: partSlug })
+  }, [viewedId, slug, partSlug])
   const crumbs = (
     <nav className="crumbs" aria-label="Breadcrumb">
       <Link to="/courses">Courses</Link><Icon name="chevron" size={14} />
@@ -98,7 +111,15 @@ export function PartPage() {
         onResult={(r) => {
           if (r.watched || r.completed) refresh()
         }}
+        onPlay={!signedIn && data.is_preview ? () => track('preview_start', { course: slug, part: partSlug }) : undefined}
       />
+      {!signedIn && data.is_preview && (
+        <p className="free-banner small"><Icon name="sparkle" size={14} /> You are watching a free preview. No account needed.</p>
+      )}
+      <div className="part-actions">
+        <LikeBar part={data} courseSlug={slug} partSlug={partSlug} signedIn={signedIn} staff={staff} />
+        <ShareButton course={slug} part={partSlug} title={`${data.title} | ${courseTitle}`} label="Share this part" />
+      </div>
 
       {/* Phones have no side panel open, so the course outline sits under the video. */}
       {course.data && (

@@ -3,7 +3,7 @@ import { PageHeader } from './ui'
 
 // The public contact address for privacy requests (shown on the privacy page).
 export const CONTACT_EMAIL = 'sateesh.aiml@gmail.com'
-const UPDATED = '20 November 2026'
+const UPDATED = '30 November 2026'
 
 export function PrivacyPage() {
   return (
@@ -18,9 +18,23 @@ export function PrivacyPage() {
         <h2>What we collect</h2>
         <ul>
           <li><strong>Account details:</strong> your name and email address, and a password (stored only as a one-way hash, never as plain text). If you sign in with Google, we receive your name and email address from Google. We do not receive your Google password.</li>
-          <li><strong>Learning activity:</strong> which parts you have watched or completed, your quiz answers and scores, and the certificates issued to you.</li>
+          <li><strong>Learning activity:</strong> which parts you have watched or completed, the parts you marked as helpful, your quiz answers and scores, and the certificates issued to you.</li>
           <li><strong>Technical data:</strong> a sign-in cookie that keeps you logged in, and ordinary server logs (such as IP address and time of request) kept for security and troubleshooting.</li>
         </ul>
+
+        <h2>Visit statistics (no cookies, no third parties)</h2>
+        <p>
+          To learn which lessons are useful and which links bring students here, the site keeps its own simple visit
+          statistics. We do not use Google Analytics, advertising trackers or any other third-party analytics. In plain words:
+        </p>
+        <ul>
+          <li><strong>What is recorded:</strong> that a page or lesson was opened, that a free preview was started, that a part or quiz was completed, that someone signed up, liked a part or pressed Share. Each record has the time, the lesson or course it is about, a device type (mobile or desktop), the website you came from (the host name only, for example whatsapp.com), and the short tag in the link you followed (for example ?src=whatsapp).</li>
+          <li><strong>A random visitor code:</strong> your browser keeps a random code in its local storage so that visits can be counted once. It is not an account, it is not linked to your name unless you are signed in, and you can remove it any time by clearing this site's data in your browser. It is not a cookie.</li>
+          <li><strong>What is never stored in these records:</strong> your IP address, your browser's user agent text, or anything you type. Search-engine and link-preview robots are not counted.</li>
+          <li><strong>Signed-in students:</strong> events such as completing a part, passing a quiz or liking a part are linked to your account, because they are also part of your learning record described above.</li>
+          <li><strong>Opting out:</strong> if your browser sends "Do Not Track" or "Global Privacy Control", the site does not record any visit statistics for you.</li>
+        </ul>
+        <p>These statistics are seen only by the site owner, as totals and charts, to improve the lessons.</p>
 
         <h2>How we use it</h2>
         <ul>

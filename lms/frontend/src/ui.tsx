@@ -5,6 +5,7 @@ export type IconName =
   | 'home' | 'courses' | 'learning' | 'quiz' | 'award' | 'live' | 'menu' | 'lock' | 'check' | 'play' | 'user'
   | 'logout' | 'x' | 'chevron' | 'chevronLeft' | 'clock' | 'sparkle' | 'settings' | 'mail' | 'eye' | 'eyeOff'
   | 'grid' | 'share' | 'search' | 'arrow' | 'layers' | 'panel' | 'captions' | 'shield' | 'notes' | 'flag'
+  | 'heart' | 'youtube' | 'external' | 'chart'
 
 const PATHS: Record<IconName, ReactNode> = {
   home: <><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10v10h5v-6h4v6h5V10" /></>,
@@ -38,6 +39,10 @@ const PATHS: Record<IconName, ReactNode> = {
   shield: <><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></>,
   flag: <><path d="M5 21V4" /><path d="M5 4h12l-2 4 2 4H5" /></>,
   notes: <><path d="M6 3h9l4 4v14H6z" /><path d="M9 11h7M9 15h7M9 7h4" /></>,
+  heart: <path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z" />,
+  youtube: <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="m10 9.2 5 2.8-5 2.8z" /></>,
+  external: <><path d="M14 4h6v6" /><path d="M20 4 10.5 13.5" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>,
+  chart: <><path d="M4 20V4" /><path d="M4 20h16" /><path d="m7.5 15 3.5-4 3 2.5 4.5-6" /></>,
 }
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {

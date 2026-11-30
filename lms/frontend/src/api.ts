@@ -1,3 +1,5 @@
+import { trackHeaders } from './track'
+
 export interface User {
   id: string
   email: string
@@ -25,7 +27,12 @@ const FRIENDLY: Record<string, string> = {
 }
 
 async function request(path: string, init: RequestInit = {}): Promise<Response> {
-  const res = await fetch(`/api${path}`, { credentials: 'same-origin', ...init })
+  // trackHeaders(): the ?src= tag and random visitor id, so the server can credit a sign-up to the link that brought it
+  const res = await fetch(`/api${path}`, {
+    credentials: 'same-origin',
+    ...init,
+    headers: { ...trackHeaders(), ...(init.headers as Record<string, string> | undefined) },
+  })
   if (!res.ok) {
     let detail = res.statusText
     try {
@@ -51,6 +58,7 @@ export interface PartSummary {
   slug: string
   title: string
   is_preview: boolean
+  likes?: number // "Helpful" hearts (course page lists only)
 }
 export interface UniversityRef {
   slug: string
@@ -78,6 +86,8 @@ export interface CourseMeta {
   part_count: number
   quiz_count: number
   has_preview: boolean
+  thumbnail_id: string | null // YouTube id of the first free-preview part
+  total_seconds: number | null // summed video length, when every part's length is known
 }
 export interface CourseSummary extends CourseMeta {
   slug: string
@@ -96,6 +106,9 @@ export interface CourseOutline extends CourseSummary {
   }[]
 }
 export interface Part {
+  id: number
+  like_count: number
+  liked: boolean
   slug: string
   title: string
   youtube_id: string
@@ -197,6 +210,33 @@ export async function getCourse(slug: string): Promise<CourseOutline> {
 }
 export async function getPart(course: string, part: string): Promise<Part> {
   return (await request(`/courses/${encodeURIComponent(course)}/parts/${encodeURIComponent(part)}`)).json()
+}
+
+export interface LikeState {
+  count: number
+  liked: boolean
+}
+export async function likePart(id: number): Promise<LikeState> {
+  return (await request(`/parts/${id}/like`, { method: 'POST' })).json()
+}
+export async function unlikePart(id: number): Promise<LikeState> {
+  return (await request(`/parts/${id}/like`, { method: 'DELETE' })).json()
+}
+export interface SiteConfig {
+  youtube_channel_id: string
+  youtube_handle: string
+}
+export async function getSiteConfig(): Promise<SiteConfig> {
+  return (await request('/site-config')).json()
+}
+export interface PublicStats {
+  enabled: boolean
+  students: number | null
+  videos_watched: number | null
+  quizzes_taken: number | null
+}
+export async function getPublicStats(): Promise<PublicStats> {
+  return (await request('/stats/public')).json()
 }
 
 export interface CourseProgress {
@@ -621,4 +661,52 @@ export const adminFeedback = {
   update: (id: number, b: { status?: FeedbackStatus; admin_note?: string }) =>
     adminCall<AdminFeedback>('PATCH', `/feedback/${id}`, b),
   remove: (id: number) => adminCall<void>('DELETE', `/feedback/${id}`),
+}
+
+// ---------------------------------------------------------------- owner dashboard (admin only)
+export interface GrowthPartRow {
+  part_id: number
+  course_slug: string
+  part_slug: string
+  title: string
+  course_title: string
+  views: number
+  completions: number
+  completion_rate: number | null
+  likes: number
+  helpful_ratio: number | null
+}
+export interface Growth {
+  days: number
+  since: string
+  totals: {
+    visitors: number
+    visits: number
+    signups: number
+    preview_starts: number
+    parts_completed: number
+    quiz_attempts: number
+    quiz_pass_rate: number | null
+    likes: number
+    share_clicks: number
+  }
+  by_source: { source: string; visits: number; signups: number; completions: number }[]
+  top_viewed: GrowthPartRow[]
+  top_completion: GrowthPartRow[]
+  lowest_helpful: GrowthPartRow[]
+  signups_per_day: { date: string; count: number }[]
+  tracking_started: string | null
+}
+export interface GrowthYouTube {
+  configured: boolean
+  channel: { title: string; subscribers: number | null; views: number; videos: number } | null
+  videos: { youtube_id: string; title: string; course_title: string; views: number; likes: number; comments: number }[]
+  total_views: number
+  fetched_at: string | null
+  refreshing: boolean
+  analytics_connected: boolean
+}
+export const growth = {
+  summary: (days: number) => adminCall<Growth>('GET', `/growth?days=${days}`),
+  youtube: () => adminCall<GrowthYouTube>('GET', '/growth/youtube'),
 }

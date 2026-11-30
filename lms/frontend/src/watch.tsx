@@ -66,6 +66,7 @@ export function WatchedVideo({
   initialSeconds,
   knownDuration,
   onResult,
+  onPlay,
 }: {
   course: string
   part: string
@@ -75,6 +76,8 @@ export function WatchedVideo({
   initialSeconds: number
   knownDuration: number | null
   onResult: (r: WatchResult) => void
+  /** Called the first time the video starts playing (used to count free-preview starts for visitors). */
+  onPlay?: () => void
 }) {
   const host = useRef<HTMLDivElement>(null)
   const [seconds, setSeconds] = useState(initialSeconds)
@@ -82,9 +85,12 @@ export function WatchedVideo({
   const [failed, setFailed] = useState(false)
   const onResultRef = useRef(onResult)
   onResultRef.current = onResult
+  const onPlayRef = useRef(onPlay)
+  onPlayRef.current = onPlay
+  const watching = track || !!onPlay // visitors on a free part get the player API too, only to notice the first play
 
   useEffect(() => {
-    if (!track) return
+    if (!watching) return
     let player: YTPlayer | null = null
     let timer = 0
     let dead = false
@@ -93,9 +99,10 @@ export function WatchedVideo({
     let sent = initialSeconds
     let dur = 0
     let lastTick = 0
+    let started = false
 
     const send = async () => {
-      if (acc === sent || dur < 30) return
+      if (!track || acc === sent || dur < 30) return
       const mine = acc
       sent = mine
       try {
@@ -106,7 +113,7 @@ export function WatchedVideo({
     }
     const tick = () => {
       const now = Date.now()
-      if (playing && player) {
+      if (track && playing && player) {
         const rate = Math.min(player.getPlaybackRate() || 1, 2)
         acc += ((now - lastTick) / 1000) * rate
         if (dur) acc = Math.min(acc, dur)
@@ -137,6 +144,10 @@ export function WatchedVideo({
               }
               lastTick = Date.now()
               playing = e.data === PLAYING
+              if (playing && !started) {
+                started = true
+                onPlayRef.current?.()
+              }
               // Reaching the end earns nothing by itself: only seconds really played count.
               if (e.data !== PLAYING) void send()
             },
@@ -162,9 +173,9 @@ export function WatchedVideo({
       if (host.current) host.current.innerHTML = ''
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track, course, part, videoId])
+  }, [track, watching, course, part, videoId])
 
-  if (!track || failed) {
+  if (!watching || failed) {
     return (
       <div className="video">
         <iframe
@@ -181,7 +192,7 @@ export function WatchedVideo({
   return (
     <>
       <div className="video" ref={host} aria-label={title} />
-      {duration > 0 && <p className="muted small watch-note">Watched {pct}%. The video counts once you have watched at least 90%.</p>}
+      {track && duration > 0 && <p className="muted small watch-note">Watched {pct}%. The video counts once you have watched at least 90%.</p>}
     </>
   )
 }

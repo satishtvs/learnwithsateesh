@@ -4,6 +4,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { ApiError, getQuiz, listAllQuizzes, submitAttempt, type AttemptResult, type QuizDetail } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { LoginGate, QuizStatus } from './courses'
+import { usePageMeta } from './meta'
 import { Icon, PageHeader } from './ui'
 
 const LETTERS = 'ABCDEF'
@@ -125,6 +126,7 @@ export function QuizPage() {
     enabled: !loading,
     retry: false,
   })
+  usePageMeta(data ? `Quiz: ${data.title}` : null, data ? `Practice quiz: ${data.title}. Check yourself with an explanation for every answer.` : null)
   return (
     <>
       <nav className="crumbs" aria-label="Breadcrumb">

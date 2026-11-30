@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
-import { listCourses, type CourseProgress, type CourseSummary } from './api'
+import { useState, type FormEvent } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { getPublicStats, listCourses, type CourseProgress, type CourseSummary } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { CourseGrid } from './courses'
-import { shortTitle } from './format'
-import { useAllProgress, useSemesterCourses, useSyllabus } from './state'
+import { SubscribeButton } from './engage'
+import { SEMESTERS, shortTitle } from './format'
+import { useAllProgress, useCatalogue, useSemesterCourses, useSyllabus } from './state'
 import { SyllabusForm } from './syllabus-form'
 import { CourseTile, Icon, Loading, ProgressBar, type IconName } from './ui'
 
@@ -29,6 +30,93 @@ function SetupCard({ onSaved, submitLabel = 'Save' }: { onSaved?: () => void; su
       <p className="muted small">Tell us where you study and we show your semester's courses everywhere on the site.</p>
       <SyllabusForm submitLabel={submitLabel} onSaved={onSaved} compact />
     </section>
+  )
+}
+
+/**
+ * The one-step chooser on the visitor home page: "Which branch and semester are you in?". The university is JNTUH and the
+ * regulation R22 (the syllabus the site covers today); the full five-field form is behind "More options".
+ */
+function QuickChooser({ onMore }: { onMore: () => void }) {
+  const { save } = useSyllabus()
+  const catalogue = useCatalogue()
+  const navigate = useNavigate()
+  const uni = catalogue.data?.universities[0] ?? null
+  const regulation = uni?.regulations.find((r) => r.code === 'R22')?.code ?? uni?.regulations[uni.regulations.length - 1]?.code ?? null
+  const [branch, setBranch] = useState('')
+  const [sem, setSem] = useState('')
+  const [state, setState] = useState<'idle' | 'saving' | 'error'>('idle')
+  const [error, setError] = useState('')
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    if (!uni || !branch || !sem) {
+      setState('error')
+      setError('Choose your branch and semester.')
+      return
+    }
+    const [year, semester] = sem.split('-').map(Number)
+    setState('saving')
+    try {
+      await save({ university: uni.slug, regulation, branch, joined_year: null, year, semester })
+      navigate('/courses') // the saved syllabus is the default filter there
+    } catch {
+      setState('error')
+      setError('Could not save your choice. Please try again.')
+    }
+  }
+
+  return (
+    <section className="card setup-card chooser" aria-labelledby="choose-h">
+      <h2 id="choose-h">Which branch and semester are you in?</h2>
+      {catalogue.isLoading ? (
+        <p className="muted">Loading…</p>
+      ) : !uni ? (
+        <p className="muted">Options could not be loaded. Please refresh the page.</p>
+      ) : (
+        <form onSubmit={onSubmit} className="chooser-form">
+          <div className="chooser-fields">
+            <label className="sel">
+              <span>Branch</span>
+              <select value={branch} onChange={(e) => { setBranch(e.target.value); setState('idle') }}>
+                <option value="">Choose your branch</option>
+                {uni.branches.map((b) => <option key={b.slug} value={b.slug}>{b.short_name}</option>)}
+              </select>
+            </label>
+            <label className="sel">
+              <span>Semester</span>
+              <select value={sem} onChange={(e) => { setSem(e.target.value); setState('idle') }}>
+                <option value="">Choose your semester</option>
+                {SEMESTERS.map((s) => <option key={s.label} value={`${s.year}-${s.semester}`}>{s.label} (Year {s.year}, Sem {s.semester})</option>)}
+              </select>
+            </label>
+          </div>
+          {state === 'error' && <p className="error small" role="alert">{error}</p>}
+          <button type="submit" className="btn" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Show my courses'}</button>
+          <p className="muted small">
+            {uni.short_name}{regulation ? ` ${regulation}` : ''} syllabus. Studying under another syllabus? <button type="button" className="link-btn" onClick={onMore}>More options</button>
+          </p>
+        </form>
+      )}
+    </section>
+  )
+}
+
+/** Optional "students, videos watched, quizzes taken" strip; the server only enables it when the owner switches it on. */
+function PublicCounters() {
+  const { data } = useQuery({ queryKey: ['public-stats'], queryFn: getPublicStats, staleTime: 5 * 60_000, retry: false })
+  if (!data?.enabled) return null
+  const items: [number | null, string][] = [
+    [data.students, 'students learning'],
+    [data.videos_watched, 'videos watched'],
+    [data.quizzes_taken, 'quizzes taken'],
+  ]
+  return (
+    <ul className="counters" aria-label="Learning on the site so far">
+      {items.map(([n, label]) => (
+        <li key={label}><strong>{new Intl.NumberFormat('en-IN').format(n ?? 0)}</strong> {label}</li>
+      ))}
+    </ul>
   )
 }
 
@@ -95,6 +183,7 @@ function VisitorHome() {
   const loc = useLocation()
   const askedToEdit = !!(loc.state as { editSyllabus?: boolean } | null)?.editSyllabus
   const [edit, setEdit] = useState(askedToEdit)
+  const [moreOptions, setMoreOptions] = useState(false)
   const [seenKey, setSeenKey] = useState(loc.key)
   if (loc.key !== seenKey) {
     // "Change" in the Learn panel while already on Home
@@ -112,15 +201,13 @@ function VisitorHome() {
           <span className="eyebrow">For B.Tech students · JNTUH</span>
           <h1>Learn your syllabus the <span>exam-ready</span> way</h1>
           <p>
-            Short video parts that follow your university syllabus unit by unit, with key points to revise and quizzes to
-            check yourself. Watch the free parts now; a free account unlocks the rest.
+            Short video parts that follow your syllabus unit by unit, with key points and quizzes. The first part of every
+            course is free to watch, no account needed.
           </p>
           <div className="cta">
-            {free && (
-              <Link className="btn accent" to={`/courses/${free.course}/parts/${free.part}`}>
-                <Icon name="play" size={15} /> Watch a free part
-              </Link>
-            )}
+            <Link className="btn accent" to={free ? `/courses/${free.course}/parts/${free.part}` : '/courses'}>
+              <Icon name="play" size={15} /> Watch free preview
+            </Link>
             <Link className="btn ghost" to="/courses">Browse courses</Link>
           </div>
         </div>
@@ -128,7 +215,11 @@ function VisitorHome() {
           {!ready ? (
             <Loading />
           ) : !complete || edit ? (
-            <SetupCard submitLabel="Show my courses" onSaved={() => { setEdit(false); window.setTimeout(scrollToCourses, 50) }} />
+            moreOptions ? (
+              <SetupCard submitLabel="Show my courses" onSaved={() => { setEdit(false); setMoreOptions(false); window.setTimeout(scrollToCourses, 50) }} />
+            ) : (
+              <QuickChooser onMore={() => setMoreOptions(true)} />
+            )
           ) : (
             <section className="card setup-card" aria-labelledby="mine-h">
               <span className="eyebrow">My syllabus</span>
@@ -143,6 +234,8 @@ function VisitorHome() {
           )}
         </div>
       </section>
+
+      <PublicCounters />
 
       <ul className="trust" aria-label="Good to know">
         {TRUST.map((t) => <li key={t.text}><Icon name={t.icon} size={17} /> {t.text}</li>)}
@@ -168,7 +261,10 @@ function VisitorHome() {
           <h2>Keep your progress on every device</h2>
           <p>A free account saves your syllabus, the parts you have finished and your quiz scores.</p>
         </div>
-        <Link className="btn accent" to="/register">Create a free account</Link>
+        <div className="cta-actions">
+          <Link className="btn accent" to="/register">Create a free account</Link>
+          <SubscribeButton />
+        </div>
       </section>
     </>
   )

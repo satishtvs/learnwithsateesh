@@ -4,7 +4,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { claimCertificate, getCourse, getCourseProgress, listCourseQuizzes, type PartSummary, type QuizSummary } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { CourseMetaPills, QuizStatus } from './courses'
-import { groupRefs, partGroups, plural, progressDetail, shortTitle } from './format'
+import { ShareButton, SubscribeButton } from './engage'
+import { usePageMeta } from './meta'
+import { groupRefs, minutesText, partGroups, plural, progressDetail, shortTitle } from './format'
 import { CourseTile, Icon, Loading, PreviewBanner, ProgressBar } from './ui'
 
 // Taken from the instructor's own course slides ("About the instructor" slide).
@@ -25,6 +27,9 @@ function QuizChip({ q, signedIn }: { q: QuizSummary | undefined; signedIn: boole
   if (q.best_percent !== null) return <span className="chip warn" title={`Best ${q.best_percent}%, pass mark ${q.pass_percent}%`}>Not passed yet</span>
   return <span className="chip">Not taken</span>
 }
+
+/** A heart count under this looks empty rather than encouraging, so it is not shown. */
+const LIKES_SHOWN_FROM = 5
 
 /** One unit's parts: status icon (done, current, locked for visitors), title and the quiz chip. */
 export function PartList({
@@ -68,6 +73,10 @@ export function PartList({
                   </small>
                 )}
               </span>
+              {!compact && !signedIn && p.is_preview && <span className="chip ok">Free preview</span>}
+              {!compact && (p.likes ?? 0) >= LIKES_SHOWN_FROM && (
+                <span className="chip likes" title="People who found this part helpful"><Icon name="heart" size={12} /> {p.likes}</span>
+              )}
               {!compact && <QuizChip q={quizzes?.get(p.slug)} signedIn={signedIn} />}
             </Link>
           </li>
@@ -81,7 +90,6 @@ export function CoursePage() {
   const { slug = '' } = useParams()
   const { user } = useAuth()
   const staff = isStaffUser(user)
-  const [copied, setCopied] = useState(false)
   const [claiming, setClaiming] = useState(false)
   const [claimError, setClaimError] = useState('')
   const navigate = useNavigate()
@@ -97,6 +105,11 @@ export function CoursePage() {
     queryFn: () => listCourseQuizzes(slug),
     retry: false,
   })
+  const metaTitle = data ? `${shortTitle(data.title)}${data.subject_code ? ` (${data.subject_code})` : ''}` : null
+  usePageMeta(
+    metaTitle,
+    data ? `${shortTitle(data.title)}${data.regulations.length ? ` ${data.regulations.map((r) => r.code).join(', ')}` : ''}: ${plural(data.part_count, 'video part')} with key points and quizzes. ${data.has_preview ? 'Watch the first part free, no account needed.' : 'Free to learn.'}` : null,
+  )
   if (isLoading) return <Loading />
   if (error || !data) return <div className="empty"><h3>Course not found</h3><Link className="btn" to="/courses">All courses</Link></div>
 
@@ -130,21 +143,6 @@ export function CoursePage() {
     }
   }
 
-  async function share() {
-    const url = window.location.href
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: data!.title, url })
-        return
-      }
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
-    } catch {
-      /* the person closed the share sheet or the browser blocked clipboard access */
-    }
-  }
-
   return (
     <>
       {staff && <PreviewBanner />}
@@ -160,6 +158,7 @@ export function CoursePage() {
         <ul className="ch-meta">
           <li><Icon name="courses" size={15} /> {plural(data.units.length, 'unit')}</li>
           <li><Icon name="play" size={15} /> {plural(allParts.length, 'part')}</li>
+          {data.total_seconds ? <li><Icon name="clock" size={15} /> {minutesText(Math.round(data.total_seconds / 60))} of video</li> : null}
           {allQuizzes.length > 0 && <li><Icon name="quiz" size={15} /> {plural(allQuizzes.length, 'quiz', 'quizzes')}</li>}
         </ul>
         {signedIn && p && p.total > 0 && (
@@ -179,7 +178,7 @@ export function CoursePage() {
             ) : null
           ) : (
             <>
-              {firstFree && <Link className="btn accent" to={`/courses/${slug}/parts/${firstFree.slug}`}><Icon name="play" size={15} /> Watch a free part</Link>}
+              {firstFree && <Link className="btn accent" to={`/courses/${slug}/parts/${firstFree.slug}`}><Icon name="play" size={15} /> Watch free preview</Link>}
               <Link className="btn ghost-light" to="/register" state={{ from: `/courses/${slug}` }}>Create a free account</Link>
             </>
           )}
@@ -289,9 +288,8 @@ export function CoursePage() {
               <p className="muted small">{textbooks.join(' · ')}</p>
             </>
           )}
-          <button type="button" className="btn ghost block" onClick={share}>
-            <Icon name="share" size={15} /> {copied ? 'Link copied' : 'Share this course'}
-          </button>
+          <ShareButton course={slug} title={data.title} label="Share this course" block />
+          <SubscribeButton className="block" />
         </aside>
       </div>
     </>

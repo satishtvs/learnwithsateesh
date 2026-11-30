@@ -28,7 +28,7 @@ function readCollapsed(): boolean {
   }
 }
 
-type Section = 'home' | 'courses' | 'dashboard' | 'live' | 'admin' | 'me' | 'overview' | 'learners' | 'adminlive' | 'adminfeedback' | null
+type Section = 'home' | 'courses' | 'dashboard' | 'live' | 'admin' | 'me' | 'overview' | 'learners' | 'adminlive' | 'adminfeedback' | 'growth' | null
 
 function sectionOf(pathname: string, staff = false): Section {
   if (staff) {
@@ -36,6 +36,7 @@ function sectionOf(pathname: string, staff = false): Section {
     if (pathname === '/admin/learners') return 'learners'
     if (pathname === '/admin/live') return 'adminlive'
     if (pathname === '/admin/feedback') return 'adminfeedback'
+    if (pathname === '/admin/growth') return 'growth'
     if (pathname.startsWith('/admin')) return 'overview'
     if (pathname === '/dashboard/profile') return 'me'
     if (pathname.startsWith('/courses')) return 'courses'
@@ -62,6 +63,7 @@ const PANEL_ENTRY: Record<Exclude<Section, null>, { label: string; to: string; i
   learners: { label: 'Learners', to: '/admin/learners', icon: 'learning' },
   adminlive: { label: 'Live sessions', to: '/admin/live', icon: 'live' },
   adminfeedback: { label: 'Feedback', to: '/admin/feedback', icon: 'flag' },
+  growth: { label: 'Growth', to: '/admin/growth', icon: 'chart' },
 }
 
 function RailLink({ to, label, icon, active, onActive }: { to: string; label: string; icon: IconName; active: boolean; onActive?: () => void }) {
@@ -101,6 +103,7 @@ export function Shell() {
   // Every rail icon has a panel (Courses: my syllabus + my semester; the others: one entry named after the icon).
   // Pages that belong to no icon (sign-in, legal pages) have none.
   const isStaff = user?.role === 'instructor' || user?.role === 'admin'
+  const isOwner = user?.role === 'admin' // the Growth dashboard is for the owner only
   const section = sectionOf(pathname, isStaff)
   const hasPanel = section !== null
   const open = hasPanel && (mode === 'inline' ? !collapsed : openAt === pathname)
@@ -162,6 +165,7 @@ export function Shell() {
             <RailLink to="/admin/learners" label="Learners" icon="learning" active={section === 'learners'} onActive={() => setOpen(!open)} />
             <RailLink to="/admin/live" label="Live sessions" icon="live" active={section === 'adminlive'} onActive={() => setOpen(!open)} />
             <RailLink to="/admin/feedback" label="Feedback" icon="flag" active={section === 'adminfeedback'} onActive={() => setOpen(!open)} />
+            {isOwner && <RailLink to="/admin/growth" label="Growth" icon="chart" active={section === 'growth'} onActive={() => setOpen(!open)} />}
             <RailLink to="/courses" label="Preview courses" icon="courses" active={section === 'courses'} onActive={() => setOpen(!open)} />
           </>
         ) : (
@@ -265,6 +269,7 @@ export function Shell() {
               ['/admin/learners', 'Learners', 'learning', section === 'learners'],
               ['/admin/live', 'Live', 'live', section === 'adminlive'],
               ['/admin/feedback', 'Feedback', 'flag', section === 'adminfeedback'],
+              ...(isOwner ? [['/admin/growth', 'Growth', 'chart', section === 'growth']] : []),
               [meTo, 'Me', 'user', section === 'me'],
             ]
           : [

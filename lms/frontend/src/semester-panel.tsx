@@ -160,12 +160,11 @@ export function SemesterTree() {
           </ul>
         </>
       )}
-      <h3 className="lp-label">My semester</h3>
+      {/* The empty "My semester" block stays hidden until the syllabus is set (the box above offers to set it). */}
+      {(!ready || complete) && <h3 className="lp-label">My semester</h3>}
       {!ready || (complete && semester.isLoading) ? (
         <p className="tparts-empty">Loading…</p>
-      ) : !complete ? (
-        <p className="tparts-empty">Your semester's courses appear here once your syllabus is set.</p>
-      ) : courses.length === 0 ? (
+      ) : !complete ? null : courses.length === 0 ? (
         <p className="tparts-empty">No courses for this semester yet. They are on the way.</p>
       ) : (
         <ul className="tree">

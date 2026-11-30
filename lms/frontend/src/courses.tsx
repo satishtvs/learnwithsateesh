@@ -2,8 +2,9 @@ import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getMatrix, listCourses, type CourseFilters, type CourseProgress, type CourseSummary, type QuizSummary, type Regulation } from './api'
-import { SEMESTERS, plural, progressDetail, semLabel, shortTitle } from './format'
+import { SEMESTERS, minutesText, plural, progressDetail, semLabel, shortTitle } from './format'
 import { useAllProgress, useCatalogue, useSyllabus } from './state'
+import { usePageMeta } from './meta'
 import { CourseTile, Icon, Loading, PageHeader, ProgressBar, SkeletonGrid, Switch } from './ui'
 
 /** The newest regulation already in force this year (used when no regulation is saved). */
@@ -34,17 +35,26 @@ export function CourseMetaPills({ c, light = false }: { c: CourseSummary; light?
 }
 
 export function CourseCard({ c, progress }: { c: CourseSummary; progress?: CourseProgress }) {
-  const counts = [plural(c.unit_count, 'unit'), plural(c.part_count, 'part'), ...(c.quiz_count ? [plural(c.quiz_count, 'quiz', 'quizzes')] : [])]
+  const [imgOk, setImgOk] = useState(true)
+  const free = c.previews[0]
+  const hours = c.total_seconds ? minutesText(Math.max(1, Math.round(c.total_seconds / 60))) : null
+  const counts = [plural(c.unit_count, 'unit'), plural(c.part_count, 'part'), ...(hours ? [`${hours} of video`] : []), ...(c.quiz_count ? [plural(c.quiz_count, 'quiz', 'quizzes')] : [])]
   return (
-    <Link to={`/courses/${c.slug}`} className="card course-card" title={c.title}>
-      <CourseTile title={c.title} />
+    <article className="card course-card">
+      <div className="cc-thumb">
+        {c.thumbnail_id && imgOk ? (
+          <img src={`https://i.ytimg.com/vi/${c.thumbnail_id}/hqdefault.jpg`} alt="" loading="lazy" width={480} height={270} onError={() => setImgOk(false)} />
+        ) : (
+          <CourseTile title={c.title} />
+        )}
+        {free && <span className="cc-badge"><Icon name="play" size={11} /> Free preview</span>}
+      </div>
       <div className="cc-body">
         <div className="chips">
           <CourseMetaPills c={c} />
-          <span className="chip ok">Free</span>
         </div>
-        <h3>{shortTitle(c.title)}</h3>
-        {c.subject_code && <p className="cc-code">Subject code {c.subject_code}</p>}
+        <h3><Link to={`/courses/${c.slug}`} className="cc-link" title={c.title}>{shortTitle(c.title)}</Link></h3>
+        {c.subject_code && <p className="cc-code">Subject code <strong>{c.subject_code}</strong></p>}
         <p className="cc-counts">{c.part_count === 0 ? 'Parts coming soon' : counts.join(' · ')}</p>
         {progress?.started && (
           <div className="card-progress">
@@ -52,8 +62,13 @@ export function CourseCard({ c, progress }: { c: CourseSummary; progress?: Cours
             <span>{progress.percent}% · {progressDetail(progress)}</span>
           </div>
         )}
+        {free && !progress?.started && (
+          <Link className="btn small accent cc-free" to={`/courses/${c.slug}/parts/${free.slug}`} aria-label={`Watch free preview of ${shortTitle(c.title)}`}>
+            <Icon name="play" size={13} /> Watch free preview
+          </Link>
+        )}
       </div>
-    </Link>
+    </article>
   )
 }
 
@@ -206,6 +221,7 @@ function Matrix({ filters, onPick }: { filters: Filters; onPick: (branch: string
 }
 
 export function CoursesPage() {
+  usePageMeta('Courses', 'Find your B.Tech subject by branch and semester. Short video parts that follow the university syllabus, with key points and quizzes.')
   const f = useCourseFilters()
   const { filters, q } = f
   const catalogue = useCatalogue()
