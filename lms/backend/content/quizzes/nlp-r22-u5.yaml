@@ -1,0 +1,591 @@
+# Natural Language Processing (JNTUH R22 CSE-AIML, III-II), Unit V quizzes.
+# Questions are original; they follow the Unit V slides and narration (6 parts), not the textbook wording.
+# `answer` is the letter of the correct option.
+
+course:
+  slug: natural-language-processing-r22
+  title: "Natural Language Processing: JNTUH R22 B.Tech CSE (AI&ML), III-II"
+  description: "Unit-wise video parts and quizzes for Natural Language Processing (AM603PC), following Bikel and Zitouni, Multilingual Natural Language Processing Applications, with Jurafsky and Martin and Siddiqui and Tiwary as reference books."
+  published: false
+unit:
+  code: U5
+  title: "Language Modeling"
+  label: "Unit - V"
+  textbook_ref: "Bikel and Zitouni, Multilingual Natural Language Processing Applications (Pearson)"
+
+quizzes:
+  # ------------------------------------------------------------------ Part 1
+  - slug: u5-p1
+    title: "Part 1: Language modeling and n-gram models"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "What does a language model do?"
+        options:
+          - "It draws the parse tree of a sentence"
+          - "It translates a sentence into another language"
+          - "It gives a probability to a string of words"
+          - "It finds the lemma of every word"
+        answer: C
+        explain: "A language model assigns a probability to a word string, so a fluent sentence scores higher than the same words in a random order."
+
+      - q: "The chain rule writes the probability of a sentence as:"
+        options:
+          - "A product of the probability of each word given all the earlier words"
+          - "The probability of the first word only"
+          - "A sum of the unigram probabilities"
+          - "The probability of the last word given the first word"
+        answer: A
+        explain: "The chain rule is always true: the sentence probability is the product of the next-word probabilities, each conditioned on the full history."
+
+      - q: "Why do n-gram models use the Markov assumption?"
+        options:
+          - "Because longer sentences are not allowed"
+          - "Because it makes every probability equal to one"
+          - "Because words are always independent"
+          - "Because a full history almost never repeats, so we keep only the last few words"
+        answer: D
+        explain: "A long history almost never occurs twice, but short word groups repeat, so we keep only the last n minus one words, which gives estimates we can count."
+
+      - q: "Each of our four sentences gets an end marker. How many tokens are predicted in the corpus?"
+        options:
+          - "22"
+          - "26"
+          - "25"
+          - "16"
+        answer: B
+        explain: "There are 22 words plus 4 end markers, which makes 26 tokens to predict. The start marker is only a context and is never predicted."
+
+      - q: "How is the bigram probability of a word given the previous word estimated?"
+        options:
+          - "The count of the pair divided by the count of the previous word"
+          - "The count of the word divided by the number of sentences"
+          - "The count of the pair divided by the number of types"
+          - "The count of the previous word divided by the count of the pair"
+        answer: A
+        explain: "The bigram estimate is the pair count divided by the count of the previous word, which is the relative frequency of the pair among the pairs that start with that word."
+
+      - q: "In our corpus, what is the bigram probability of the word the right after the start marker?"
+        options:
+          - "0.25"
+          - "0.33"
+          - "0.50"
+          - "1.00"
+        answer: C
+        explain: "Two of the four sentences begin with the, so the probability is 2 divided by 4, which is 0.50."
+
+      - q: "What probability does the bigram model give to the sentence the child plays football every day?"
+        options:
+          - "0.5"
+          - "0.0556, which is one over eighteen"
+          - "0.33"
+          - "0.0185"
+        answer: B
+        explain: "The seven step probabilities are 0.5, 0.33, 1, 1, 0.33, 1 and 1. Their product is one over eighteen, which is 0.0556."
+
+      - q: "Why does the bigram model give probability zero to the good sentence the children play football?"
+        options:
+          - "The sentence is too short"
+          - "The word football is rare"
+          - "Bigram models cannot score sentences"
+          - "The pair children, play never occurred in the four training sentences"
+        answer: D
+        explain: "Only children played was seen. One unseen pair makes the whole product zero, which is the zero probability problem that smoothing repairs later."
+
+      - q: "With sixteen symbols, how many different bigrams are possible?"
+        options:
+          - "256"
+          - "32"
+          - "4096"
+          - "25"
+        answer: A
+        explain: "There are 16 choices for the first symbol and 16 for the second, so 16 times 16 equals 256. Our corpus contained only 25 of them."
+
+      - q: "Why do we add logarithms of probabilities instead of multiplying the probabilities?"
+        options:
+          - "Because logarithms make every probability larger than one"
+          - "Because a product of many small numbers can underflow, while a sum of logs stays in a safe range"
+          - "Because the sum of logs is a different quantity from the product"
+          - "Because bigram probabilities cannot be multiplied"
+        answer: B
+        explain: "The log of a product is the sum of the logs. In the lesson a product of 400 numbers near one in ten became exactly zero, but the sum of logs was fine."
+
+  # ------------------------------------------------------------------ Part 2
+  - slug: u5-p2
+    title: "Part 2: Language model evaluation"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "Which kind of evaluation measures the language model by itself on held-out text?"
+        options:
+          - "Extrinsic evaluation"
+          - "Manual evaluation"
+          - "Training evaluation"
+          - "Intrinsic evaluation"
+        answer: D
+        explain: "Intrinsic evaluation needs only the model and test text. Extrinsic evaluation puts the model inside a real application such as speech recognition."
+
+      - q: "What is the development set used for?"
+        options:
+          - "Counting the n-grams"
+          - "Reporting the final score"
+          - "Choosing settings such as smoothing, model order and vocabulary"
+          - "Replacing the test set"
+        answer: C
+        explain: "The development set (also called the held-out or validation set) is where we tune choices. Counts come from the training set and the final score from the test set."
+
+      - q: "What is the golden rule of language model evaluation?"
+        options:
+          - "Use the same sentences for training and testing"
+          - "The model must never see the test text, not even indirectly"
+          - "Always test on the shortest sentences"
+          - "Tune every setting on the test set"
+        answer: B
+        explain: "Tuning on the test text makes the score look better than the truth, because the model is fitted to those very sentences."
+
+      - q: "Cross-entropy of a model on test text is:"
+        options:
+          - "Minus the average log probability per word"
+          - "The product of all the word probabilities"
+          - "The number of words in the test text"
+          - "Two to the power of the perplexity"
+        answer: A
+        explain: "Cross-entropy is minus the average of the log (base two) probabilities of the test words, in bits per word."
+
+      - q: "How is perplexity computed from cross-entropy?"
+        options:
+          - "Perplexity equals the cross-entropy divided by two"
+          - "Perplexity equals the logarithm of the cross-entropy"
+          - "Perplexity equals the number of tokens"
+          - "Perplexity equals two raised to the power of the cross-entropy"
+        answer: D
+        explain: "In the worked sentence the total was 15.06 bits over six steps, a cross-entropy of 2.51 bits per word, so the perplexity was two to the power 2.51, which is 5.69."
+
+      - q: "A language model has perplexity 7 on a test text. This means it is as unsure as choosing among about:"
+        options:
+          - "70 equally likely words at every step"
+          - "2 equally likely words at every step"
+          - "7 equally likely words at every step"
+          - "49 equally likely words at every step"
+        answer: C
+        explain: "A fair choice among k words has perplexity exactly k, so perplexity can be read as a weighted average branching factor."
+
+      - q: "On our small test set, what perplexities did the unigram and the bigram model score?"
+        options:
+          - "15.6 for the unigram and 7.0 for the bigram"
+          - "7.0 for the unigram and 15.6 for the bigram"
+          - "3.0 for the unigram and 7.0 for the bigram"
+          - "22 for the unigram and 16 for the bigram"
+        answer: A
+        explain: "The unigram model scored 15.59 and the bigram model 6.99. The bigram model is far less confused because it knows the previous word."
+
+      - q: "What is an out-of-vocabulary (OOV) word?"
+        options:
+          - "A word that occurs more than once"
+          - "A test word that is not in the model's vocabulary"
+          - "A word that has no meaning"
+          - "A word that is written in capital letters"
+        answer: B
+        explain: "In our test text the word girl never occurred in training. We replace such words by one unknown symbol so that the model has a probability for them."
+
+      - q: "Raising the minimum count lowered the bigram perplexity from 7.17 to 5.16. Why was this not a real improvement?"
+        options:
+          - "Because the test set got longer"
+          - "Because the training set got smaller"
+          - "More words became the unknown symbol, so the task itself became easier"
+          - "Because perplexity always falls when the minimum count rises"
+        answer: C
+        explain: "Four of the 24 test words became the unknown symbol, which is easy to predict. The model did not learn anything new."
+
+      - q: "Which statement about comparing perplexities is correct?"
+        options:
+          - "Any two perplexities can be compared directly"
+          - "A lower perplexity on a shorter test set is always better"
+          - "Perplexity is only meaningful for unigram models"
+          - "Perplexities are comparable only when the vocabulary and the test text are the same"
+        answer: D
+        explain: "A changed vocabulary or a different test text changes the task, so the numbers no longer measure the same thing."
+
+  # ------------------------------------------------------------------ Part 3
+  - slug: u5-p3
+    title: "Part 3: Smoothing and Bayesian estimation"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "What problem does smoothing solve?"
+        options:
+          - "Sentences that are too long"
+          - "Words that have many spellings"
+          - "Slow computation of logarithms"
+          - "Unseen n-grams get probability zero, which makes the perplexity infinite"
+        answer: D
+        explain: "In our test set 3 of 28 bigrams were never seen in training. One such pair is enough to make the whole text impossible."
+
+      - q: "In add-k smoothing with vocabulary size V, the probability of word w after history h is:"
+        options:
+          - "(count of h and w plus k) divided by (count of h plus k times V)"
+          - "(count of h and w) divided by (count of h plus k)"
+          - "(count of h and w plus V) divided by (count of h plus k)"
+          - "k divided by V"
+        answer: A
+        explain: "We add k to every count and k times V to the total, so the probabilities still add up to one."
+
+      - q: "After the word the (42 occurrences), 16 words were never seen next. How much probability do they share with add-one smoothing?"
+        options:
+          - "0.019"
+          - "0.50"
+          - "0.25"
+          - "0.00"
+        answer: C
+        explain: "With add-one the 16 unseen words receive 16 over 64, which is a quarter. That is far too generous, and add 0.05 gives them only 0.019."
+
+      - q: "Which value of k gave the lowest development perplexity among the values we tried?"
+        options:
+          - "k = 1"
+          - "k = 0.05"
+          - "k = 2"
+          - "k = 0.001"
+        answer: B
+        explain: "The development perplexity was 3.83 at k = 0.05, against 6.69 for add-one. A small k is usually better than one."
+
+      - q: "In Good-Turing smoothing, what is used to estimate the total probability of the unseen pairs?"
+        options:
+          - "The number of pairs seen exactly once, divided by the total count"
+          - "The size of the vocabulary alone"
+          - "The number of unseen pairs divided by the vocabulary size"
+          - "The most frequent pair"
+        answer: A
+        explain: "In our corpus 24 pairs were seen once among 173 counts, so the unseen pairs together receive about 14 percent of the probability."
+
+      - q: "What is the difference between interpolation and backoff?"
+        options:
+          - "Interpolation uses only the unigram model"
+          - "Backoff always mixes all the orders"
+          - "They are the same method"
+          - "Interpolation always mixes the orders; backoff uses a lower order only when the higher order has no count"
+        answer: D
+        explain: "Interpolation uses a weighted sum with weights tuned on the development set. Backoff falls back to a shorter history only when the longer one is unseen."
+
+      - q: "The idea behind Kneser-Ney smoothing for the lower order is to use:"
+        options:
+          - "The plain count of the word"
+          - "Continuation counts: in how many different contexts the word appears"
+          - "The length of the word"
+          - "The probability of the previous word"
+        answer: B
+        explain: "A word that appears in many different contexts is a better guess for a new context than a word that is merely frequent."
+
+      - q: "Why does the word day get a low Kneser-Ney lower-order probability in our corpus?"
+        options:
+          - "It never occurs in the corpus"
+          - "It is longer than other words"
+          - "It is frequent but appears after only one word, every"
+          - "It occurs after four different words"
+        answer: C
+        explain: "Day occurs five times but always after every, so its continuation count is 1. The word football follows four different words and gets a higher share."
+
+      - q: "Under the Bayesian view with a Dirichlet prior, add-k smoothing is:"
+        options:
+          - "The maximum likelihood estimate"
+          - "A random guess"
+          - "The estimate that ignores the counts"
+          - "The posterior mean, with alpha equal to k"
+        answer: D
+        explain: "The prior acts like alpha imaginary observations of each word. Add-one corresponds to alpha equal to one, a uniform prior."
+
+      - q: "Among the five estimators on our test set, which had the highest (worst) perplexity?"
+        options:
+          - "Add-one smoothing, 6.99"
+          - "Add 0.05, 4.04"
+          - "Kneser-Ney bigram, 4.09"
+          - "Interpolated trigram, 3.75"
+        answer: A
+        explain: "Add-one moves too much probability to unseen words. The unsmoothed model is not in the list because its perplexity is infinite."
+
+  # ------------------------------------------------------------------ Part 4
+  - slug: u5-p4
+    title: "Part 4: Language model adaptation"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "What is language model adaptation?"
+        options:
+          - "Translating a model into another language"
+          - "Adjusting a model trained on general text to a target domain, topic, style or speaker"
+          - "Making a model smaller"
+          - "Removing the unknown word symbol"
+        answer: B
+        explain: "Adaptation is needed because the training text and the text we must model are different."
+
+      - q: "The background model scored 4.97 on school text. What did it score on cricket text?"
+        options:
+          - "4.97 again"
+          - "9.87"
+          - "24.25"
+          - "50.31"
+        answer: C
+        explain: "A model is good only on its own kind of text. The domain model showed the opposite pattern, 9.87 on cricket and 50.31 on school text."
+
+      - q: "How are the weights chosen when a background and a domain model are interpolated?"
+        options:
+          - "On a development text from the domain"
+          - "On the test text"
+          - "By always using 0.5"
+          - "By counting the words in each model"
+        answer: A
+        explain: "The best weight on the cricket development text was 0.6, with perplexity 18.63. The test text is used once at the end."
+
+      - q: "What is the price of adapting to the cricket domain by mixing with weight 0.6?"
+        options:
+          - "The cricket text gets worse"
+          - "The vocabulary becomes smaller"
+          - "Nothing, both domains improve"
+          - "The old domain gets worse: school text went from 5.0 to 9.0"
+        answer: D
+        explain: "Adaptation trades one domain for the other, so if you must serve both you should keep both models and let a topic signal choose the weights."
+
+      - q: "In the prior method, the adapted probability is the domain count plus tau times the background probability, divided by:"
+        options:
+          - "The background count of the history"
+          - "The domain count of the history plus tau"
+          - "Tau alone"
+          - "The size of the vocabulary"
+        answer: B
+        explain: "The background model acts as a prior worth tau pseudo observations. Where the domain has many counts they dominate, and where it has few the background fills the gap."
+
+      - q: "What does a cache model do?"
+        options:
+          - "It stores the whole training corpus"
+          - "It removes rare words"
+          - "It gives extra probability to words used recently in the same document"
+          - "It speeds up the computation of logarithms"
+        answer: C
+        explain: "The cache probability is the share of recent words equal to this word, mixed with the static model by a weight chosen on a development document."
+
+      - q: "When did the cache help most in our experiment?"
+        options:
+          - "When the model was already well adapted"
+          - "When the cache weight was one"
+          - "When the document was very short"
+          - "When the static model knew little about the topic, here the background-only model"
+        answer: D
+        explain: "With the background only the match report fell from 31.11 to 24.41 with a cache. With the adapted mixture a cache made the result slightly worse."
+
+      - q: "How does E M find the topic weights of a document?"
+        options:
+          - "It splits each word's credit between the topics by probability, averages the credit, and repeats"
+          - "It counts the longest words"
+          - "It uses the test answers"
+          - "It picks the topic with the most training sentences"
+        answer: A
+        explain: "The new weight of a topic is its average credit over the words of the document. The likelihood never gets worse and the weights settle after a few iterations."
+
+      - q: "For the school test document, the E M weight of the cricket topic ended at about:"
+        options:
+          - "0.50"
+          - "0.00"
+          - "0.74"
+          - "1.00"
+        answer: B
+        explain: "The weight fell to 0.17 after the first iteration and to zero after ten. For the cricket document it rose to 0.74 instead."
+
+      - q: "What is speaker adaptation?"
+        options:
+          - "Changing the voice of a speech synthesizer"
+          - "Removing names from the text"
+          - "Mixing a small model built from one person's own text with the general model"
+          - "Training only on the shortest sentences"
+        answer: C
+        explain: "A keyboard that learns your names and favorite words uses the same mixing idea; only the data source changes."
+
+  # ------------------------------------------------------------------ Part 5
+  - slug: u5-p5
+    title: "Part 5: Types of language models"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "What is the main idea of a class-based language model?"
+        options:
+          - "Predict the class of the next word from the previous class, then pick the word inside the class"
+          - "Predict only the first letter of the next word"
+          - "Use a separate model for every sentence"
+          - "Remove all function words"
+        answer: A
+        explain: "The probability of a word is the probability of its class given the previous class, times the probability of the word given its class. Words in a class share data."
+
+      - q: "How did we group the words into classes?"
+        options:
+          - "By alphabetical order"
+          - "By repeatedly merging the two classes that lose the least average mutual information"
+          - "By word length"
+          - "By a dictionary of parts of speech written by hand"
+        answer: B
+        explain: "This greedy merging is the idea of Brown clustering. It started with every symbol in its own class."
+
+      - q: "How many classes remained after the 15 merges of 21 symbols?"
+        options:
+          - "21"
+          - "15"
+          - "12"
+          - "6"
+        answer: D
+        explain: "Twenty one classes minus fifteen merges leaves six classes: the verbs, the nouns and places, the objects, a and every, in and with, and the."
+
+      - q: "In a variable-length model with minimum count T, which context is used for a token?"
+        options:
+          - "Always the last two words"
+          - "Always the empty context"
+          - "The longest history that was seen at least T times"
+          - "The shortest history that was never seen"
+        answer: C
+        explain: "If the longest history is seen too few times we drop its oldest word and try again. The empty history always has enough counts, so the method never fails."
+
+      - q: "With T = 5 the variable-order model kept how many n-grams, against 277 with T = 1?"
+        options:
+          - "14"
+          - "39"
+          - "56"
+          - "100"
+        answer: B
+        explain: "The model was one seventh of the size, and its development perplexity was the best of the thresholds we tried, 3.25."
+
+      - q: "What does a log-linear (maximum entropy) language model learn?"
+        options:
+          - "Weights for features, using gradient steps that lower the cross-entropy"
+          - "A table of counts"
+          - "A parse tree for each sentence"
+          - "The spelling of every word"
+        answer: A
+        explain: "Each next word is scored by the sum of the weights of its active features, and the softmax turns the scores into probabilities."
+
+      - q: "Why can a trigram not prefer play over plays in the children in the garden ...?"
+        options:
+          - "Because the verb is too rare"
+          - "Because trigrams only work for nouns"
+          - "Its history, the garden, says nothing about the plural subject"
+          - "Because the sentence is too short"
+        answer: C
+        explain: "A syntactic model conditions on the head word, the subject children, and gave play 0.203 against 0.005 for plays."
+
+      - q: "What is early stopping in the tiny neural language model?"
+        options:
+          - "Stopping when the training perplexity is zero"
+          - "Stopping after one epoch"
+          - "Skipping the development set"
+          - "Stopping at the epoch where the development perplexity is lowest, here epoch 300"
+        answer: D
+        explain: "After epoch 300 the training perplexity kept falling but the development perplexity rose, because the network began to memorize the training sentences."
+
+      - q: "In a neural language model, an embedding is:"
+        options:
+          - "A short list of numbers that represents a word"
+          - "A table of word counts"
+          - "A smoothing weight"
+          - "The end marker"
+        answer: A
+        explain: "Similar words get similar embeddings, which gives the sharing between words that a count table lacks."
+
+      - q: "Which statement about the comparison of all the model types on our tiny test set is correct?"
+        options:
+          - "The neural model is always better than all others"
+          - "The numbers show that each idea works, but the corpus is too small to rank the families"
+          - "The class model alone was the best"
+          - "Perplexity cannot be used for these models"
+        answer: B
+        explain: "The test set had only 28 tokens and settings were tuned on four development sentences, so small differences should not be trusted."
+
+  # ------------------------------------------------------------------ Part 6
+  - slug: u5-p6
+    title: "Part 6: Topic-based and multilingual language models"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "In a topic model such as latent Dirichlet allocation, a document is:"
+        options:
+          - "A single topic"
+          - "A list of sentences in one language"
+          - "A mixture of hidden topics, and each topic is a distribution over words"
+          - "A set of parse trees"
+        answer: C
+        explain: "Each document has its own topic mixture, each word slot picks a topic from it, and the topic gives the word."
+
+      - q: "What does Gibbs sampling do in our topic model?"
+        options:
+          - "It counts the bigrams"
+          - "It removes stop words"
+          - "It sorts the documents by length"
+          - "It repeatedly resamples the topic of each word given all the other assignments"
+        answer: D
+        explain: "Starting from random topics, the colors separate within a few sweeps and the log-likelihood levels off."
+
+      - q: "Which two topics did the two-topic model find in our fourteen documents?"
+        options:
+          - "Hindi and Telugu"
+          - "A cricket topic (ball, batsman, bowler) and a school topic (class, book, lesson)"
+          - "Nouns and verbs"
+          - "Long and short documents"
+        answer: B
+        explain: "The program only produced two lists of words. We looked at the lists and named the topics ourselves."
+
+      - q: "Document 14 (teacher, coach, team, match, class, lesson, ball) came out as:"
+        options:
+          - "44 percent cricket and 56 percent school"
+          - "100 percent cricket"
+          - "100 percent school"
+          - "79 percent cricket and 21 percent school"
+        answer: A
+        explain: "A topic model does not force a document into one class. The 79 percent cricket document was document 13, the children playing ball with the team."
+
+      - q: "In the topic language model test, which number of topics gave the lowest held-out perplexity?"
+        options:
+          - "One topic, 43.1"
+          - "Three topics, 32.5"
+          - "Four topics, 33.1"
+          - "Two topics, 29.4"
+        answer: D
+        explain: "One topic is a plain unigram model. More than two topics did not help because fourteen small documents cannot support them. The number of topics is tuned on development data."
+
+      - q: "Why is the vocabulary of a word-level model larger for Telugu than for English?"
+        options:
+          - "Telugu has fewer speakers"
+          - "Telugu has no verbs"
+          - "Endings are glued onto words, so each noun has many forms"
+          - "Telugu sentences are always longer"
+        answer: C
+        explain: "Each form is a different word type with few examples. Agglutination makes the vocabulary large and the counts for each form small."
+
+      - q: "What does byte-pair merging do?"
+        options:
+          - "It repeatedly joins the most frequent pair of neighboring pieces"
+          - "It deletes the rarest letters"
+          - "It translates words"
+          - "It sorts the vocabulary"
+        answer: A
+        explain: "On the toy glue language it started with single letters, 6.61 per word, and after 24 merges had 19 pieces and 2.29 pieces per word."
+
+      - q: "In the invented glue language, how many different pieces and different words were seen after 1200 tokens?"
+        options:
+          - "80 pieces and 13 words"
+          - "13 pieces and 80 words"
+          - "13 pieces and 13 words"
+          - "80 pieces and 80 words"
+        answer: B
+        explain: "The number of pieces is fixed by the language (8 roots, 1 plural ending and 4 case endings), while whole words kept appearing until all 80 combinations had been seen."
+
+      - q: "Why compare models by bits per character instead of perplexity per unit?"
+        options:
+          - "Because perplexity is always infinite"
+          - "Because bits per character is easier to say"
+          - "Models with different units, such as words and letters, cannot be compared by perplexity per unit"
+          - "Because characters are always better than words"
+        answer: C
+        explain: "The word bigram had perplexity 4.04 and the character bigram 4.41, which looks like a tie, but the word model needed 0.45 bits per character against 2.14."
+
+      - q: "Which approach helps a language that has only a small corpus?"
+        options:
+          - "Using a smaller vocabulary of one word"
+          - "Removing all endings from words"
+          - "Training only on its first sentence"
+          - "Cross-lingual transfer from a related language with more text, with a shared set of word pieces"
+        answer: D
+        explain: "A multilingual model shares word pieces and parameters across languages, so a language with little text can borrow strength from a language with much text."

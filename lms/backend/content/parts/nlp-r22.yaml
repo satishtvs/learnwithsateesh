@@ -45,18 +45,18 @@ units:
     label: "Unit - IV"
     textbook_ref: "Bikel and Zitouni"
     parts:
-      - {slug: u4-p1, title: "Part 1: Predicate-argument structure and semantic roles", youtube_id: null}
-      - {slug: u4-p2, title: "Part 2: Semantic role labeling", youtube_id: null}
-      - {slug: u4-p3, title: "Part 3: Meaning representation, logical forms", youtube_id: null}
-      - {slug: u4-p4, title: "Part 4: Semantic networks, frames and graph-based meaning", youtube_id: null}
+      - {slug: u4-p1, title: "Part 1: Predicate-argument structure and semantic roles", youtube_id: _Qyt0IRqyBo}
+      - {slug: u4-p2, title: "Part 2: Semantic role labeling", youtube_id: OzdmCZ_A878}
+      - {slug: u4-p3, title: "Part 3: Meaning representation, logical forms", youtube_id: LVaVdzzKqPA}
+      - {slug: u4-p4, title: "Part 4: Semantic networks, frames and graph-based meaning", youtube_id: RF4ViyiAXcw}
   - code: U5
     title: "Language Modeling"
     label: "Unit - V"
     textbook_ref: "Bikel and Zitouni"
     parts:
-      - {slug: u5-p1, title: "Part 1: Language modeling and n-gram models", youtube_id: null}
-      - {slug: u5-p2, title: "Part 2: Language model evaluation", youtube_id: null}
-      - {slug: u5-p3, title: "Part 3: Smoothing and Bayesian estimation", youtube_id: null}
-      - {slug: u5-p4, title: "Part 4: Language model adaptation", youtube_id: null}
-      - {slug: u5-p5, title: "Part 5: Types of language models", youtube_id: null}
-      - {slug: u5-p6, title: "Part 6: Topic-based and multilingual language models", youtube_id: null}
+      - {slug: u5-p1, title: "Part 1: Language modeling and n-gram models", youtube_id: iqmtxIBDJnc}
+      - {slug: u5-p2, title: "Part 2: Language model evaluation", youtube_id: Ijjh91REu-o}
+      - {slug: u5-p3, title: "Part 3: Smoothing and Bayesian estimation", youtube_id: QAXjLZVjunU}
+      - {slug: u5-p4, title: "Part 4: Language model adaptation", youtube_id: 8GAE7JSEOA8}
+      - {slug: u5-p5, title: "Part 5: Types of language models", youtube_id: 4LB1WlbqkWc}
+      - {slug: u5-p6, title: "Part 6: Topic-based and multilingual language models", youtube_id: 3RK48XqLijs}

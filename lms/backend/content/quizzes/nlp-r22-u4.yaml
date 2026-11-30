@@ -1,0 +1,399 @@
+# Natural Language Processing (JNTUH R22 CSE-AIML, III-II), Unit IV quizzes.
+# Questions are original; they follow the Unit IV slides and narration (4 parts), not the textbook wording.
+# `answer` is the letter of the correct option.
+
+course:
+  slug: natural-language-processing-r22
+  title: "Natural Language Processing: JNTUH R22 B.Tech CSE (AI&ML), III-II"
+  description: "Unit-wise video parts and quizzes for Natural Language Processing (AM603PC), following Bikel and Zitouni, Multilingual Natural Language Processing Applications, with Jurafsky and Martin and Siddiqui and Tiwary as reference books."
+  published: false
+unit:
+  code: U4
+  title: "Semantic Parsing II"
+  label: "Unit - IV"
+  textbook_ref: "Bikel and Zitouni, Multilingual Natural Language Processing Applications (Pearson)"
+
+quizzes:
+  # ------------------------------------------------------------------ Part 1
+  - slug: u4-p1
+    title: "Part 1: Predicate-argument structure and semantic roles"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "In the sentence The children played football in the garden, which word is the predicate?"
+        options:
+          - "played"
+          - "children"
+          - "football"
+          - "garden"
+        answer: A
+        explain: "The predicate names the event, and here it is the verb played. The other phrases are participants or details of that event."
+
+      - q: "Which phrase in these sentences is an adjunct rather than a core argument?"
+        options:
+          - "The children"
+          - "football"
+          - "in the garden"
+          - "the window"
+        answer: C
+        explain: "In the garden only adds where the event happened, so it is an optional adjunct. The children and football are needed by the verb."
+
+      - q: "Which statement about core arguments is correct?"
+        options:
+          - "They can be added to almost any verb"
+          - "The verb needs them to express its meaning"
+          - "They are always a place or a time"
+          - "They are never numbered in Prop Bank"
+        answer: B
+        explain: "Core arguments are required by the meaning of the verb, and their number and kind depend on the verb. Adjuncts are the optional pieces."
+
+      - q: "Ravi broke the window, The window was broken by Ravi, and The window broke. What is the role of the window in all three?"
+        options:
+          - "Arg0 in the first sentence and Arg1 in the others"
+          - "Instrument in every sentence"
+          - "Arg0 whenever it is the grammatical subject"
+          - "Arg1 in every sentence, the thing broken"
+        answer: D
+        explain: "Roles name the meaning, not the position. The window is always the thing that is broken, so it keeps Arg1 even when it becomes the subject."
+
+      - q: "In Prop Bank, what is argument zero usually?"
+        options:
+          - "The doer of the action, a proto-agent"
+          - "The place of the event"
+          - "The time of the event"
+          - "The instrument used"
+        answer: A
+        explain: "Argument zero is usually the doer and argument one the thing affected. The higher numbers depend on the verb sense."
+
+      - q: "In Asha gave Ravi a book, Ravi is argument two although the book, argument one, comes after him. Why?"
+        options:
+          - "Prop Bank numbers follow the order of the words"
+          - "The numbers are chosen at random"
+          - "The numbers follow the role list of the verb sense, not the word order"
+          - "Ravi is an adjunct, so he gets a high number"
+        answer: C
+        explain: "For give, the role list has a giver, a thing given and a receiver, and the numbers follow that list, whatever the order of words."
+
+      - q: "In Frame Net, to what do the role names such as Buyer and Goods belong?"
+        options:
+          - "One single verb sense only"
+          - "A frame, which many words can evoke"
+          - "The parse tree of one sentence"
+          - "The treebank file"
+        answer: B
+        explain: "Frame Net roles belong to the frame, a small scene such as buying, so verbs like buy and purchase share the same element names."
+
+      - q: "In Asha bought the book from Ravi for fifty rupees, which Frame Net element is Ravi?"
+        options:
+          - "Buyer"
+          - "Goods"
+          - "Money"
+          - "Seller"
+        answer: D
+        explain: "Asha is the buyer, the book is the goods, Ravi is the seller and fifty rupees is the money."
+
+      - q: "Which comparison of the two annotation schemes is correct?"
+        options:
+          - "Prop Bank numbers roles per verb sense, and Frame Net names roles per frame"
+          - "Prop Bank names roles per frame, and Frame Net numbers roles per verb"
+          - "Both use only the numbers Arg0 and Arg1"
+          - "Neither scheme labels any roles"
+        answer: A
+        explain: "Prop Bank labels are coarse and numbered for each verb sense, while Frame Net labels are richer names that belong to a frame."
+
+      - q: "In the Hindi sentence ravi ne patthar se khidki tod di, which small word marks the instrument, the stone?"
+        options:
+          - "ne"
+          - "se"
+          - "di"
+          - "tod"
+        answer: B
+        explain: "The marker se goes with patthar and marks the tool. The marker ne marks the doer Ravi, and the verb tod di comes last."
+
+  # ------------------------------------------------------------------ Part 2
+  - slug: u4-p2
+    title: "Part 2: Semantic role labeling"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "How is semantic role labeling treated as a machine learning task in this part?"
+        options:
+          - "As sorting a list of words"
+          - "As classification, one label for each candidate phrase"
+          - "As regression of a number for each sentence"
+          - "As clustering of whole documents"
+        answer: B
+        explain: "Each candidate phrase of the parse tree gets one label, a role or NONE, so the task is classification."
+
+      - q: "What does the label NONE mean for a candidate phrase?"
+        options:
+          - "The phrase is the predicate"
+          - "The phrase contains no words"
+          - "The phrase is not an argument of this predicate"
+          - "The phrase is the first argument"
+        answer: C
+        explain: "NONE marks a phrase that is not an argument, for example the garden inside the phrase in the garden."
+
+      - q: "What does the path feature record?"
+        options:
+          - "The number of words in the phrase"
+          - "Whether the sentence is active or passive"
+          - "The main word of the phrase"
+          - "The route through the parse tree from the phrase to the predicate"
+        answer: D
+        explain: "The path goes up from the phrase to the common ancestor and then down to the predicate, for example NP up to S, down to VP, down to VBD."
+
+      - q: "Out of the 45 candidate phrases in the training set, how many were arguments?"
+        options:
+          - "34"
+          - "11"
+          - "12"
+          - "45"
+        answer: A
+        explain: "Thirty four of the 45 candidates were arguments, and the other 11 were labeled NONE."
+
+      - q: "When does the perceptron change its weights during training?"
+        options:
+          - "Whenever its guess is right"
+          - "When its guess is wrong, it raises the right label and lowers the wrong label for the seen features"
+          - "Only after the test sentences are scored"
+          - "Never, because the weights are fixed at the start"
+        answer: B
+        explain: "A wrong guess shifts the weights toward the gold label for the features of that phrase. Mistakes fall pass by pass."
+
+      - q: "When is a predicted argument counted as correct in the evaluation?"
+        options:
+          - "When only its label matches"
+          - "When only its span of words matches"
+          - "When both its span and its label match the gold annotation"
+          - "When the predicate is a verb"
+        answer: C
+        explain: "A hit needs the right span and the right label. Otherwise it is counted as a wrong or extra prediction and the gold argument is missed."
+
+      - q: "The test had 10 correct predictions out of 12 predicted arguments. What is the precision?"
+        options:
+          - "10 divided by 14"
+          - "10 divided by 2"
+          - "12 divided by 10"
+          - "10 divided by 12, about 0.83"
+        answer: D
+        explain: "Precision is the correct predictions divided by all predictions, so ten divided by twelve, about zero point eight three."
+
+      - q: "What happened to the test F1 when the head word and the preposition were added to the other features?"
+        options:
+          - "It rose from about 0.58 to 0.83"
+          - "It fell to zero"
+          - "It stayed exactly the same"
+          - "It dropped to 0.29"
+        answer: A
+        explain: "The head word and the preposition help to tell a place from a time and a receiver from an instrument, so F1 rose to 0.83."
+
+      - q: "Why did the program label on Monday wrongly?"
+        options:
+          - "The time label does not exist"
+          - "The word Monday and phrases starting with on never appeared in the training set"
+          - "The sentence was passive"
+          - "The path feature was missing"
+        answer: B
+        explain: "With no training example of such a phrase, the classifier could not tell a time from other phrases, so it guessed another label."
+
+      - q: "What is different about role labeling for Hindi and Telugu compared with English?"
+        options:
+          - "These languages have no verbs"
+          - "The verb comes first in every sentence"
+          - "Roles are shown by markers or endings, the verb comes last, and annotated data is smaller"
+          - "Role labeling is impossible for them"
+        answer: C
+        explain: "Hindi and Telugu show roles with markers such as ne and se or with endings, put the verb last, and have less annotated role data."
+
+  # ------------------------------------------------------------------ Part 3
+  - slug: u4-p3
+    title: "Part 3: Meaning representation, logical forms"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "What does the quantifier there exists say?"
+        options:
+          - "Something holds for every thing"
+          - "Something holds for no thing"
+          - "Something holds for at least one thing"
+          - "One formula implies another"
+        answer: C
+        explain: "There exists is the existential quantifier, true when at least one thing in the world satisfies the formula. For all is the quantifier for every thing."
+
+      - q: "Which sentence was true in the small world of the video?"
+        options:
+          - "Meera read every book"
+          - "A book was read by every student"
+          - "Ravi is not a student"
+          - "Every student read a book"
+        answer: D
+        explain: "Every student read some book, Asha and Ravi b one and Meera b two. But no book was read by all three, and Meera did not read every book."
+
+      - q: "In the small world, how is the reading with one book that all students read evaluated?"
+        options:
+          - "False, because no book was read by all three students"
+          - "True, because Asha read a book"
+          - "True, because there are two books"
+          - "It cannot be evaluated"
+        answer: A
+        explain: "The book b one fails at Meera and b two fails at Asha, so no single book works and that reading is false."
+
+      - q: "What does the scope of quantifiers refer to?"
+        options:
+          - "The number of words in the sentence"
+          - "The order of the quantifiers in the formula"
+          - "The size of the domain"
+          - "The length of the proof"
+        answer: B
+        explain: "Changing the order of for all and there exists changes the meaning. A sentence with two quantifiers can therefore be ambiguous."
+
+      - q: "What is the main advantage of event semantics in the video?"
+        options:
+          - "It fixes the number of arguments of every verb"
+          - "It cannot express a place or time"
+          - "An extra detail such as the place is just one more conjunct"
+          - "It removes the need for roles"
+        answer: C
+        explain: "With one event and named roles, a new detail is another conjunct, and the roles are the same agent, recipient and theme of Part One."
+
+      - q: "Why does Asha gave Ravi a book in the library entail Asha gave Ravi a book?"
+        options:
+          - "Both sentences mention Asha"
+          - "The lambda expression is the same"
+          - "The code guessed the answer"
+          - "Dropping the conjunct about the library leaves a weaker statement that must still be true"
+        answer: D
+        explain: "In event style the longer sentence has all the conjuncts of the shorter one plus one more, so the shorter one follows."
+
+      - q: "In the event formula for Asha gave Ravi a book in the library, what is the agent of the giving event?"
+        options:
+          - "asha"
+          - "ravi"
+          - "library"
+          - "b one"
+        answer: A
+        explain: "The agent is the giver, asha. Ravi is the recipient, the book is the theme and the library is the location."
+
+      - q: "What does beta reduction do to a lambda expression?"
+        options:
+          - "It deletes the whole formula"
+          - "It replaces the variable of a function by the argument it is applied to"
+          - "It adds a new quantifier"
+          - "It translates the sentence into Hindi"
+        answer: B
+        explain: "Beta reduction applies a function to its argument. Each step removes one lambda until no function application is left."
+
+      - q: "What formula results from reducing the meaning of Asha reads a book?"
+        options:
+          - "For all z, if z is a book then Asha read z"
+          - "Asha is a book"
+          - "There exists z such that z is a book and Asha read z"
+          - "There does not exist any book"
+        answer: C
+        explain: "The phrase a book contributes there exists z with book of z, and the verb contributes the relation read between Asha and z."
+
+      - q: "When does forward chaining stop?"
+        options:
+          - "As soon as the first rule fires"
+          - "When all questions have the answer yes"
+          - "After exactly three rounds in every problem"
+          - "When no rule produces a new fact"
+        answer: D
+        explain: "In the video, round three added nothing, so the process stopped with fifteen facts. A question that cannot be derived gets the answer no, not derivable."
+
+  # ------------------------------------------------------------------ Part 4
+  - slug: u4-p4
+    title: "Part 4: Semantic networks, frames and graph-based meaning"
+    status: approved
+    pass_percent: 70
+    questions:
+      - q: "In the semantic network of the video, why is the answer to Can Tara read no?"
+        options:
+          - "The node person says no"
+          - "The node student says no"
+          - "No node defines it"
+          - "The nearer node toddler says no, and the nearest definition wins"
+        answer: D
+        explain: "Tara is a toddler and toddler overrides the property of person, so the walk up the is a links stops at toddler with the answer no."
+
+      - q: "What does inheritance mean in a semantic network?"
+        options:
+          - "A node gets properties from the classes above it by following the is a links"
+          - "A node must repeat every property of its parent"
+          - "A node can have no properties at all"
+          - "The links are always drawn from top to bottom"
+        answer: A
+        explain: "Properties are stored once at the most general node and shared down the links, so asha need not repeat that people can read."
+
+      - q: "What is a frame in a frame-based representation?"
+        options:
+          - "A picture of a scene"
+          - "A template with typed slots that an instance fills"
+          - "A list of all verbs"
+          - "A kind of parse tree"
+        answer: B
+        explain: "A frame such as Giving has slots like giver, recipient, gift, place and time, each with a type, and an instance fills them."
+
+      - q: "When the Giving frame is filled from role labels, which label fills the recipient slot?"
+        options:
+          - "Arg0"
+          - "Arg1"
+          - "Arg2"
+          - "ArgM-LOC"
+        answer: C
+        explain: "Argument zero gives the giver, argument two the recipient, argument one the gift and the location modifier the place."
+
+      - q: "Why did the time slot stay empty for Asha gave Ravi a book in the library?"
+        options:
+          - "The frame has no time slot"
+          - "The role labeler failed"
+          - "The time was stored in another frame"
+          - "The sentence says nothing about the time, so no role matched the slot"
+        answer: D
+        explain: "A slot with no matching role stays empty, so four of the five slots were filled."
+
+      - q: "What is a reentrancy in the AMR of Ravi wants to read the book?"
+        options:
+          - "One node, the person, has two incoming edges, as wanter and as reader"
+          - "A sentence that is repeated twice"
+          - "A node that was removed from the graph"
+          - "A number that appears twice in the text"
+        answer: A
+        explain: "Ravi is both the doer of wanting and the doer of reading, so the same node is reached by two edges instead of being written twice."
+
+      - q: "How many triples did the AMR of Ravi wants to read the book have in the video?"
+        options:
+          - "5"
+          - "11"
+          - "6"
+          - "12"
+        answer: B
+        explain: "There are five concept triples, five relations and one attribute, the name text, which gives eleven triples in all."
+
+      - q: "How does a Smatch-style score compare a predicted AMR with a gold AMR?"
+        options:
+          - "It compares the length of the two sentences"
+          - "It counts only the number of nodes"
+          - "It counts matching triples, using the best match of the variable names"
+          - "It compares the word order of the sentences"
+        answer: C
+        explain: "Variable names are arbitrary, so the best alignment is searched, and then precision, recall and F1 are computed over the triples."
+
+      - q: "Why does the system answer not recorded for Where did Meera give a book?"
+        options:
+          - "No frame mentions Meera"
+          - "The question is not well formed"
+          - "Meera is not a person"
+          - "The matching frame has an empty place slot, and the system does not guess"
+        answer: D
+        explain: "The giver slot matches the second frame, but its place slot is empty, so the honest answer is that the place is not recorded."
+
+      - q: "Which statement about the AMR and the event formula of the same sentence is correct?"
+        options:
+          - "Both can describe the same wanting and reading events with the same doer"
+          - "The AMR needs the exact word order of the sentence"
+          - "The AMR has no roles"
+          - "A logical formula can never name an event"
+        answer: A
+        explain: "Both representations name a wanting event and a reading event with Ravi as the doer. One is a graph written as text and the other is a formula."
