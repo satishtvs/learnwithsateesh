@@ -3,6 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.admin import router as admin_router
+from app.analytics import EventContextMiddleware
+from app.analytics import router as events_router
+from app.growth import public_router as growth_public_router
+from app.growth import router as growth_router
+from app.likes import router as likes_router
+from app.seo import router as seo_router
 from app.catalogue import me_router as syllabus_router
 from app.catalogue import router as catalogue_router
 from app.courses import router as courses_router
@@ -21,6 +27,7 @@ from app.schemas import UserCreate, UserRead, UserUpdate
 from app.users import auth_backend, current_active_user, fastapi_users, google_backend, google_client
 
 app = FastAPI(title="LearnWithSateesh LMS API")
+app.add_middleware(EventContextMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -71,6 +78,11 @@ api.include_router(live_router)
 api.include_router(live_admin_router)
 api.include_router(feedback_router)
 api.include_router(feedback_admin_router)
+api.include_router(events_router)
+api.include_router(likes_router)
+api.include_router(growth_router)
+api.include_router(growth_public_router)
+api.include_router(seo_router)  # /api/share/..., /api/sitemap.xml, /api/robots.txt
 
 
 @api.get("/me", response_model=UserRead)
@@ -85,3 +97,4 @@ async def providers():
 
 
 app.include_router(api)
+app.include_router(seo_router)  # /share/..., /sitemap.xml, /robots.txt (served at the root when nginx proxies them)

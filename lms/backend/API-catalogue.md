@@ -160,3 +160,75 @@ Suggested flow: user picks university + year of joining -> call suggest-regulati
 `content/catalogue.yaml`, loaded by `app/catalogue_import.py` in `python -m app.seed` (the deploy seed step).
 Create-only for universities, regulations and branches; course metadata is only filled while empty, so values
 changed later in the database are kept. Add branches (ECE, EEE, ME, CE, ...) by appending them to that file.
+
+---
+
+# Growth endpoints
+
+All under `/api` unless noted. `src` tags match `^[a-z0-9][a-z0-9_-]{0,31}$`.
+
+## Free preview
+
+`is_preview` on a part means "watch without an account". Migration `0012` and the part importer switch it on for the first
+part of every course (the instructor can change it per part in the admin area). `GET /courses/{slug}/parts/{part}` answers
+`401 login_required` for other parts when nobody is signed in; watch reporting (`POST .../watch`) needs a student account,
+so visitors are never recorded as watchers.
+
+`CourseSummary` / `CourseOut` gained `thumbnail_id` (YouTube id of the first free-preview part, never a locked one) and
+`total_seconds` (sum of part lengths, `null` until every length is known). `PartSummary` gained `likes` (filled on
+`GET /courses/{slug}`). `PartOut` gained `id`, `like_count`, `liked`.
+
+## POST /parts/{id}/like, DELETE /parts/{id}/like, GET /parts/{id}/likes
+
+Helpful heart. `POST`/`DELETE` need a student account (`401` visitor, `403` instructor/admin), are idempotent, and return
+`{"count": 3, "liked": true}`. `GET` is public (`liked` is `false` for visitors). Unique per (user, part), table `part_likes`.
+
+## POST /events
+
+First-party analytics, `204` on success, `422` on invalid input, `429` above 60 events per minute per client (counted in
+memory only). Body (extra fields are rejected):
+
+```json
+{"type": "visit|part_view|preview_start|share_click", "visitor_id": "20 random chars", "src": "whatsapp",
+ "course": "machine-learning-r22", "part": "u1-p1", "referrer": "https://www.google.com/"}
+```
+
+`signup`, `part_complete`, `quiz_attempt` and `like` are written by the server itself when the real thing happens (never
+accepted from the browser); they take `src` and visitor id from the `X-LWS-Src` / `X-LWS-Vid` request headers the frontend
+adds. Bots (user agent looks like a crawler or link previewer) are ignored. Stored columns of `page_events`: `ts, type,
+user_id, part_id, course_id, source, visitor_id, referrer_host (host only), device (mobile|desktop)`. No IP address and no
+user agent are stored. The frontend sends nothing when the browser sends Do Not Track or Global Privacy Control.
+
+## GET /share/course/{slug}, GET /share/part/{course}/{part}  (also at `/api/share/...`)
+
+HTML with `<title>`, description, `og:*`, `twitter:card`, canonical link, and an immediate redirect to the SPA page with
+`?src=<src>` (default `share`). `og:image` is the part's YouTube thumbnail for free-preview parts, else `/og-image.png`.
+`404` for unknown or unpublished items. See `deploy/nginx-growth-snippet.conf` to serve them for ordinary URLs to crawlers.
+
+## GET /sitemap.xml, GET /robots.txt  (also at `/api/...`)
+
+Sitemap: home, `/courses`, every published course and published part. robots.txt disallows `/admin`, `/dashboard`, `/api/`.
+
+## GET /stats/public
+
+`{"enabled": false}` unless `SHOW_PUBLIC_COUNTERS=true`; then
+`{"enabled": true, "students": 120, "videos_watched": 800, "quizzes_taken": 340}`.
+
+## GET /site-config
+
+`{"youtube_channel_id": "UC...", "youtube_handle": "learnwithsateesh"}` for the Subscribe button.
+
+## GET /admin/growth?days=7|30|90  (role `admin` only: `401`/`403` otherwise)
+
+`totals` (visitors, visits, signups, preview_starts, parts_completed, quiz_attempts, quiz_pass_rate, likes, share_clicks),
+`by_source[]` (visits, signups, completions per src tag, `"(none)"` for untagged), `top_viewed[]`, `top_completion[]` and
+`lowest_helpful[]` (10 rows each; the last two need at least 3 views), `signups_per_day[]` (zero-filled),
+`tracking_started`. Parts completed, quiz attempts and likes come from the learning tables; the rest from `page_events`.
+
+## GET /admin/growth/youtube  (role `admin` only)
+
+`{"configured": false}` without `YOUTUBE_API_KEY`. Otherwise cached public statistics: `channel` (title, subscribers,
+views, videos), `videos[]` (views, likes, comments per course video), `total_views`, `fetched_at`, `refreshing` (the cache
+was older than 24 h, a background refresh started: ask again shortly) and `analytics_connected` (reserved for the later
+YouTube Analytics panel, always `false` now). Cache tables: `video_stats`, `channel_stats`.
+Refresh by CLI: `python -m app.refresh_youtube_stats [--force]` (skips if younger than 12 h).

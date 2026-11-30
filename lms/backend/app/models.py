@@ -287,3 +287,60 @@ class PartFeedback(Base):
     admin_note: Mapped[str] = mapped_column(Text, default="", server_default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class PartLike(Base):
+    """A signed-in learner marked a part as helpful. One like per (user, part)."""
+
+    __tablename__ = "part_likes"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"), primary_key=True)
+    part_id: Mapped[int] = mapped_column(ForeignKey("part.id", ondelete="CASCADE"), primary_key=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+EVENT_TYPES = ("visit", "part_view", "part_complete", "quiz_attempt", "signup", "like", "share_click", "preview_start")
+
+
+class PageEvent(Base):
+    """Privacy-friendly first-party analytics. No IP address and no user agent is stored: only a device class,
+    the referring host, the ?src= tag and a random visitor id that lives in the browser's localStorage."""
+
+    __tablename__ = "page_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
+    type: Mapped[str] = mapped_column(String(20), index=True)  # one of EVENT_TYPES
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("user.id", ondelete="SET NULL"), nullable=True)
+    part_id: Mapped[int | None] = mapped_column(ForeignKey("part.id", ondelete="SET NULL"), nullable=True, index=True)
+    course_id: Mapped[int | None] = mapped_column(ForeignKey("course.id", ondelete="SET NULL"), nullable=True)
+    source: Mapped[str | None] = mapped_column(String(32), nullable=True)  # the ?src= tag
+    visitor_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    referrer_host: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    device: Mapped[str | None] = mapped_column(String(10), nullable=True)  # "mobile" | "desktop"
+
+
+class VideoStat(Base):
+    """Public YouTube statistics for one video, refreshed from the YouTube Data API (see app/youtube_stats.py)."""
+
+    __tablename__ = "video_stats"
+
+    youtube_id: Mapped[str] = mapped_column(String(11), primary_key=True)
+    views: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    likes: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    comments: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class ChannelStat(Base):
+    """The channel's public numbers (one row, id=1)."""
+
+    __tablename__ = "channel_stats"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    channel_id: Mapped[str] = mapped_column(String(40), default="", server_default="")
+    title: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    subscribers: Mapped[int | None] = mapped_column(Integer, nullable=True)  # None when the channel hides them
+    views: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    videos: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

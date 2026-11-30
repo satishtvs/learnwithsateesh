@@ -48,3 +48,29 @@ native Postgres on 127.0.0.1:5432). The LMS is kept separate from it:
     sudo rm /etc/nginx/sites-enabled/learnwithsateesh && sudo nginx -t && sudo systemctl reload nginx
 
 The portfolio is untouched by either.
+
+## Growth release: configuration, migration and nginx
+
+**New settings** (all optional, in `.env`; see `.env.example`):
+
+| Variable | Purpose |
+|---|---|
+| `YOUTUBE_CHANNEL_ID` | The channel id (`UC...`) for the Subscribe button. Empty: the button links to `https://www.youtube.com/@<handle>?sub_confirmation=1` |
+| `YOUTUBE_HANDLE` | Channel handle without `@` (default `learnwithsateesh`; also used to look the channel up for the dashboard) |
+| `YOUTUBE_API_KEY` | Public YouTube Data API key for the Growth dashboard's YouTube block (subscribers, views, likes, comments). Empty: the block says "not configured" |
+| `SHOW_PUBLIC_COUNTERS` | `true` shows "students / videos watched / quizzes taken" on the home page. Default `false` |
+
+**Database.** Migration `0012` (`alembic upgrade head`, run by the container start) is additive: it creates `part_likes`,
+`page_events`, `video_stats` and `channel_stats`, and switches `is_preview` ON for the first part of each course that has
+no free-preview part (nothing is switched off). Back up first: `bash deploy/backup.sh`. Downgrade drops the four new
+tables and leaves the preview flags alone.
+
+**YouTube numbers.** Refreshed lazily when the owner opens Growth (cache older than 24 h) and by
+`docker compose -f docker-compose.prod.yml --env-file .env exec -T backend python -m app.refresh_youtube_stats`
+(skips when the cache is younger than 12 h; `--force` overrides). Suggested cron: `7 */12 * * *`.
+
+**Share previews and SEO (nginx).** `deploy/nginx-growth-snippet.conf` routes `/share/`, `/sitemap.xml` and `/robots.txt`
+to the backend and serves the server-rendered preview pages to link-preview bots on ordinary course/part URLs. It is not
+applied automatically: add it to the site file by hand, then `sudo nginx -t && sudo systemctl reload nginx`. Without it
+everything still works (the same pages are under `/api/share/...` and `/api/sitemap.xml`); only `robots.txt` and the
+sitemap are not at the site root, and pasted normal links preview generically.

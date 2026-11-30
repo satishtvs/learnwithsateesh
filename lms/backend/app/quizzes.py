@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.analytics import record_event
 from app.db import get_async_session
 from app.models import Unit, Course, Part, Quiz, QuizAttempt, User
 from app.users import current_active_user, current_learner, optional_user
@@ -263,6 +264,10 @@ async def submit_attempt(
         )
     )
     await session.commit()
+    quiz_part = (
+        await session.execute(select(Part).where(Part.course_id == quiz.course_id, Part.slug == quiz.slug))
+    ).scalar_one_or_none()
+    await record_event(session, "quiz_attempt", user=user, part=quiz_part, course_id=quiz.course_id)
     if passed:  # passing completes the part when its video has been watched too
         from app.progress import complete_if_ready
 

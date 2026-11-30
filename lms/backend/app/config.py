@@ -27,5 +27,14 @@ class Settings(BaseSettings):
     smtp_from: str = ""  # e.g. "Learn With Sateesh <no-reply@learnwithsateesh.in>"
     smtp_starttls: bool = True
 
+    # Growth features. All optional: nothing here is needed for the site to work.
+    # YouTube channel: the subscribe button uses the channel id when set, else the handle link.
+    youtube_channel_id: str = ""  # "UC..." (channel id)
+    youtube_handle: str = "learnwithsateesh"  # without the @
+    # Public (read-only) YouTube Data API key: lets the owner dashboard show views, likes and subscribers.
+    youtube_api_key: str = ""
+    # Public "students / videos watched / quizzes taken" strip on the home page. Off until the numbers look good.
+    show_public_counters: bool = False
+
 
 settings = Settings()

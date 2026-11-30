@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.analytics import record_event
 from app.courses import PartSummary, _course_query, _ordered_parts
 from app.db import get_async_session
 from app.models import Course, Part, PartProgress, Quiz, QuizAttempt, User
@@ -91,6 +92,7 @@ async def complete_if_ready(session: AsyncSession, user: User, part: Part) -> bo
     if row.completed_at is None:
         row.completed_at = datetime.now(timezone.utc)
         await session.commit()
+        await record_event(session, "part_complete", user=user, part=part)
     return True
 
 
@@ -226,10 +228,14 @@ async def set_part_completed(
             raise HTTPException(409, "Watch the whole video first.")
         if await part_quiz_passed(session, user, part) is False:
             raise HTTPException(409, "Pass the quiz first.")
+        newly = row.completed_at is None
         row.completed_at = row.completed_at or now  # keep the original completion time
     else:
+        newly = False
         row.completed_at = None
     await session.commit()
+    if newly:
+        await record_event(session, "part_complete", user=user, part=part)
     return await build_progress(session, user, course)
 
 

@@ -36,6 +36,9 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
             raise InvalidPasswordException(reason="Password must not be the same as your email address.")
 
     async def on_after_register(self, user: User, request: Request | None = None):
+        from app.analytics import record_event  # lazy: analytics imports this module
+
+        await record_event(self.user_db.session, "signup", user=user)
         if not user.is_verified:
             await self.request_verify(user, request)
 

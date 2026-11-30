@@ -56,6 +56,8 @@ async def import_part_data(session: AsyncSession, data: dict, notes_dir: Path = 
         session.add(course)
         await session.flush()
 
+    # The course may already exist without parts (the quiz importer creates courses first).
+    had_parts = (await session.execute(select(func.count(Part.id)).where(Part.course_id == course.id))).scalar_one() > 0
     created = 0
     for chdata in data["units"]:
         has_video = any(le.get("youtube_id") for le in chdata["parts"])
@@ -84,6 +86,12 @@ async def import_part_data(session: AsyncSession, data: dict, notes_dir: Path = 
             pos += 1
             created += 1
     await session.flush()
+    if not had_parts and created:
+        # A course that gets its first parts opens with a free preview: its first part (the instructor can change the flag later).
+        parts = list((await session.execute(select(Part).where(Part.course_id == course.id).order_by(Part.position))).scalars())
+        if parts and not any(le.is_preview for le in parts):
+            parts[0].is_preview = True
+            await session.flush()
     return created
 
 

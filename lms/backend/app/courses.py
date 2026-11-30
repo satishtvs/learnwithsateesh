@@ -17,6 +17,7 @@ class PartSummary(BaseModel):
     slug: str
     title: str
     is_preview: bool
+    likes: int = 0  # "Helpful" hearts; filled in on the course page's part lists
 
 
 class UnitOut(BaseModel):
@@ -57,6 +58,8 @@ class CourseMeta(BaseModel):
     part_count: int = 0  # published parts
     quiz_count: int = 0  # published quizzes
     has_preview: bool = False  # at least one published free-preview part
+    thumbnail_id: str | None = None  # YouTube id of the first free-preview part (its thumbnail); never a locked part
+    total_seconds: int | None = None  # summed video length; None until every part's length is known
 
 
 class CourseSummary(CourseMeta):
@@ -75,6 +78,9 @@ class CourseOut(CourseMeta):
 
 
 class PartOut(BaseModel):
+    id: int
+    like_count: int = 0  # "Helpful" hearts
+    liked: bool = False  # the signed-in user has liked this part
     slug: str
     title: str
     youtube_id: str
@@ -143,6 +149,8 @@ def _meta(course: Course, quiz_count: int) -> dict:
         part_count=len(parts),
         quiz_count=quiz_count,
         has_preview=any(p.is_preview for p in parts),
+        thumbnail_id=next((p.youtube_id for p in parts if p.is_preview), None),
+        total_seconds=sum(p.duration_seconds for p in parts) if parts and all(p.duration_seconds for p in parts) else None,
     )
 
 
@@ -209,13 +217,20 @@ async def get_course(slug: str, session: AsyncSession = Depends(get_async_sessio
     if course is None:
         raise HTTPException(404, "Course not found")
     quizzes = await _quiz_counts(session, [course.id])
+    from app.likes import like_counts  # lazy: likes.py imports the user and analytics modules
+
+    likes = await like_counts(session, [le.id for le in course.parts])
+
+    def summary(le: Part) -> PartSummary:
+        return PartSummary(slug=le.slug, title=le.title, is_preview=le.is_preview, likes=likes.get(le.id, 0))
+
     return CourseOut(
         **_meta(course, quizzes.get(course.id, 0)),
         slug=course.slug,
         title=course.title,
         description=course.description,
         overview_parts=[
-            PartSummary.model_validate(le) for le in _published(course.parts) if le.unit_id is None
+            summary(le) for le in _published(course.parts) if le.unit_id is None
         ],
         units=[
             UnitOut(
@@ -223,7 +238,7 @@ async def get_course(slug: str, session: AsyncSession = Depends(get_async_sessio
                 title=ch.title,
                 label=ch.label,
                 textbook_ref=ch.textbook_ref,
-                parts=[PartSummary.model_validate(le) for le in _published(ch.parts)],
+                parts=[summary(le) for le in _published(ch.parts)],
             )
             for ch in course.units
         ],
@@ -255,6 +270,9 @@ async def get_part(
         )
     ).first() is not None
 
+    from app.likes import like_state  # lazy: likes.py imports the user and analytics modules
+
+    hearts = await like_state(session, part.id, user)
     completed = False
     watched, watched_seconds = False, 0
     if user is not None:  # lazy import: progress.py imports this module
@@ -266,6 +284,9 @@ async def get_part(
         if pp is not None:
             watched, watched_seconds = pp.watched_at is not None, pp.watched_seconds or 0
     return PartOut(
+        id=part.id,
+        like_count=hearts.count,
+        liked=hearts.liked,
         completed=completed,
         watched=watched,
         watched_seconds=watched_seconds,
