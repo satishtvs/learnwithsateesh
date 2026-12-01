@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     youtube_handle: str = "learnwithsateesh"  # without the @
     # Student channels: "Join on WhatsApp / Telegram" buttons appear only when a link is set.
     whatsapp_channel_url: str = "https://whatsapp.com/channel/0029VbE3vvyHQbSC9GgDsa0b"
-    telegram_channel_url: str = ""
+    telegram_channel_url: str = "https://t.me/learnwithsateesh"
     # Public (read-only) YouTube Data API key: lets the owner dashboard show views, likes and subscribers.
     youtube_api_key: str = ""
     # Public "students / videos watched / quizzes taken" strip on the home page. Off until the numbers look good.
