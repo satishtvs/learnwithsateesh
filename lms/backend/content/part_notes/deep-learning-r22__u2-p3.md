@@ -56,7 +56,7 @@
 ### Bootstrap resamples
 - Draw with replacement, same size
 - Some examples are drawn twice, some left out
-- About 64 percent of examples appear
+- About 64 percent of examples appear (15 examples; about 63.2 percent for a large set)
 
 ### Averaging the members
 - 25 networks, each on its own resample

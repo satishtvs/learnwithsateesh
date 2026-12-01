@@ -255,7 +255,7 @@ quizzes:
           - "It keeps only half of the examples"
           - "It copies the original set unchanged"
         answer: A
-        explain: "Because of replacement, on average only about 64.5 percent of the distinct examples appear in each resample."
+        explain: "Because of replacement, some examples are left out. With the 15 examples of the lesson, about 64.5 percent appear on average; for a large training set this tends to about 63.2 percent."
 
       - q: "How does bagging combine the members for a classification task?"
         options:
