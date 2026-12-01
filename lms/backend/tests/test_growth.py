@@ -254,7 +254,8 @@ async def test_public_counters_off_by_default_and_on_with_flag(client, monkeypat
 async def test_site_config(client, monkeypatch):
     monkeypatch.setattr(settings, "youtube_channel_id", "UC123")
     r = (await client.get("/api/site-config")).json()
-    assert r == {"youtube_channel_id": "UC123", "youtube_handle": settings.youtube_handle}
+    assert r == {"youtube_channel_id": "UC123", "youtube_handle": settings.youtube_handle,
+                 "whatsapp_channel_url": settings.whatsapp_channel_url, "telegram_channel_url": settings.telegram_channel_url}
 
 
 # ------------------------------------------------------------------ 6. dashboard

@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { getPublicStats, listCourses, type CourseProgress, type CourseSummary } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { CourseGrid } from './courses'
-import { SubscribeButton } from './engage'
+import { ChannelButtons, SubscribeButton } from './engage'
 import { SEMESTERS, shortTitle } from './format'
 import { useAllProgress, useCatalogue, useSemesterCourses, useSyllabus } from './state'
 import { SyllabusForm } from './syllabus-form'
@@ -264,6 +264,7 @@ function VisitorHome() {
         <div className="cta-actions">
           <Link className="btn accent" to="/register">Create a free account</Link>
           <SubscribeButton />
+          <ChannelButtons />
         </div>
       </section>
     </>

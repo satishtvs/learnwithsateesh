@@ -225,6 +225,8 @@ export async function unlikePart(id: number): Promise<LikeState> {
 export interface SiteConfig {
   youtube_channel_id: string
   youtube_handle: string
+  whatsapp_channel_url?: string
+  telegram_channel_url?: string
 }
 export async function getSiteConfig(): Promise<SiteConfig> {
   return (await request('/site-config')).json()

@@ -359,8 +359,13 @@ async def public_stats(session: AsyncSession = Depends(get_async_session)):
 class SiteConfig(BaseModel):
     youtube_channel_id: str
     youtube_handle: str
+    whatsapp_channel_url: str = ""
+    telegram_channel_url: str = ""
 
 
 @public_router.get("/site-config", response_model=SiteConfig)
 async def site_config():
-    return SiteConfig(youtube_channel_id=settings.youtube_channel_id, youtube_handle=settings.youtube_handle)
+    return SiteConfig(
+        youtube_channel_id=settings.youtube_channel_id, youtube_handle=settings.youtube_handle,
+        whatsapp_channel_url=settings.whatsapp_channel_url, telegram_channel_url=settings.telegram_channel_url,
+    )

@@ -827,6 +827,11 @@ a.stat:hover { border-color: var(--orange); }
 .btn.yt { background: #c4161c; color: #fff !important; }
 .btn.yt:hover { background: #a61217; }
 .btn.yt.block { display: flex; width: 100%; }
+.btn.wa { background: #128c4b; color: #fff !important; }
+.btn.wa:hover { background: #0e723d; }
+.btn.tg { background: #1f7fbf; color: #fff !important; }
+.btn.tg:hover { background: #18689c; }
+.btn.wa.block, .btn.tg.block { display: flex; width: 100%; }
 .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent-text); text-decoration: underline; cursor: pointer; font: inherit; }
 .share-wrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }

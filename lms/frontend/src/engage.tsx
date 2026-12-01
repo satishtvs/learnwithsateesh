@@ -53,6 +53,29 @@ export function ShareRedirect({ kind }: { kind: 'course' | 'part' }) {
   return <Navigate to={`${to}${loc.search}`} replace />
 }
 
+// ---------------------------------------------------------------- Student channels
+/** "Join on WhatsApp" and "Join on Telegram": each shows only when its link is set on the server. */
+export function ChannelButtons({ className = '' }: { className?: string }) {
+  const cfg = useQuery({ queryKey: ['site-config'], queryFn: getSiteConfig, staleTime: Infinity })
+  const wa = cfg.data?.whatsapp_channel_url
+  const tg = cfg.data?.telegram_channel_url
+  if (!wa && !tg) return null
+  return (
+    <>
+      {wa && (
+        <a className={`btn wa ${className}`} href={wa} target="_blank" rel="noreferrer noopener" aria-label="Join our WhatsApp channel (opens WhatsApp in a new tab)">
+          <Icon name="whatsapp" size={17} /> Join on WhatsApp
+        </a>
+      )}
+      {tg && (
+        <a className={`btn tg ${className}`} href={tg} target="_blank" rel="noreferrer noopener" aria-label="Join our Telegram channel (opens Telegram in a new tab)">
+          <Icon name="telegram" size={17} /> Join on Telegram
+        </a>
+      )}
+    </>
+  )
+}
+
 // ---------------------------------------------------------------- Subscribe on YouTube
 /** A plain link to the channel with the "confirm subscription" prompt. No Google sign-in, no Google script on our page. */
 export function SubscribeButton({ className = '' }: { className?: string }) {
@@ -107,6 +130,7 @@ export function LikeBar({ part, courseSlug, partSlug, signedIn, staff }: { part:
           <Icon name="external" size={15} /> Like on YouTube
         </a>
         <SubscribeButton />
+        <ChannelButtons />
       </div>
       {prompt && !signedIn && (
         <p className="like-prompt note small" role="status">

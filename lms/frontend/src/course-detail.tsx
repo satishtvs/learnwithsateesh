@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { claimCertificate, getCourse, getCourseProgress, listCourseQuizzes, type PartSummary, type QuizSummary } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { CourseMetaPills, QuizStatus } from './courses'
-import { ShareButton, SubscribeButton } from './engage'
+import { ChannelButtons, ShareButton, SubscribeButton } from './engage'
 import { usePageMeta } from './meta'
 import { groupRefs, minutesText, partGroups, plural, progressDetail, shortTitle } from './format'
 import { CourseTile, Icon, Loading, PreviewBanner, ProgressBar } from './ui'
@@ -290,6 +290,7 @@ export function CoursePage() {
           )}
           <ShareButton course={slug} title={data.title} label="Share this course" block />
           <SubscribeButton className="block" />
+          <ChannelButtons className="block" />
         </aside>
       </div>
     </>
