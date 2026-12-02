@@ -39,7 +39,7 @@ quizzes:
           - "14"
           - "24"
         answer: B
-        explain: "(m+1)L + (L+1)n = (3+1)(4) + (4+1)(2) = 16 + 10 = 26."
+        explain: "$(m+1)L + (L+1)n = (3+1)(4) + (4+1)(2) = 16 + 10 = 26$."
 
       - q: "What goes wrong if every hidden node uses a linear activation?"
         options:
@@ -61,30 +61,30 @@ quizzes:
 
       - q: "In the forward pass, what is computed at a hidden node j?"
         options:
-          - "The activation a_j = g(z_j), where z_j is the weighted sum of the inputs plus the bias"
+          - "The activation $a_j = g(z_j)$, where $z_j$ is the weighted sum of the inputs plus the bias"
           - "The error between the target and the output"
-          - "The gradient of E with respect to each weight"
+          - "The gradient of $E$ with respect to each weight"
           - "The weighted sum of the output errors"
         answer: A
         explain: "Going forwards means net input then activation, layer by layer. Errors and gradients belong to the backward pass."
 
-      - q: "Which activation function gives outputs between -1 and 1?"
+      - q: "Which activation function gives outputs between $-1$ and 1?"
         options:
           - "Sigmoid"
           - "ReLU"
           - "Tanh"
           - "Step"
         answer: C
-        explain: "Tanh is a stretched sigmoid with range (-1, 1). Sigmoid gives (0, 1) and ReLU gives 0 or more."
+        explain: "Tanh is a stretched sigmoid with range $(-1, 1)$. Sigmoid gives $(0, 1)$ and ReLU gives 0 or more."
 
-      - q: "What is the sigmoid output when the net input z = 0?"
+      - q: "What is the sigmoid output when the net input $z = 0$?"
         options:
           - "0.5"
           - "0"
           - "1"
           - "0.25"
         answer: A
-        explain: "1 / (1 + e^0) = 1/2 = 0.5, the middle of the sigmoid curve."
+        explain: "$1/(1 + e^0) = 1/2 = 0.5$, the middle of the sigmoid curve."
 
       - q: "How many weights does a 2-3-1 MLP have, counting biases at the hidden and output nodes?"
         options:
@@ -93,7 +93,7 @@ quizzes:
           - "15"
           - "13"
         answer: D
-        explain: "(2+1)(3) + (3+1)(1) = 9 + 4 = 13."
+        explain: "$(2+1)(3) + (3+1)(1) = 9 + 4 = 13$."
 
       - q: "Which output node is the usual choice for a regression problem?"
         options:
@@ -130,30 +130,30 @@ quizzes:
 
       - q: "For a sigmoid output node, the output delta is:"
         options:
-          - "(y - t) only"
-          - "(t - y) times the input"
-          - "(y - t) y (1 - y)"
-          - "y (1 - y) times the sum of the next layer's weights"
+          - "$(y - t)$ only"
+          - "$(t - y)$ times the input"
+          - '$(y - t)\,y\,(1 - y)$'
+          - '$y\,(1 - y)$ times the sum of the next layer''s weights'
         answer: C
-        explain: "delta_k = (y_k - t_k) g'(u_k), and for the sigmoid g' = y(1 - y). The last option is the form of the hidden delta."
+        explain: '$\delta_k = (y_k - t_k)\,g''(u_k)$, and for the sigmoid $g'' = y(1 - y)$. The last option is the form of the hidden delta.'
 
-      - q: "If a sigmoid node has activation a = 0.5, what is g'(z) at that node?"
+      - q: "If a sigmoid node has activation $a = 0.5$, what is $g'(z)$ at that node?"
         options:
           - "0.5"
           - "1.0"
           - "0.0"
           - "0.25"
         answer: D
-        explain: "g' = a(1 - a) = 0.5 x 0.5 = 0.25, which is the largest value the sigmoid derivative can take."
+        explain: '$g'' = a(1 - a) = 0.5 \times 0.5 = 0.25$, which is the largest value the sigmoid derivative can take.'
 
-      - q: "In the update w(k,j) = w(k,j) - eta delta_k a_j, what is a_j?"
+      - q: 'In the update $w_{kj} \leftarrow w_{kj} - \eta\,\delta_k\,a_j$, what is $a_j$?'
         options:
           - "The target of output node k"
           - "The activation of hidden node j, which feeds the weight being updated"
           - "The learning rate"
           - "The derivative of the sigmoid"
         answer: B
-        explain: "A weight's gradient is the delta of the node it feeds times the value that comes through it, here the hidden activation a_j."
+        explain: "A weight's gradient is the delta of the node it feeds times the value that comes through it, here the hidden activation $a_j$."
 
       - q: "What is the difference between batch and sequential (online) training?"
         options:
@@ -166,48 +166,48 @@ quizzes:
 
       - q: "Which error function does back-propagation usually minimise?"
         options:
-          - "E = 1/2 times the sum over outputs of (t - y)^2"
+          - '$E = \frac{1}{2} \sum_{\text{outputs}} (t - y)^2$'
           - "The number of weights"
           - "The sum of the inputs"
           - "The learning rate"
         answer: A
         explain: "The squared error is small when outputs match targets, and gradient descent lowers it step by step."
 
-      - q: "A sigmoid output node has y = 0.8 and target t = 1. What is its delta, (y - t) y (1 - y)?"
+      - q: 'A sigmoid output node has $y = 0.8$ and target $t = 1$. What is its delta, $(y - t)\,y\,(1 - y)$?'
         options:
           - "-0.2"
           - "0.032"
           - "-0.16"
           - "-0.032"
         answer: D
-        explain: "(0.8 - 1) x 0.8 x 0.2 = -0.2 x 0.16 = -0.032."
+        explain: '$(0.8 - 1) \times 0.8 \times 0.2 = -0.2 \times 0.16 = -0.032$.'
 
-      - q: "What happens in gradient descent if the learning rate eta is too large?"
+      - q: 'What happens in gradient descent if the learning rate $\eta$ is too large?'
         options:
           - "The updates can overshoot the minimum and the error may grow"
           - "Training becomes very slow but safe"
           - "The weights never change"
           - "The hidden nodes are removed"
         answer: A
-        explain: "A big step jumps over the valley floor. Too small an eta is the opposite problem, very slow progress."
+        explain: 'A big step jumps over the valley floor. Too small an $\eta$ is the opposite problem, very slow progress.'
 
       - q: "Which expression is the hidden delta for node j?"
         options:
-          - "(y - t) y (1 - y)"
-          - "eta times the input"
-          - "a_j (1 - a_j) times the sum over k of w(k,j) delta_k"
+          - '$(y - t)\,y\,(1 - y)$'
+          - '$\eta$ times the input'
+          - '$a_j(1 - a_j)$ times $\sum_k w_{kj}\,\delta_k$'
           - "The target minus the output"
         answer: C
-        explain: "The output deltas are passed back along the weights w(k,j) and multiplied by the local sigmoid derivative a_j(1 - a_j)."
+        explain: "The output deltas are passed back along the weights $w_{kj}$ and multiplied by the local sigmoid derivative $a_j(1 - a_j)$."
 
-      - q: "Take w = 0.3, eta = 0.5, delta_k = 0.2 and a_j = 0.6. What is the new weight after w = w - eta delta_k a_j?"
+      - q: 'Take $w = 0.3$, $\eta = 0.5$, $\delta_k = 0.2$ and $a_j = 0.6$. What is the new weight after $w \leftarrow w - \eta\,\delta_k\,a_j$?'
         options:
           - "0.36"
           - "0.30"
           - "0.18"
           - "0.24"
         answer: D
-        explain: "The change is 0.5 x 0.2 x 0.6 = 0.06, so w = 0.3 - 0.06 = 0.24."
+        explain: 'The change is $0.5 \times 0.2 \times 0.6 = 0.06$, so $w = 0.3 - 0.06 = 0.24$.'
 
   # ------------------------------------------------------------------ Part 3
   - slug: u2-p3
@@ -254,7 +254,7 @@ quizzes:
       - q: "For a classification problem with 3 classes, which setup is typical?"
         options:
           - "One linear output with targets 1, 2 and 3"
-          - "Three outputs with one-of-N targets such as (0,1,0), usually with softmax"
+          - "Three outputs with one-of-N targets such as $(0, 1, 0)$, usually with softmax"
           - "Three hidden layers and one sigmoid output"
           - "No output layer"
         answer: B
@@ -294,7 +294,7 @@ quizzes:
           - "It stays exactly the same"
           - "It reaches zero at once"
         answer: B
-        explain: "Huge steps keep overshooting the minimum. Tune eta on the validation set."
+        explain: 'Huge steps keep overshooting the minimum. Tune $\eta$ on the validation set.'
 
       - q: "There are 600 examples, split 50 percent training, 25 percent validation and 25 percent test. How many are in the validation set?"
         options:
@@ -329,14 +329,14 @@ quizzes:
         answer: C
         explain: "The output is linear in the hidden activations, so least squares gives the weights directly. k-means is used earlier, to place the centres."
 
-      - q: "In an RBF network with Gaussian units, what does making sigma very small do?"
+      - q: 'In an RBF network with Gaussian units, what does making $\sigma$ very small do?'
         options:
           - "Every unit responds to the whole input space"
           - "The output becomes constant"
           - "The weights become huge"
           - "The bumps stop overlapping, so the network fits poorly between the centres"
         answer: D
-        explain: "A small width gives narrow bumps with gaps between them. A very wide sigma is the opposite problem, with large weights."
+        explain: 'A small width gives narrow bumps with gaps between them. A very wide $\sigma$ is the opposite problem, with large weights.'
 
       - q: "Which statement best describes the curse of dimensionality?"
         options:
@@ -345,7 +345,7 @@ quizzes:
           - "Distances become easier to measure in high dimensions"
           - "It only affects neural networks"
         answer: A
-        explain: "To hold 10 percent of the data, a cube needs an edge of about 0.98 at d = 100, so no neighbourhood is truly local."
+        explain: "To hold 10 percent of the data, a cube needs an edge of about 0.98 at $d = 100$, so no neighbourhood is truly local."
 
       - q: "Compared with a linear spline, a cubic spline with the same knots:"
         options:
@@ -365,14 +365,14 @@ quizzes:
         answer: A
         explain: "k-means places the centres where the data lies. The output weights are then found by least squares."
 
-      - q: "A Gaussian RBF unit uses phi = exp(-d^2 / (2 sigma^2)). What is phi when the input is exactly at the centre, d = 0?"
+      - q: 'A Gaussian RBF unit uses $\phi = \exp(-d^2 / (2\sigma^2))$. What is $\phi$ when the input is exactly at the centre, $d = 0$?'
         options:
           - "0"
           - "0.5"
           - "2"
           - "1"
         answer: D
-        explain: "exp(0) = 1, the largest value. The response falls as the input moves away from the centre."
+        explain: '$\exp(0) = 1$, the largest value. The response falls as the input moves away from the centre.'
 
       - q: "Why is training an RBF network usually faster and repeatable compared with an MLP?"
         options:
@@ -416,41 +416,41 @@ quizzes:
         answer: B
         explain: "A wide margin is more robust to noise in new data, so the SVM maximises it."
 
-      - q: "If the margin equals 2 / |w|, how do we make the margin larger?"
+      - q: 'If the margin equals $2/\lVert w \rVert$, how do we make the margin larger?'
         options:
-          - "Increase the length of w"
+          - "Increase the length of $w$"
           - "Increase the number of support vectors"
           - "Add more training points"
-          - "Make w shorter, which is why we minimise 1/2 |w|^2"
+          - 'Make $w$ shorter, which is why we minimise $\frac{1}{2}\lVert w \rVert^2$'
         answer: D
-        explain: "Margin is inversely proportional to the length of w, so minimising |w|^2 subject to the class constraints maximises the margin."
+        explain: 'Margin is inversely proportional to the length of $w$, so minimising $\lVert w \rVert^2$ subject to the class constraints maximises the margin.'
 
-      - q: "In the dual form w = sum of alpha_i t_i x_i, which training points have alpha_i greater than zero?"
+      - q: 'In the dual form $w = \sum_i \alpha_i t_i x_i$, which training points have $\alpha_i$ greater than zero?'
         options:
           - "All of them"
           - "Only the points far from the line"
           - "Only the support vectors"
-          - "Only the points of class +1"
+          - "Only the points of class $+1$"
         answer: C
-        explain: "Points not on the margin edges have alpha = 0, so removing them would not change the line at all."
+        explain: 'Points not on the margin edges have $\alpha = 0$, so removing them would not change the line at all.'
 
-      - q: "In a soft-margin SVM, what does a very large C do?"
+      - q: "In a soft-margin SVM, what does a very large $C$ do?"
         options:
           - "Punishes margin violations heavily, giving a narrower margin that fits the training data closely"
           - "Makes the margin wider and ignores errors"
           - "Removes the slack variables"
           - "Turns the SVM into a regression model"
         answer: A
-        explain: "C weighs the slack penalty against margin width. Large C means few violations are allowed, so the margin shrinks and noise can hurt."
+        explain: "$C$ weighs the slack penalty against margin width. Large $C$ means few violations are allowed, so the margin shrinks and noise can hurt."
 
       - q: "What does the kernel trick allow an SVM to do?"
         options:
           - "Skip training altogether"
-          - "Work in a high-dimensional feature space by evaluating K(x, z), without computing phi(x) explicitly"
+          - 'Work in a high-dimensional feature space by evaluating $K(x, z)$, without computing $\phi(x)$ explicitly'
           - "Handle more than two classes without extra classifiers"
-          - "Avoid choosing C"
+          - "Avoid choosing $C$"
         answer: B
-        explain: "K(x, z) equals the inner product phi(x).phi(z), so non-linear boundaries are possible while only kernel values are computed."
+        explain: '$K(x, z)$ equals the inner product $\phi(x) \cdot \phi(z)$, so non-linear boundaries are possible while only kernel values are computed.'
 
       - q: "Where do the support vectors of a linear SVM lie?"
         options:
@@ -461,16 +461,16 @@ quizzes:
         answer: C
         explain: "These are the points closest to the line. Only they decide where the line goes."
 
-      - q: "If |w| = 2, what is the margin 2 / |w|?"
+      - q: 'If $\lVert w \rVert = 2$, what is the margin $2/\lVert w \rVert$?'
         options:
           - "1"
           - "4"
           - "2"
           - "0.5"
         answer: A
-        explain: "Margin = 2 / 2 = 1. A shorter w would give a wider margin."
+        explain: "Margin $= 2/2 = 1$. A shorter $w$ would give a wider margin."
 
-      - q: "What does a small C do in a soft-margin SVM?"
+      - q: "What does a small $C$ do in a soft-margin SVM?"
         options:
           - "It forbids all errors"
           - "It removes the kernel"
@@ -479,20 +479,20 @@ quizzes:
         answer: D
         explain: "With a small slack penalty, the SVM prefers a wide margin even if some points are inside it or misclassified."
 
-      - q: "A problem has 4 classes. How many classifiers does one-versus-one need, K(K-1)/2?"
+      - q: "A problem has 4 classes. How many classifiers does one-versus-one need, $K(K-1)/2$?"
         options:
           - "4"
           - "6"
           - "8"
           - "12"
         answer: B
-        explain: "4 x 3 / 2 = 6, one classifier for every pair of classes. One-versus-rest would need 4."
+        explain: '$4 \times 3 / 2 = 6$, one classifier for every pair of classes. One-versus-rest would need 4.'
 
-      - q: "What is the risk of a very large gamma in the Gaussian kernel?"
+      - q: 'What is the risk of a very large $\gamma$ in the Gaussian kernel?'
         options:
           - "The margin becomes infinite"
           - "The SVM stops using support vectors"
           - "The model overfits, with each point creating its own tiny region"
           - "The model becomes linear"
         answer: C
-        explain: "A large gamma makes each kernel bump very narrow, so the boundary wraps around individual training points. Choose gamma and C by cross validation."
+        explain: 'A large $\gamma$ makes each kernel bump very narrow, so the boundary wraps around individual training points. Choose $\gamma$ and $C$ by cross validation.'

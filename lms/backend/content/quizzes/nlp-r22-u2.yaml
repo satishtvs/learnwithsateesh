@@ -177,7 +177,7 @@ quizzes:
           - "0.5"
           - "0.333"
         answer: D
-        explain: "Six divided by eighteen is 0.333."
+        explain: "$6/18$ is 0.333."
 
       - q: "What is true of the probabilities of all rules that have the same left side?"
         options:
@@ -360,7 +360,7 @@ quizzes:
           - "28"
           - "49"
         answer: C
-        explain: "There is one cell for every span of neighboring words, and 7 words have 7 times 8 divided by 2, which is 28 spans."
+        explain: 'There is one cell for every span of neighboring words, and 7 words have $7 \times 8/2$, which is 28 spans.'
 
       - q: "In which order are the CKY cells filled?"
         options:
@@ -380,14 +380,14 @@ quizzes:
         answer: D
         explain: "One way is VP plus PP, the other is VBD plus NP. Both give a VP over words 3 to 7, so the chart stores the two readings together."
 
-      - q: "How does the work of the CKY chart grow with the number of words n?"
+      - q: "How does the work of the CKY chart grow with the number of words $n$?"
         options:
-          - "About n cubed"
+          - "About $n^3$"
           - "Exponentially, like the number of parses"
           - "It stays constant"
           - "In a straight line"
         answer: A
-        explain: "The number of split points checked is n times n squared minus 1, divided by 6, which is 56 for 7 words."
+        explain: "The number of split points checked is $n(n^2 - 1)/6$, which is 56 for 7 words."
 
       - q: "How are the trees read back from a CKY chart?"
         options:
@@ -420,7 +420,7 @@ quizzes:
           - "The larger of the two cells only"
           - "The average of the two cells"
         answer: B
-        explain: "For the VP over words 3 to 7, way A was 0.333 times 0.00877 times 0.171, which is 5.0e-04."
+        explain: 'For the VP over words 3 to 7, way A was $0.333 \times 0.00877 \times 0.171$, which is $5.0 \times 10^{-4}$.'
 
       - q: "Why can Viterbi CKY keep only the best way to build a symbol?"
         options:
@@ -438,16 +438,16 @@ quizzes:
           - "Way A, which is 5.67 times better than way B"
           - "Neither, the cell stayed empty"
         answer: C
-        explain: "Way A (VP plus PP) had 5.0e-04 and way B (VBD plus NP) had 8.83e-05, so way A is 5.67 times better."
+        explain: 'Way A (VP plus PP) had $5.0 \times 10^{-4}$ and way B (VBD plus NP) had $8.83 \times 10^{-5}$, so way A is 5.67 times better.'
 
       - q: "What probability did the top cell hold for the example sentence?"
         options:
-          - "1.56e-05"
-          - "1.04e-04"
+          - '$1.56 \times 10^{-5}$'
+          - '$1.04 \times 10^{-4}$'
           - "0.333"
-          - "8.83e-05"
+          - '$8.83 \times 10^{-5}$'
         answer: D
-        explain: "The top cell held S with 8.83e-05, the same value as the product of the rule probabilities of tree A."
+        explain: 'The top cell held S with $8.83 \times 10^{-5}$, the same value as the product of the rule probabilities of tree A.'
 
       - q: "Which action of the arc-standard parser moves the next word from the buffer onto the stack?"
         options:
@@ -465,7 +465,7 @@ quizzes:
           - "Moves a word back to the buffer"
           - "Adds a new root"
         answer: A
-        explain: "With s1 on top and s2 below it, LEFT-ARC makes s1 the head of s2, records the arc, and removes s2 from the stack."
+        explain: "With $s_1$ on top and $s_2$ below it, LEFT-ARC makes $s_1$ the head of $s_2$, records the arc, and removes $s_2$ from the stack."
 
       - q: "How many transitions did the parser need for the 7-word sentence?"
         options:
@@ -474,7 +474,7 @@ quizzes:
           - "28"
           - "14"
         answer: D
-        explain: "There were 7 shifts, 3 left arcs and 4 right arcs. In general a sentence of n words needs 2n steps."
+        explain: "There were 7 shifts, 3 left arcs and 4 right arcs. In general a sentence of $n$ words needs $2n$ steps."
 
       - q: "How do the Viterbi method and the inside method differ?"
         options:
@@ -483,13 +483,13 @@ quizzes:
           - "Viterbi adds all ways; the inside method takes the maximum"
           - "Viterbi needs no probabilities"
         answer: B
-        explain: "For the example, the best parse has 8.83e-05, and the sum over both parses is about 1.04e-04, so tree A holds 85 percent."
+        explain: 'For the example, the best parse has $8.83 \times 10^{-5}$, and the sum over both parses is about $1.04 \times 10^{-4}$, so tree A holds 85 percent.'
 
       - q: "How does transition-based parsing compare with the CKY chart?"
         options:
           - "It is slower and always exact"
-          - "Both take about n cubed steps"
-          - "It takes about 2n steps but is greedy, while CKY takes about n cubed steps and is exact for its grammar"
+          - "Both take about $n^3$ steps"
+          - "It takes about $2n$ steps but is greedy, while CKY takes about $n^3$ steps and is exact for its grammar"
           - "CKY is greedy and transition parsing is exact"
         answer: C
         explain: "At 43 words the transition parser needs 86 steps while the chart checks 13,244 split points. The price is that a wrong greedy action cannot be undone."

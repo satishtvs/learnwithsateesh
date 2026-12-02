@@ -39,7 +39,7 @@ quizzes:
           - "1.00"
           - "1.65"
         answer: A
-        explain: "Gain = entropy before minus weighted entropy after = 1.0 - 0.65 = 0.35."
+        explain: "Gain = entropy before minus weighted entropy after $= 1.0 - 0.65 = 0.35$."
 
       - q: "At each node, which feature does the ID3 algorithm choose to split on?"
         options:
@@ -93,7 +93,7 @@ quizzes:
           - "0.0441"
           - "0.0817"
         answer: C
-        explain: "0.1258 - 0.0817 = 0.0441. Weather is better than Bus, but both lose to Exam soon (0.35)."
+        explain: "$0.1258 - 0.0817 = 0.0441$. Weather is better than Bus, but both lose to Exam soon (0.35)."
 
       - q: "Which method does C4.5 use to fix the bias of information gain towards features with many values?"
         options:
@@ -126,7 +126,7 @@ quizzes:
           - "0.5"
           - "0.75"
         answer: B
-        explain: "G = 1 - (0.75^2 + 0.25^2) = 1 - 0.5625 - 0.0625 = 0.375."
+        explain: "$G = 1 - (0.75^2 + 0.25^2) = 1 - 0.5625 - 0.0625 = 0.375$."
 
       - q: "A split sends 4 examples left (Gini 0) and 6 examples right (Gini 0.2778). What is the weighted Gini?"
         options:
@@ -135,7 +135,7 @@ quizzes:
           - "0.4"
           - "0.1667"
         answer: D
-        explain: "Weighted Gini = (4/10) x 0 + (6/10) x 0.2778 = 0.1667."
+        explain: 'Weighted Gini $= (4/10) \times 0 + (6/10) \times 0.2778 = 0.1667$.'
 
       - q: "How does CART differ from ID3 in the way it splits a node?"
         options:
@@ -144,7 +144,7 @@ quizzes:
           - "CART never uses thresholds"
           - "CART can only handle classification"
         answer: A
-        explain: "CART always asks a yes/no question, such as x <= t. ID3 in its basic form branches on every value of a discrete feature."
+        explain: 'CART always asks a yes/no question, such as $x \le t$. ID3 in its basic form branches on every value of a discrete feature.'
 
       - q: "In a regression tree, a leaf holds the targets 3.0, 3.4, 2.8 and 3.2. What does the leaf predict?"
         options:
@@ -153,16 +153,16 @@ quizzes:
           - "3.1"
           - "12.4"
         answer: C
-        explain: "A regression leaf predicts the mean of its targets: (3.0 + 3.4 + 2.8 + 3.2) / 4 = 3.1."
+        explain: "A regression leaf predicts the mean of its targets: $(3.0 + 3.4 + 2.8 + 3.2)/4 = 3.1$."
 
-      - q: "In cost complexity pruning (error + alpha x number of leaves), what does a larger alpha do?"
+      - q: 'In cost complexity pruning ($\text{error} + \alpha \times \text{number of leaves}$), what does a larger $\alpha$ do?'
         options:
           - "It gives a bigger tree with more leaves"
           - "It gives a smaller tree, because size is punished more"
           - "It has no effect on the tree size"
           - "It changes the leaf values to the median"
         answer: B
-        explain: "A large alpha makes each leaf costly, so pruning removes more branches and leaves a smaller tree."
+        explain: 'A large $\alpha$ makes each leaf costly, so pruning removes more branches and leaves a smaller tree.'
 
       - q: "A node holds 5 examples, all from the same class. What is its Gini impurity?"
         options:
@@ -171,16 +171,16 @@ quizzes:
           - "0"
           - "0.25"
         answer: C
-        explain: "G = 1 - 1^2 = 0. A pure node has zero impurity, just like zero entropy."
+        explain: "$G = 1 - 1^2 = 0$. A pure node has zero impurity, just like zero entropy."
 
-      - q: "In the worked example, how many candidate splits were compared to find study <= 3.5 as the best?"
+      - q: 'In the worked example, how many candidate splits were compared to find study $\le 3.5$ as the best?'
         options:
           - "3"
           - "11"
           - "5"
           - "19"
         answer: B
-        explain: "Eleven candidate splits were tried, and study <= 3.5 had the lowest weighted Gini, 0.1667."
+        explain: 'Eleven candidate splits were tried, and study $\le 3.5$ had the lowest weighted Gini, 0.1667.'
 
       - q: "Where does CART place the candidate thresholds for a numeric feature?"
         options:
@@ -215,14 +215,14 @@ quizzes:
     status: approved
     pass_percent: 70
     questions:
-      - q: "A bootstrap sample of N examples is drawn with replacement. Roughly what fraction of the distinct examples appears in it?"
+      - q: "A bootstrap sample of $N$ examples is drawn with replacement. Roughly what fraction of the distinct examples appears in it?"
         options:
           - "About 50%"
           - "About 63.2%"
           - "100%"
           - "About 90%"
         answer: B
-        explain: "The chance that an item appears is 1 - (1 - 1/N)^N, which is close to 0.632 for large N. The rest are out-of-bag."
+        explain: "The chance that an item appears is $1 - (1 - 1/N)^N$, which is close to 0.632 for large $N$. The rest are out-of-bag."
 
       - q: "Three independent classifiers are each correct with probability 0.6. How accurate is their majority vote?"
         options:
@@ -231,7 +231,7 @@ quizzes:
           - "0.648"
           - "0.900"
         answer: C
-        explain: "Majority needs at least 2 correct: 3 x 0.6^2 x 0.4 + 0.6^3 = 0.432 + 0.216 = 0.648."
+        explain: 'Majority needs at least 2 correct: $3 \times 0.6^2 \times 0.4 + 0.6^3 = 0.432 + 0.216 = 0.648$.'
 
       - q: "What extra step makes a random forest different from plain bagging?"
         options:
@@ -242,21 +242,21 @@ quizzes:
         answer: C
         explain: "The random feature subset makes the trees less alike, so voting helps more."
 
-      - q: "In AdaBoost, a stump has a weighted error of 0.2. What is its alpha, which is 0.5 ln((1 - error) / error)?"
+      - q: 'In AdaBoost, a stump has a weighted error of 0.2. What is its $\alpha$, which is $0.5 \ln((1 - \text{error})/\text{error})$?'
         options:
           - "0.2"
           - "0.5"
           - "1.3863"
           - "0.6931"
         answer: D
-        explain: "alpha = 0.5 ln(0.8 / 0.2) = 0.5 ln 4 = 0.6931."
+        explain: '$\alpha = 0.5 \ln(0.8/0.2) = 0.5 \ln 4 = 0.6931$.'
 
       - q: "Which statement about bagging and boosting is correct?"
         options:
           - "Both train their models one after another"
           - "Bagging trains models in parallel and mainly reduces variance; boosting trains in sequence and mainly reduces bias"
           - "Boosting is more robust to noisy labels than bagging"
-          - "Bagging uses weighted votes with alpha; boosting uses equal votes"
+          - 'Bagging uses weighted votes with $\alpha$; boosting uses equal votes'
         answer: B
         explain: "Bagging is parallel with equal votes. Boosting is sequential with weighted votes and can chase noisy labels."
 
@@ -278,14 +278,14 @@ quizzes:
         answer: C
         explain: "About 63.2% of the distinct examples appear, so roughly 632 of 1000. The other 368 or so are out-of-bag."
 
-      - q: "A random forest data set has d = 16 features. About how many features does each split consider?"
+      - q: "A random forest data set has $d = 16$ features. About how many features does each split consider?"
         options:
           - "About 2"
           - "About 8"
           - "All 16"
           - "About 4"
         answer: D
-        explain: "The usual choice is about the square root of d, and sqrt(16) = 4."
+        explain: 'The usual choice is about the square root of $d$, and $\sqrt{16} = 4$.'
 
       - q: "What is stacking?"
         options:
@@ -318,43 +318,43 @@ quizzes:
           - "6.25"
           - "39.06"
         answer: A
-        explain: "The standard deviation is the square root of the variance: sqrt(6.25) = 2.5."
+        explain: 'The standard deviation is the square root of the variance: $\sqrt{6.25} = 2.5$.'
 
-      - q: "In a Gaussian mixture, what must be true about the weights pi_k?"
+      - q: 'In a Gaussian mixture, what must be true about the weights $\pi_k$?'
         options:
           - "They can be any real numbers"
           - "They are positive and add up to 1"
           - "They must all be equal"
-          - "They add up to the number of points N"
+          - "They add up to the number of points $N$"
         answer: B
         explain: "The weights are mixing proportions: probabilities of picking each component, so they sum to 1."
 
-      - q: "What is the responsibility of component k for a point x_n?"
+      - q: "What is the responsibility of component $k$ for a point $x_n$?"
         options:
-          - "The distance from x_n to the mean of component k"
-          - "The variance of component k"
-          - "The probability that component k produced x_n, given the current parameters"
-          - "The number of points assigned to component k"
+          - "The distance from $x_n$ to the mean of component $k$"
+          - "The variance of component $k$"
+          - "The probability that component $k$ produced $x_n$, given the current parameters"
+          - "The number of points assigned to component $k$"
         answer: C
-        explain: "Responsibility is a soft assignment: how likely it is that component k generated this point."
+        explain: "Responsibility is a soft assignment: how likely it is that component $k$ generated this point."
 
       - q: "Which describes one round of the EM algorithm for a Gaussian mixture?"
         options:
           - "Compute means first, then guess the responsibilities"
           - "E step: compute responsibilities; M step: re-estimate means, variances and weights using them"
           - "Assign each point fully to one cluster and stop"
-          - "Choose the number of components K using the test set"
+          - "Choose the number of components $K$ using the test set"
         answer: B
         explain: "EM alternates the two steps and the log-likelihood never decreases, though it may reach only a local maximum."
 
-      - q: "For the 2-D data, BIC is 1320.48 for K = 1, 1145.62 for K = 2 and 1170.01 for K = 3. Which K is chosen?"
+      - q: "For the 2-D data, BIC is 1320.48 for $K = 1$, 1145.62 for $K = 2$ and 1170.01 for $K = 3$. Which $K$ is chosen?"
         options:
-          - "K = 1"
-          - "K = 3"
-          - "K = 2"
+          - "$K = 1$"
+          - "$K = 3$"
+          - "$K = 2$"
           - "All three are equally good"
         answer: C
-        explain: "A lower BIC is better, and K = 2 has the lowest value (1145.62)."
+        explain: "A lower BIC is better, and $K = 2$ has the lowest value (1145.62)."
 
       - q: "For a Gaussian curve, about what share of values lies within 1 standard deviation of the mean?"
         options:
@@ -363,21 +363,21 @@ quizzes:
           - "99.73%"
           - "68.27%"
         answer: D
-        explain: "The 68-95-99.7 rule: 68.27% within 1 sigma, 95.45% within 2 sigma, 99.73% within 3 sigma."
+        explain: 'The 68-95-99.7 rule: 68.27% within $1\sigma$, 95.45% within $2\sigma$, 99.73% within $3\sigma$.'
 
       - q: "Between which values does a correlation coefficient always lie?"
         options:
-          - "-1 and +1"
+          - "$-1$ and $+1$"
           - "0 and 1"
           - "0 and 100"
-          - "-100 and +100"
+          - "$-100$ and $+100$"
         answer: A
-        explain: "Correlation is the covariance divided by both standard deviations, which forces it into the range -1 to +1."
+        explain: "Correlation is the covariance divided by both standard deviations, which forces it into the range $-1$ to $+1$."
 
       - q: "In a Gaussian mixture, which quantity is the hidden (latent) variable?"
         options:
           - "The mean of the data"
-          - "The number of data points N"
+          - "The number of data points $N$"
           - "Which component produced each data point"
           - "The value of BIC"
         answer: C
@@ -392,14 +392,14 @@ quizzes:
         answer: B
         explain: "Each E and M step can only improve or keep the log-likelihood. Restarting from several guesses helps avoid poor local maxima."
 
-      - q: "A mixture has three components. Two weights are pi_1 = 0.5 and pi_2 = 0.3. What is pi_3?"
+      - q: 'A mixture has three components. Two weights are $\pi_1 = 0.5$ and $\pi_2 = 0.3$. What is $\pi_3$?'
         options:
           - "0.8"
           - "0.5"
           - "0.3"
           - "0.2"
         answer: D
-        explain: "The weights must add up to 1, so pi_3 = 1 - 0.5 - 0.3 = 0.2."
+        explain: 'The weights must add up to 1, so $\pi_3 = 1 - 0.5 - 0.3 = 0.2$.'
 
   # ------------------------------------------------------------------ Part 5
   - slug: u3-p5
@@ -411,7 +411,7 @@ quizzes:
         options:
           - "It has no real training step; it stores the data and does the work when a query arrives"
           - "It uses very few training examples"
-          - "It always uses k = 1"
+          - "It always uses $k = 1$"
           - "It trains a tree before predicting"
         answer: A
         explain: "k-NN keeps all training data and computes distances only at prediction time."
@@ -432,7 +432,7 @@ quizzes:
           - "4"
           - "25"
         answer: B
-        explain: "Sum of absolute differences: |4 - 1| + |5 - 1| = 3 + 4 = 7. Euclidean is 5 and Chebyshev is 4."
+        explain: "Sum of absolute differences: $|4 - 1| + |5 - 1| = 3 + 4 = 7$. Euclidean is 5 and Chebyshev is 4."
 
       - q: "Why should features be scaled before using k-NN?"
         options:
@@ -443,23 +443,23 @@ quizzes:
         answer: C
         explain: "Without scaling, the feature with the largest numerical range decides almost the whole distance."
 
-      - q: "What happens when k is very small, such as k = 1?"
+      - q: "What happens when $k$ is very small, such as $k = 1$?"
         options:
           - "The boundary is jagged and follows noise (high variance)"
           - "The boundary is very smooth (high bias)"
           - "Training accuracy is always low"
           - "The model cannot predict anything"
         answer: A
-        explain: "With k = 1 the model matches every training point (train accuracy 1.000) but generalises worse, test 0.833 in the example."
+        explain: "With $k = 1$ the model matches every training point (train accuracy 1.000) but generalises worse, test 0.833 in the example."
 
-      - q: "In the worked example, for which value of k did the new point get class A?"
+      - q: "In the worked example, for which value of $k$ did the new point get class A?"
         options:
-          - "k = 3"
-          - "k = 1"
-          - "k = 5"
-          - "All values of k"
+          - "$k = 3$"
+          - "$k = 1$"
+          - "$k = 5$"
+          - "All values of $k$"
         answer: B
-        explain: "k = 1 gives A, but k = 3 and k = 5 give B. The answer can change with k."
+        explain: "$k = 1$ gives A, but $k = 3$ and $k = 5$ give B. The answer can change with $k$."
 
       - q: "What is the Chebyshev distance between (2, 1) and (6, 4)?"
         options:
@@ -468,13 +468,13 @@ quizzes:
           - "4"
           - "5"
         answer: C
-        explain: "Chebyshev is the largest single difference: max(|6 - 2|, |4 - 1|) = max(4, 3) = 4."
+        explain: 'Chebyshev is the largest single difference: $\max(|6 - 2|, |4 - 1|) = \max(4, 3) = 4$.'
 
       - q: "What is the curse of dimensionality for k-NN?"
         options:
           - "The data always gets smaller"
           - "The distance becomes negative"
-          - "The value of k must be zero"
+          - "The value of $k$ must be zero"
           - "In many dimensions the nearest and farthest points are almost equally far, so neighbours lose meaning"
         answer: D
         explain: "When distances look alike, the nearest neighbours are no more similar to the query than any other point."
@@ -488,14 +488,14 @@ quizzes:
         answer: A
         explain: "k-NN does all its work at query time and keeps the full data set, so prediction is slow and memory use is large."
 
-      - q: "How should the value of k be chosen?"
+      - q: "How should the value of $k$ be chosen?"
         options:
-          - "Always take k = 1"
+          - "Always take $k = 1$"
           - "By cross-validation on the training data"
-          - "Always take k equal to the number of features"
+          - "Always take $k$ equal to the number of features"
           - "By looking at the test set labels only"
         answer: B
-        explain: "Small k gives high variance and large k gives high bias. Cross-validation finds a good middle value."
+        explain: "Small $k$ gives high variance and large $k$ gives high bias. Cross-validation finds a good middle value."
 
   # ------------------------------------------------------------------ Part 6
   - slug: u3-p6
@@ -519,7 +519,7 @@ quizzes:
           - "The distance between the cluster centres"
           - "The number of iterations only"
         answer: B
-        explain: "J, also called SSE, measures how tight the clusters are. A smaller J means tighter clusters."
+        explain: "$J$, also called SSE, measures how tight the clusters are. A smaller $J$ means tighter clusters."
 
       - q: "In pass 1 of the example, points (1,2), (2,3), (7,8) and (8,9) are assigned to centre A. What is the new centre A?"
         options:
@@ -528,21 +528,21 @@ quizzes:
           - "(8.0, 7.5)"
           - "(18, 22)"
         answer: A
-        explain: "The update step takes the mean: x = (1+2+7+8)/4 = 4.5 and y = (2+3+8+9)/4 = 5.5."
+        explain: "The update step takes the mean: $x = (1+2+7+8)/4 = 4.5$ and $y = (2+3+8+9)/4 = 5.5$."
 
-      - q: "SSE for K = 1, 2, 3, 4 is 1748, 974, 287 and 240. By the elbow method, which K is best?"
+      - q: "SSE for $K = 1, 2, 3, 4$ is 1748, 974, 287 and 240. By the elbow method, which $K$ is best?"
         options:
-          - "K = 1"
-          - "K = 2"
-          - "K = 4"
-          - "K = 3"
+          - "$K = 1$"
+          - "$K = 2$"
+          - "$K = 4$"
+          - "$K = 3$"
         answer: D
-        explain: "The big drops stop after K = 3; later clusters only split natural groups, so the bend (elbow) is at 3."
+        explain: "The big drops stop after $K = 3$; later clusters only split natural groups, so the bend (elbow) is at 3."
 
       - q: "Why is k-means++ used to choose the starting centres?"
         options:
           - "It guarantees SSE is zero"
-          - "It removes the need for K"
+          - "It removes the need for $K$"
           - "It spreads the initial centres out, so the run is less likely to get stuck in a bad local minimum"
           - "It makes k-means a supervised method"
         answer: C
@@ -550,7 +550,7 @@ quizzes:
 
       - q: "In which order are the two steps repeated in Lloyd's k-means algorithm?"
         options:
-          - "Move the centres to the mean, then choose K"
+          - "Move the centres to the mean, then choose $K$"
           - "Compute the BIC, then assign points"
           - "Assign each point to its nearest centre, then move each centre to the mean of its points"
           - "Remove outliers, then compute entropy"
@@ -564,11 +564,11 @@ quizzes:
           - "136.75"
           - "228.00"
         answer: A
-        explain: "228.00 - 136.75 = 91.25. SSE never increases from pass to pass."
+        explain: "$228.00 - 136.75 = 91.25$. SSE never increases from pass to pass."
 
       - q: "Why does k-means always stop?"
         options:
-          - "Because K is always 2"
+          - "Because $K$ is always 2"
           - "Because it uses a test set"
           - "Because it removes one point each pass"
           - "SSE never increases and there are only finitely many ways to group the points"
@@ -578,17 +578,17 @@ quizzes:
       - q: "Which is a limit of k-means?"
         options:
           - "It cannot handle numeric data"
-          - "It needs K in advance and assumes roughly round clusters"
+          - "It needs $K$ in advance and assumes roughly round clusters"
           - "It needs labels for every point"
-          - "It only works with K = 2"
+          - "It only works with $K = 2$"
         answer: B
         explain: "k-means is also sensitive to outliers. A Gaussian mixture model is the soft-assignment alternative."
 
-      - q: "How is the silhouette score used to choose K?"
+      - q: "How is the silhouette score used to choose $K$?"
         options:
-          - "Choose the K with the lowest silhouette score"
-          - "Choose K equal to the number of points"
-          - "Choose the K with the highest silhouette score"
-          - "Choose K where the score is exactly zero"
+          - "Choose the $K$ with the lowest silhouette score"
+          - "Choose $K$ equal to the number of points"
+          - "Choose the $K$ with the highest silhouette score"
+          - "Choose $K$ where the score is exactly zero"
         answer: C
         explain: "A higher silhouette means points sit well inside their own cluster and far from other clusters."

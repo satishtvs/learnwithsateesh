@@ -46,8 +46,8 @@
 - Minibatch: 100 steps, cost 0.46
 
 ### Building an algorithm: the recipe again
-- Linear regression | w x + b | Mean squared error | Normal equation or GD
-- Logistic regression | Sigmoid of w x + b | Negative log likelihood | Gradient descent
+- Linear regression | $w x + b$ | Mean squared error | Normal equation or GD
+- Logistic regression | Sigmoid of $w x + b$ | Negative log likelihood | Gradient descent
 - Support vector machine | Linear or kernel | Hinge loss | Convex solver or SGD
 - k means | k centres | Squared distance to centre | Assign, then move
 - Neural network | Many layers | Any suitable cost | Minibatch SGD
@@ -59,8 +59,8 @@
 
 ### A local neighbourhood stops being local
 - Want a box that holds 10% of the data
-- d = 2: edge 0.316 of each axis
-- d = 100: edge 0.977, almost everything
+- $d = 2$: edge 0.316 of each axis
+- $d = 100$: edge 0.977, almost everything
 
 ### Challenge 2: local constancy and smoothness
 - Smoothness prior: nearby inputs, similar outputs

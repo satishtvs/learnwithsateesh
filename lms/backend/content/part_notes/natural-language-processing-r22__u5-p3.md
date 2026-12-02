@@ -11,7 +11,7 @@
 
 ### Add-one and add-k smoothing
 - Rule: add k to every count, and k times V to the total
-- Add-one: k = 1, and 16 unseen words get 25 percent
+- Add-one: $k = 1$, and 16 unseen words get 25 percent
 - Add 0.05: only 1.9 percent goes to unseen words
 
 ### Worked example: the word the
@@ -25,7 +25,7 @@
 ### Choosing k on the development set
 - Small k: seen words keep their share
 - Large k: everything flattens out
-- Best value: k = 0.05, dev perplexity 3.83
+- Best value: $k = 0.05$, dev perplexity 3.83
 
 ### Good-Turing: counts of counts
 - Zero times | 426 | 0.06 | Unseen pairs share 24 counts

@@ -48,9 +48,9 @@
 - Variety: different tokens use different lengths
 
 ### Smaller and better
-- Grey bars: 277 n-grams at T = 1, 39 at T = 5
-- Orange curve: dev perplexity best at T = 5, 3.25
-- Right end: T = 8 is too strict
+- Grey bars: 277 n-grams at $T = 1$, 39 at $T = 5$
+- Orange curve: dev perplexity best at $T = 5$, 3.25
+- Right end: $T = 8$ is too strict
 
 ### Generative versus discriminative
 - Counts events and divides | Learns weights by gradient steps

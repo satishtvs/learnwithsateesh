@@ -61,7 +61,7 @@
 ### Probability of a whole tree
 - Multiply the probabilities of all its rules
 - Word rules count too
-- Tree A: 8.83 times 10 to the minus 5
+- Tree A: $8.83 \times 10^{-5}$
 
 ### Which tree does the PCFG prefer?
 - Only one rule differs between the trees

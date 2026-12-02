@@ -32,13 +32,13 @@
 - Green outputs join both
 
 ### Reading the numbers
-- 0.76: Forward h1: used x1 alone
-- 0.59: Backward g1: used all three inputs
-- -0.65: Backward g2: shaped by x2 and x3
+- 0.76: Forward $h_1$: used $x_1$ alone
+- 0.59: Backward $g_1$: used all three inputs
+- -0.65: Backward $g_2$: shaped by $x_2$ and $x_3$
 
 ### Computing the layer
-- Forward pass: Run network one over x1 to xT, keep all states
-- Backward pass: Run network two over xT to x1, keep all states
+- Forward pass: Run network one over $x_1$ to $x_T$, keep all states
+- Backward pass: Run network two over $x_T$ to $x_1$, keep all states
 - Join: Put h and g side by side as one vector
 - Output layer: Predict from the joined vector, per position
 
@@ -83,9 +83,9 @@
 - Trained model: 6 of 6 correct here
 
 ### An encoder-decoder by hand
-- Encoder: h = tanh(W h + input), two units
+- Encoder: $h = \tanh(W h + \text{input})$, two units
 - Context C is the last encoder state
-- Decoder: s = tanh(V s + E last output)
+- Decoder: $s = \tanh(V s + E\,\text{last output})$
 
 ### The trained model at work
 - Blue rows: the encoder reads
@@ -108,7 +108,7 @@
 - Long gradient path: The learning signal crosses every step back
 
 ### The idea behind attention
-- Keep all states: Do not throw away the encoder states h1 to hT
+- Keep all states: Do not throw away the encoder states $h_1$ to $h_T$
 - Score: At each output step, rate which input matters
 - Mix: Give the decoder a weighted mix as its context
 

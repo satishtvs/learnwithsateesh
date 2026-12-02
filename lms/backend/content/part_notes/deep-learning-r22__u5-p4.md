@@ -116,7 +116,7 @@
 ### Sliding the window
 - A 9 by 9 window with Gaussian weights
 - Local mean and local standard deviation
-- Pixel becomes (pixel minus mean) divided by std
+- Pixel becomes $(\text{pixel} - \text{mean}) / \text{std}$
 
 ### Dataset augmentation for images
 - Shifts, small rotations, flips, brightness, noise

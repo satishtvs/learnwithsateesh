@@ -44,8 +44,8 @@
 
 ### From node gradients to weight gradients
 - -0.96: Gradient at the output: y minus target
-- -1.44: Output weight of h1: (-0.96) x 1.5. The other is -0.096
-- -1.344: First-layer weight x1 to h1: (-0.672) x 2
+- -1.44: Output weight of $h_1$: $(-0.96) \times 1.5$. The other is -0.096
+- -1.344: First-layer weight $x_1$ to $h_1$: $(-0.672) \times 2$
 
 ### Check it: finite differences
 - Nudge one parameter up and down by 0.00001
@@ -53,7 +53,7 @@
 - Compare with back-propagation: they agree
 
 ### Training with the gradients
-- Update: parameter minus 0.02 x its gradient
+- Update: parameter minus $0.02 \times$ its gradient
 - Step 1: loss 0.4608 falls to 0.3178
 - Step 10: loss 0.0120; step 20: 0.0002
 

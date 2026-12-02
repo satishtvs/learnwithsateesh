@@ -83,7 +83,7 @@
 ### Unit I formula sheet
 - Type-token ratio | types divided by tokens | 15 / 22 = 0.68
 - Edit distance | fewest inserts, deletes, replaces | unhappy to happier: 5
-- Viterbi cost | tokens times states squared | 343 x 36 = 12,348
+- Viterbi cost | tokens times states squared | $343 \times 36 = 12{,}348$
 - Precision | TP divided by TP plus FP | 35 / 49 = 0.71
 - Recall | TP divided by TP plus FN | 35 / 37 = 0.95
 - F-measure | 2 P R divided by P plus R | 0.81

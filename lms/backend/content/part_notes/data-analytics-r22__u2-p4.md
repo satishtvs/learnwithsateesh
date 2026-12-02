@@ -74,7 +74,7 @@
 - Keeps data correct | Keeps reports fast and simple
 
 ### A statistical model
-- Revenue = 15.14 + 0.125 x day + 4.40 x weekend
+- $\text{Revenue} = 15.14 + 0.125 \times \text{day} + 4.40 \times \text{weekend}$
 - R squared 0.87; typical error 0.98 million
 - Day 9 is 2.1 million below the model
 

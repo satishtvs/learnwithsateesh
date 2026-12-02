@@ -75,7 +75,7 @@
 - What is BLUE? | Best: least variance; linear; unbiased; estimator
 - State the Gauss-Markov assumptions | Linear, zero mean, equal variance, independent, no collinearity
 - Consequences of unequal variance | Unbiased but not best; wrong standard errors
-- Variance inflation factor | One over (1 minus R squared); drop or combine
+- Variance inflation factor | $1/(1 - R^2)$; drop or combine
 
 ### Summary
 - Estimator: A recipe whose answer varies by sample

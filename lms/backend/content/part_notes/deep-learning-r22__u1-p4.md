@@ -10,9 +10,9 @@
 - Estimate: The number the rule gives on our sample
 
 ### Estimators of a mean and a variance
-- Sample mean | Add all values, divide by n | 70 / 5 = 14
-- Variance, biased | Squared deviations, divide by n | 30 / 5 = 6.0
-- Variance, unbiased | Squared deviations, divide by n - 1 | 30 / 4 = 7.5
+- Sample mean | Add all values, divide by $n$ | 70 / 5 = 14
+- Variance, biased | Squared deviations, divide by $n$ | 30 / 5 = 6.0
+- Variance, unbiased | Squared deviations, divide by $n - 1$ | 30 / 4 = 7.5
 
 ### The five numbers on a line
 - Dots are the values, orange line is the mean 14
@@ -42,7 +42,7 @@
 - Divide by n - 1 variance: yes | Both variance estimators: yes
 
 ### Mean squared error: bias and variance together
-- MSE = bias squared + variance
+- $\text{MSE} = \text{bias}^2 + \text{variance}$
 - Sample mean: variance 2.47, MSE 2.47
 - Half of it: bias squared 1.02, variance 0.62, MSE 1.63
 
@@ -69,14 +69,14 @@
 ### Exam tips and important questions
 - Point estimation: Define parameter, estimator and estimate with an example
 - Variance estimators: Why dividing by n - 1 removes the bias
-- Mean squared error: Write bias squared + variance with the steps
+- Mean squared error: Write $\text{bias}^2 + \text{variance}$ with the steps
 - Trade-off: Draw the curves, mark underfit and overfit
 - Consistency: Unbiased and consistent are different ideas
 
 ### Summary and up next
 - Estimator: A rule that turns a sample into a guess for a parameter
 - Bias and variance: Average miss and spread; n - 1 makes the variance unbiased
-- Total error splits: MSE = bias squared + variance; the best model sits in between
+- Total error splits: $\text{MSE} = \text{bias}^2 + \text{variance}$; the best model sits in between
 - Up next: Part 5: Maximum likelihood and Bayesian statistics
 
 ### References

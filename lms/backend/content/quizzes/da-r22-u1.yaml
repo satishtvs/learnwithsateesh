@@ -108,7 +108,7 @@ quizzes:
           - "8,000"
           - "400"
         answer: B
-        explain: "Two hundred events a second are lost for twenty seconds, which is four thousand events."
+        explain: 'Two hundred events a second are lost for twenty seconds, which is $200 \times 20 = 4000$ events.'
 
   # ------------------------------------------------------------------ Part 2
   - slug: u1-p2
@@ -284,23 +284,23 @@ quizzes:
         answer: C
         explain: "In the lesson the error fell until a window of 15 readings, and then rose again for 31 readings because the real wave was flattened."
 
-      - q: "For 15 delivery times with mean 36.5 and standard deviation 16.6, what is the z-score of the 95 minute delivery, and is it flagged by the rule of absolute z above 3?"
+      - q: "For 15 delivery times with mean 36.5 and standard deviation 16.6, what is the z-score of the 95 minute delivery, and is it flagged by the rule $|z| > 3$?"
         options:
           - "1.2, not flagged"
           - "3.51, not flagged"
           - "0.35, not flagged"
           - "3.51, flagged"
         answer: D
-        explain: "The z-score is (95 minus 36.5) divided by 16.6, which is 3.51. That is above 3, so the value is flagged."
+        explain: "The z-score is $(95 - 36.5)/16.6$, which is 3.51. That is above 3, so the value is flagged."
 
-      - q: "If Q1 is 29.5 and Q3 is 35.5, what is the upper fence of the I Q R rule?"
+      - q: "If $Q_1$ is 29.5 and $Q_3$ is 35.5, what is the upper fence of the I Q R rule?"
         options:
           - "44.5"
           - "41.5"
           - "89"
           - "20.5"
         answer: A
-        explain: "The I Q R is 6, and the upper fence is Q3 plus 1.5 times the I Q R, which is 35.5 plus 9, or 44.5."
+        explain: 'The I Q R is 6, and the upper fence is $Q_3 + 1.5 \times \text{IQR}$, which is $35.5 + 9$, or 44.5.'
 
   # ------------------------------------------------------------------ Part 4
   - slug: u1-p4

@@ -1,7 +1,7 @@
 ### Recap of Part 4: bias and variance
 - The average estimate is off target | The estimate moves with the data
 - Too simple a model: high bias, underfits | Too flexible a model: high variance, overfits
-- Total error = bias squared + variance | One number to judge an estimator
+- Total error $= \text{bias}^2 + \text{variance}$ | One number to judge an estimator
 
 ### The idea of maximum likelihood
 - Data: Observed examples, such as ten coin flips
@@ -12,7 +12,7 @@
 ### A coin, one flip at a time
 - Each flip reshapes the likelihood curve
 - The peak sits at heads divided by flips
-- After 10 flips: 7 heads, peak at p = 0.7
+- After 10 flips: 7 heads, peak at $p = 0.7$
 
 ### Likelihood to negative log-likelihood
 - Likelihood: a very small product
@@ -25,14 +25,14 @@
 - Best mean 5.3, best spread 0.99
 
 ### Conditional log-likelihood
-- We need p(y given x), not just p(y)
+- We need $p(y \mid x)$, not just $p(y)$
 - Assume y is Gaussian around the line
 - Same spread at every x
 
 ### Mean squared error is maximum likelihood
-- NLL = constant + sum of squares over 2 sigma squared
+- $\text{NLL} = \text{constant} + \text{sum of squares} / (2\sigma^2)$
 - With fixed spread only the squared error changes
-- Same best line: w = 0.96
+- Same best line: $w = 0.96$
 
 ### Properties of maximum likelihood
 - Consistent: Estimate reaches the true value as data grows
@@ -58,8 +58,8 @@
 
 ### MAP and weight decay
 - MAP: maximise log-likelihood plus log-prior
-- Gaussian prior on w gives the penalty lambda x w squared
-- Penalty 5: w = 0.747. Penalty 17.5: w = 0.48
+- Gaussian prior on $w$ gives the penalty $\lambda \times w^2$
+- Penalty 5: $w = 0.747$. Penalty 17.5: $w = 0.48$
 
 ### Three estimates of the same coin
 - 0.700: Maximum likelihood estimate: heads over flips
@@ -74,7 +74,7 @@
 
 ### Exam tips and important questions
 - Likelihood: Define likelihood and the negative log-likelihood cost
-- Coin derivation: Derive p = heads / flips for a coin
+- Coin derivation: Derive $p = \text{heads} / \text{flips}$ for a coin
 - Squared error: Show that mean squared error is maximum likelihood
 - MAP: Explain MAP and its link to weight decay
 - Two schools: Compare Bayesian and frequentist views

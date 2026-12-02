@@ -33,7 +33,7 @@ quizzes:
     - "22 tokens and 22 types"
     - "12 tokens and 13 types"
     answer: A
-    explain: "The four sentences contain 22 running words but only 15 different words, so the type-token ratio is 15 divided by 22, about 0.68."
+    explain: "The four sentences contain 22 running words but only 15 different words, so the type-token ratio is $15/22$, about 0.68."
   - q: "What does a type-token ratio close to 1 tell us?"
     options:
     - "Words repeat a great deal"
@@ -195,7 +195,7 @@ quizzes:
     - "24 entries for both"
     - "24 entries, and 10 entries (6 stems and 4 endings)"
     answer: D
-    explain: "The full list needs every form, 6 times 4 equals 24. The stem model keeps 6 stems and 4 endings, which is 10 entries."
+    explain: 'The full list needs every form, $6 \times 4 = 24$. The stem model keeps 6 stems and 4 endings, which is 10 entries.'
   - q: "How is our finite-state machine for verbs organized?"
     options:
     - "A stem lexicon followed by a small network of endings"
@@ -344,7 +344,7 @@ quizzes:
     - "The next capital letter, strongly against a boundary"
     - "The bias, strongly for a boundary"
     answer: B
-    explain: "The weight for a short word before the dot was about minus 2.19. Words like Dr, Mr, Rs, A and K are rarely sentence ends."
+    explain: "The weight for a short word before the dot was about $-2.19$. Words like Dr, Mr, Rs, A and K are rarely sentence ends."
   - q: "What is the main difference between generative and discriminative models here?"
     options:
     - "The generative model needs no labeled text"
@@ -365,7 +365,7 @@ quizzes:
     - "36, the number of states squared"
     - "216"
     answer: C
-    explain: "For every token it looks at every state and every possible previous state, so 6 times 6 equals 36."
+    explain: 'For every token it looks at every state and every possible previous state, so $6 \times 6 = 36$.'
   - q: "How does the work of the three detectors grow as the text gets longer?"
     options:
     - "With the square of the length of the text"
@@ -389,7 +389,7 @@ quizzes:
     - "The average of false positives and false negatives"
     - "Of the dots called sentence ends, the share that really are ends"
     answer: D
-    explain: "Precision is true positives divided by true positives plus false positives."
+    explain: 'Precision is $\dfrac{\text{true positives}}{\text{true positives} + \text{false positives}}$.'
   - q: "For the rules, there were 35 true positives, 14 false positives and 2 false negatives. What is the precision?"
     options:
     - "35 out of 37, about 0.95"
@@ -397,7 +397,7 @@ quizzes:
     - "35 out of 51, about 0.69"
     - "14 out of 49, about 0.29"
     answer: B
-    explain: "Precision is 35 divided by 35 plus 14, which is 35 out of 49. Recall is 35 out of 37."
+    explain: "Precision is $35/(35 + 14)$, which is 35 out of 49. Recall is 35 out of 37."
   - q: "What does recall answer?"
     options:
     - "Of the dots called ends, how many are real"
@@ -405,7 +405,7 @@ quizzes:
     - "How fast the detector runs"
     - "Of the real sentence ends, how many did the detector find"
     answer: D
-    explain: "Recall is true positives divided by true positives plus false negatives, 35 out of 37 for the rules, about 0.95."
+    explain: 'Recall is $\dfrac{\text{true positives}}{\text{true positives} + \text{false negatives}}$, 35 out of 37 for the rules, about 0.95.'
   - q: "A detector has precision 1.00 and recall 0.10 (made up for illustration). What is its F-measure?"
     options:
     - "About 0.18, far below the plain average"
@@ -413,7 +413,7 @@ quizzes:
     - "1.00"
     - "About 0.90, close to precision"
     answer: A
-    explain: "The F-measure is the harmonic mean, two times precision times recall divided by their sum, so it stays near the weaker number."
+    explain: 'The F-measure is the harmonic mean, $\dfrac{2 \times \text{precision} \times \text{recall}}{\text{precision} + \text{recall}}$, so it stays near the weaker number.'
   - q: "A detector says end for every dot. What are its precision and recall on the test text?"
     options:
     - "Precision 1.00 and recall 0.55"

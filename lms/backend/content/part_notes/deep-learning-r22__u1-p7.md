@@ -10,8 +10,8 @@
 - Every input gets 0.5, mean squared error 0.25
 
 ### A hidden layer that solves XOR
-- First hidden unit: ReLU of x1 + x2
-- Second hidden unit: ReLU of x1 + x2 - 1
+- First hidden unit: ReLU of $x_1 + x_2$
+- Second hidden unit: ReLU of $x_1 + x_2 - 1$
 - Output: first minus 2 times second
 
 ### The hidden layer changes the picture
@@ -48,8 +48,8 @@
 
 ### Output units
 - Linear | A real number | score unchanged | Squared error
-- Sigmoid | Yes or no | 1 / (1 + e^-z) | Cross-entropy
-- Softmax | One of k classes | e^zi / sum of e^zj | Cross-entropy
+- Sigmoid | Yes or no | $1/(1 + e^{-z})$ | Cross-entropy
+- Softmax | One of k classes | $e^{z_i} / \sum_j e^{z_j}$ | Cross-entropy
 
 ### Softmax in action
 - Scores: 3, 1, 0
@@ -57,7 +57,7 @@
 - Probabilities: 0.844, 0.114, 0.042
 
 ### Hidden units: Re L U and the others
-- ReLU: max(0, z), slope 0 or 1
+- ReLU: $\max(0, z)$, slope 0 or 1
 - Leaky ReLU: small slope for negative z
 - Sigmoid and tanh flatten out
 - Default choice: ReLU

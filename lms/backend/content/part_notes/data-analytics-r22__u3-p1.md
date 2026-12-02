@@ -45,10 +45,10 @@
 
 ### The least squares formulas
 - Mean of x and y | Total divided by n | 6 and 68.17
-- S x x | Sum of squared deviations of x | 42
-- S x y | Sum of x deviation times y deviation | 237
-- Slope b1 | S x y divided by S x x | 5.643
-- Intercept b0 | Mean of y minus slope times mean of x | 34.31
+- $S_{xx}$ | Sum of squared deviations of x | 42
+- $S_{xy}$ | Sum of x deviation times y deviation | 237
+- Slope $b_1$ | $S_{xy}$ divided by $S_{xx}$ | 5.643
+- Intercept $b_0$ | Mean of y minus slope times mean of x | 34.31
 
 ### Worked example: the table
 - 2 | 48 | -4 | -20.17 | 80.67
@@ -60,7 +60,7 @@
 - Totals |  | squares 42 |  | 237
 
 ### The fitted line and a prediction
-- sales = 34.31 + 5.643 x spend
+- $\text{sales} = 34.31 + 5.643 \times \text{spend}$
 - Each extra 1 thousand of spend: 5.64 thousand more sales
 - Spend 9 predicts sales of 85.10
 
@@ -89,9 +89,9 @@
 
 ### Exam tips and important questions
 - Derive the least squares estimates | Write S S E, differentiate, set to zero, solve
-- Write the slope and intercept formulas | Slope S x y over S x x; intercept mean y minus slope mean x
+- Write the slope and intercept formulas | Slope $S_{xy}$ over $S_{xx}$; intercept mean y minus slope mean x
 - Why squared errors? | No cancelling, smooth, closed form, big errors count more
-- Numerical problem | Table of deviations, S x y, S x x, then line and prediction
+- Numerical problem | Table of deviations, $S_{xy}$, $S_{xx}$, then line and prediction
 
 ### Summary
 - The model: y equals b zero plus b one x plus error

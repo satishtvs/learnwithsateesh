@@ -16,7 +16,7 @@
 - Advertising and visits correlate 0.98
 
 ### The multiple regression model
-- The equation: y = b zero + b one x one + b two x two + ... + error
+- The equation: $y = b_0 + b_1 x_1 + b_2 x_2 + \dots + \text{error}$
 - Each slope: Change in y for one more unit of that x, others fixed
 - Same method: Least squares: smallest sum of squared errors
 - Matrix form: b equals (X transpose X) inverse times X transpose y
@@ -79,7 +79,7 @@
 ### Exam tips and important questions
 - Multiple regression model | Equation, meaning of a slope with others fixed
 - Dummy variables | Code categories 0 or 1; k levels need k minus 1 dummies
-- Multicollinearity and VIF | Tangled predictors; VIF = 1 over (1 minus R squared); above 5 or 10
+- Multicollinearity and VIF | Tangled predictors; $\text{VIF} = 1/(1 - R^2)$; above 5 or 10
 - Variable selection methods | Forward, backward, stepwise, all subsets; criteria
 
 ### Summary

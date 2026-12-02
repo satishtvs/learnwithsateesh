@@ -13,26 +13,26 @@
 - Ordinary training copes well | Ordinary training struggles
 
 ### The same weight, again and again
-- Forward: h(t) = w h(t-1), same w every step
-- Backward: gradient is multiplied by w each step
-- After 5 steps: 0.9 ^ 5 = 0.59
+- Forward: $h(t) = w\,h(t-1)$, same $w$ every step
+- Backward: gradient is multiplied by $w$ each step
+- After 5 steps: $0.9^5 = 0.59$
 
 ### The algebra of repeated products
-- Linear recurrence | h(t) = W h(t-1), so h(t) = W^t h(0)
-- Eigendecomposition | W = Q diag(lambda) Q^T for a symmetric W
-- Power of W | W^t = Q diag(lambda^t) Q^T
-- Spectral radius | rho = largest |lambda|
-- Gradient after t steps | grows or shrinks like rho^t
+- Linear recurrence | $h(t) = W h(t-1)$, so $h(t) = W^t h(0)$
+- Eigendecomposition | $W = Q\,\text{diag}(\lambda)\,Q^\top$ for a symmetric $W$
+- Power of $W$ | $W^t = Q\,\text{diag}(\lambda^t)\,Q^\top$
+- Spectral radius | $\rho =$ largest $\lvert \lambda \rvert$
+- Gradient after t steps | grows or shrinks like $\rho^t$
 
 ### The scalar example, computed
-- w = 0.9: 0.349 at 10 steps, 0.00515 at 50
-- w = 1.0: stays at 1
-- w = 1.1: 2.59 at 10 steps, 117 at 50
+- $w = 0.9$: 0.349 at 10 steps, 0.00515 at 50
+- $w = 1.0$: stays at 1
+- $w = 1.1$: 2.59 at 10 steps, 117 at 50
 
 ### A hundred steps back
-- 0.0000266: Vanishing: w = 0.9, after 100 steps
-- 1: Balanced: w = 1.0, the only knife-edge
-- 13,781: Exploding: w = 1.1, after 100 steps
+- 0.0000266: Vanishing: $w = 0.9$, after 100 steps
+- 1: Balanced: $w = 1.0$, the only knife-edge
+- 13,781: Exploding: $w = 1.1$, after 100 steps
 
 ### A ten by ten matrix, computed
 - Same matrix at every step, three spectral radii
@@ -41,8 +41,8 @@
 
 ### Where the eigenvalues sit
 - Eigenvalues of three random 100 by 100 matrices
-- Inside the circle: 0.90 ^ 50 = 0.00515
-- Outside: 1.10 ^ 50 = 117
+- Inside the circle: $0.90^{50} = 0.00515$
+- Outside: $1.10^{50} = 117$
 
 ### A gradient travelling back
 - Gradient of size 1 starts at the last step
@@ -80,20 +80,20 @@
 
 ### The recipe
 - Draw random weights: Sparse recurrent W and input weights
-- Scale the radius: Divide W so its spectral radius is rho
+- Scale the radius: Divide W so its spectral radius is $\rho$
 - Run and collect: Feed the inputs, store every state
 - Solve the readout: One least squares problem
 
 ### The equations
-- Reservoir state | x(t) = tanh( Win u(t) + W x(t-1) )
-- Radius control | W = W0 x rho / (spectral radius of W0)
-- Readout | y(t) = Wout x(t) + b
-- Least squares | Wout = (X^T X + c I)^-1 X^T Y
+- Reservoir state | $x(t) = \tanh(W_{\text{in}}\,u(t) + W x(t-1))$
+- Radius control | $W = W_0 \times \rho / (\text{spectral radius of } W_0)$
+- Readout | $y(t) = W_{\text{out}}\,x(t) + b$
+- Least squares | $W_{\text{out}} = (X^\top X + c I)^{-1} X^\top Y$
 
 ### How far back can it remember?
-- Task: repeat the input from k steps ago
-- Radius 0.5: recall drops below half at k = 12
-- Radius 1.0: below half only at k = 18
+- Task: repeat the input from $k$ steps ago
+- Radius 0.5: recall drops below half at $k = 12$
+- Radius 1.0: below half only at $k = 18$
 
 ### The knobs to set
 - Spectral radius: Near 1 for long memory; lower for short tasks
@@ -103,7 +103,7 @@
 - Ridge term: A tiny number stops overfitting
 
 ### A toy sequence task
-- Random input; target: sin(2 (u(t-1) + u(t-3)))
+- Random input; target: $\sin(2\,(u(t-1) + u(t-3)))$
 - Echo state network, test error 0.042
 - Linear model on last 10 inputs: 0.488
 

@@ -53,7 +53,7 @@
 
 ### Fitting AR(1) on the differences
 - Mean of the daily changes | 1.46
-- AR coefficient phi | 0.688
+- AR coefficient $\phi$ | 0.688
 - Constant c | 0.424
 - Error variance | 3.411
 - Long-run daily change | 1.36
@@ -88,12 +88,12 @@
 - What are AR, MA and ARIMA? | Past values, past errors, differencing; order p, q and d
 - Choosing p, d and q | Difference until stationary; PACF cuts at p for AR, ACF cuts at q for MA
 - Steps of Box and Jenkins | Identify, estimate, check residuals, forecast
-- Numerical on AR(1) | Estimate by regression; forecast change = c + phi times last change
+- Numerical on AR(1) | Estimate by regression; forecast change $= c + \phi \times$ last change
 
 ### Summary
 - ARIMA(p, d, q): Difference d times, then AR(p) and MA(q)
 - Identification: PACF cut after lag 1 with ACF decay: ARIMA(1, 1, 0)
-- Fit and check: Coefficient phi 0.688, AIC 149.5, residuals clean
+- Fit and check: Coefficient $\phi$ 0.688, AIC 149.5, residuals clean
 - Forecast: 10 days ahead: 287.0, interval 257.3 to 316.8
 
 ### References

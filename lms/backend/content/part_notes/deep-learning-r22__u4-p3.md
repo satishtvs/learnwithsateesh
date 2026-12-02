@@ -37,7 +37,7 @@
 ### Way three: skip connections
 - An extra link jumps s steps ahead
 - Step 0 to step 12: 12 edges without it
-- With s = 4: only 3 edges
+- With $s = 4$: only 3 edges
 
 ### Shortest path, computed
 - 12: No skip: the ordinary chain from step 0 to step 12
@@ -62,20 +62,20 @@
 - A deep transition adds 1,056 per extra step
 
 ### Where the numbers come from
-- 1,376: Layer 1: 10 x 32 input weights, 32 x 32 recurrent, 32 biases
-- 2,080: Each higher layer: 32 x 32 twice, plus 32 biases
-- 165: Output layer: 32 x 5 weights plus 5 biases
+- 1,376: Layer 1: $10 \times 32$ input weights, $32 \times 32$ recurrent, 32 biases
+- 2,080: Each higher layer: $32 \times 32$ twice, plus 32 biases
+- 165: Output layer: $32 \times 5$ weights plus 5 biases
 
 ### Recursive neural networks
 - A tree, not a chain: Computation is shaped like a tree
 - One shared rule: The same weights combine every pair
 - Bottom up: Leaves first, the root last
-- Shallower: Depth grows like log n, not n
+- Shallower: Depth grows like $\log n$, not $n$
 - Structure needed: Someone must choose the tree
 
 ### Chain against tree
 - Red chain: n - 1 compositions end to end
-- Green tree: only log2 n from a leaf to the top
+- Green tree: only $\log_2 n$ from a leaf to the top
 - For 64 elements: 63 against 6
 
 ### Depth, computed
@@ -88,11 +88,11 @@
 ### Depth against length
 - Both axes use a log scale
 - The chain climbs like a straight line of slope one
-- At n = 1024 the tree is ten deep
+- At $n = 1024$ the tree is ten deep
 
 ### A tree composed by hand
 - Four word vectors, two numbers each
-- Parent = tanh of W times [left, right]
+- Parent $= \tanh(W\,[\text{left}, \text{right}])$
 - The root is a vector for the whole sentence
 
 ### Watch the tree compose
@@ -108,7 +108,7 @@
 
 ### Who chooses the tree?
 - Given: A parser or a human supplies the tree
-- Balanced: Always pair neighbours: log n depth
+- Balanced: Always pair neighbours: $\log n$ depth
 - Learned: The model scores merges and picks
 
 ### Three structures, one sentence
@@ -121,12 +121,12 @@
 - Stacked layers: Each layer reads the layer below; count the weights
 - Why skip links help: They give a shorter path across time
 - Recursive network: Tree computation with shared weights
-- Chain against tree depth: n - 1 against about log2 n
+- Chain against tree depth: $n - 1$ against about $\log_2 n$
 
 ### Summary and up next
 - Deep recurrent nets: Deep transition, deep input and output, or skip links
 - Stacked layers: 5,701 weights for three layers of 32 units
-- Recursive nets: Shared weights over a tree: depth log n
+- Recursive nets: Shared weights over a tree: depth $\log n$
 - Choosing the tree: Given, balanced or learned
 - Up next: Part 4: long-term dependencies and echo state networks
 

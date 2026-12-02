@@ -172,12 +172,12 @@ quizzes:
 
       - q: "The test had 10 correct predictions out of 12 predicted arguments. What is the precision?"
         options:
-          - "10 divided by 14"
-          - "10 divided by 2"
-          - "12 divided by 10"
-          - "10 divided by 12, about 0.83"
+          - "$10/14$"
+          - "$10/2$"
+          - "$12/10$"
+          - "$10/12$, about 0.83"
         answer: D
-        explain: "Precision is the correct predictions divided by all predictions, so ten divided by twelve, about zero point eight three."
+        explain: "Precision is the correct predictions divided by all predictions, so $10/12$, about 0.83."
 
       - q: "What happened to the test F1 when the head word and the preposition were added to the other features?"
         options:
@@ -228,7 +228,7 @@ quizzes:
           - "Ravi is not a student"
           - "Every student read a book"
         answer: D
-        explain: "Every student read some book, Asha and Ravi b one and Meera b two. But no book was read by all three, and Meera did not read every book."
+        explain: "Every student read some book, Asha and Ravi $b_1$ and Meera $b_2$. But no book was read by all three, and Meera did not read every book."
 
       - q: "In the small world, how is the reading with one book that all students read evaluated?"
         options:
@@ -237,7 +237,7 @@ quizzes:
           - "True, because there are two books"
           - "It cannot be evaluated"
         answer: A
-        explain: "The book b one fails at Meera and b two fails at Asha, so no single book works and that reading is false."
+        explain: "The book $b_1$ fails at Meera and $b_2$ fails at Asha, so no single book works and that reading is false."
 
       - q: "What does the scope of quantifiers refer to?"
         options:
@@ -271,7 +271,7 @@ quizzes:
           - "asha"
           - "ravi"
           - "library"
-          - "b one"
+          - "$b_1$"
         answer: A
         explain: "The agent is the giver, asha. Ravi is the recipient, the book is the theme and the library is the location."
 
@@ -286,12 +286,12 @@ quizzes:
 
       - q: "What formula results from reducing the meaning of Asha reads a book?"
         options:
-          - "For all z, if z is a book then Asha read z"
-          - "Asha is a book"
-          - "There exists z such that z is a book and Asha read z"
-          - "There does not exist any book"
+          - '$\forall z\,(\text{book}(z) \rightarrow \text{read}(\text{asha}, z))$'
+          - '$\text{book}(\text{asha})$'
+          - '$\exists z\,(\text{book}(z) \land \text{read}(\text{asha}, z))$'
+          - '$\neg \exists z\,\text{book}(z)$'
         answer: C
-        explain: "The phrase a book contributes there exists z with book of z, and the verb contributes the relation read between Asha and z."
+        explain: 'The phrase a book contributes $\exists z\,\text{book}(z)$, and the verb contributes the relation $\text{read}(\text{asha}, z)$.'
 
       - q: "When does forward chaining stop?"
         options:

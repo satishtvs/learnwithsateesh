@@ -24,12 +24,12 @@
 - A formula is true or false here
 
 ### Sentences and their formulas
-- Ravi is a student. | student(ravi) | true
-- Asha read a book. | ∃x (book(x) ∧ read(asha, x)) | true
-- Meera read every book. | ∀x (book(x) → read(meera, x)) | false
-- Every student read a book. | ∀s (student(s) → ∃b (book(b) ∧ read(s, b))) | true
-- A book was read by every student. | ∃b (book(b) ∧ ∀s (student(s) → read(s, b))) | false
-- No student read every book. | ¬∃s (student(s) ∧ ∀b (book(b) → read(s, b))) | true
+- Ravi is a student. | $\text{student}(\text{ravi})$ | true
+- Asha read a book. | $\exists x\,(\text{book}(x) \land \text{read}(\text{asha}, x))$ | true
+- Meera read every book. | $\forall x\,(\text{book}(x) \rightarrow \text{read}(\text{meera}, x))$ | false
+- Every student read a book. | $\forall s\,(\text{student}(s) \rightarrow \exists b\,(\text{book}(b) \land \text{read}(s, b)))$ | true
+- A book was read by every student. | $\exists b\,(\text{book}(b) \land \forall s\,(\text{student}(s) \rightarrow \text{read}(s, b)))$ | false
+- No student read every book. | $\neg \exists s\,(\text{student}(s) \land \forall b\,(\text{book}(b) \rightarrow \text{read}(s, b)))$ | true
 
 ### Checking the two readings
 - Reading 1: a book for each student

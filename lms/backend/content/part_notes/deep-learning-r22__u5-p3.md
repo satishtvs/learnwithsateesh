@@ -42,9 +42,9 @@
 
 ### Compare with numerical derivatives
 - Pick a weight | Call its current value w
-- Nudge up and down | Compute the loss at w plus h and w minus h
+- Nudge up and down | Compute the loss at $w + h$ and $w - h$
 - Numerical slope | (loss up - loss down) divided by 2h
-- Relative error | |a - n| divided by (|a| + |n|)
+- Relative error | $\lvert a - n \rvert / (\lvert a \rvert + \lvert n \rvert)$
 
 ### A gradient check, computed
 - Network with 2, 5, 4 and 2 units, 30 examples

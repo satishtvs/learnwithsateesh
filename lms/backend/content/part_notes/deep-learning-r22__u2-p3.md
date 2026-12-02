@@ -12,7 +12,7 @@
 
 ### Parameter tying
 - Two models for two similar tasks
-- Penalty: lambda times the squared distance between parameters
+- Penalty: $\lambda$ times the squared distance between parameters
 - Pulls parameters together, not forced equal
 
 ### Tying in an experiment
@@ -65,7 +65,7 @@
 
 ### Why the average wins
 - v: error of one model; c: how errors move together
-- Average of k models: v/k + (k-1) c/k
+- Average of $k$ models: $v/k + (k-1)\,c/k$
 - The error cannot go below c
 
 ### Dropout: switch units off at random

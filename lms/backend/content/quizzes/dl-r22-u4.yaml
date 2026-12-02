@@ -20,14 +20,14 @@ quizzes:
     status: approved
     pass_percent: 70
     questions:
-      - q: "What does unfolding a recurrence such as s(t) = f(s(t - 1); theta) achieve?"
+      - q: 'What does unfolding a recurrence such as $s(t) = f(s(t-1); \theta)$ achieve?'
         options:
-          - "It writes the computation as a graph with no loop, one copy of f per time step"
+          - "It writes the computation as a graph with no loop, one copy of $f$ per time step"
           - "It adds a new set of parameters for every time step"
           - "It removes the dependence of each state on the previous state"
           - "It converts the sequence into a fixed-size image"
         answer: A
-        explain: "Unfolding writes s(3) = f(f(f(s(0)))), a loop-free chain that reuses the same f and theta. Ordinary back-propagation can then be applied to it."
+        explain: 'Unfolding writes $s(3) = f(f(f(s(0))))$, a loop-free chain that reuses the same $f$ and $\theta$. Ordinary back-propagation can then be applied to it.'
 
       - q: "Why can a recurrent network handle sequences of any length with a fixed number of parameters?"
         options:
@@ -38,14 +38,14 @@ quizzes:
         answer: C
         explain: "Parameter sharing across time means a longer sequence only adds more copies of the same step, not more weights."
 
-      - q: "A recurrent network has 2 inputs, 2 hidden units and 1 output. How many parameters does it have in total (U, W, b, V and c)?"
+      - q: "A recurrent network has 2 inputs, 2 hidden units and 1 output. How many parameters does it have in total ($U$, $W$, $b$, $V$ and $c$)?"
         options:
           - "7"
           - "9"
           - "11"
           - "13"
         answer: D
-        explain: "U is 2 x 2 = 4, W is 2 x 2 = 4, hidden bias is 2, V is 1 x 2 = 2 and c is 1, giving 4 + 4 + 2 + 2 + 1 = 13."
+        explain: '$U$ is $2 \times 2 = 4$, $W$ is $2 \times 2 = 4$, hidden bias is 2, $V$ is $1 \times 2 = 2$ and $c$ is 1, giving $4 + 4 + 2 + 2 + 1 = 13$.'
 
       - q: "Which of the three recurrent design patterns reads a whole sequence and gives a single output at the end, for example to classify a sentence?"
         options:
@@ -65,14 +65,14 @@ quizzes:
         answer: D
         explain: "With teacher forcing each step starts from a correct context. Free running, where the network's own output is fed back, is used to generate new sequences."
 
-      - q: "In the first pattern, a(t) = b + W h(t - 1) + U x(t) and h(t) = tanh(a(t)). What does the matrix W connect?"
+      - q: 'In the first pattern, $a(t) = b + W h(t-1) + U x(t)$ and $h(t) = \tanh(a(t))$. What does the matrix $W$ connect?'
         options:
           - "The previous hidden state to the current pre-activation"
           - "The current input to the hidden state"
           - "The hidden state to the output"
           - "The output to the loss"
         answer: A
-        explain: "W is the hidden-to-hidden (recurrent) weight matrix. U carries the input into the hidden state and V carries the hidden state to the output."
+        explain: "$W$ is the hidden-to-hidden (recurrent) weight matrix. $U$ carries the input into the hidden state and $V$ carries the hidden state to the output."
 
       - q: "In the running example the symbols a, b, a, c repeat. Why can a network that sees only the current symbol do no better than a coin flip at every a?"
         options:
@@ -101,14 +101,14 @@ quizzes:
         answer: B
         explain: "Free running feeds back the network's own last output, which is how new sequences are generated. One early mistake then changes every later input."
 
-      - q: "In the unfolded graph for f(s) = 0.5 s + 1 starting from s0 = 0, what is s2?"
+      - q: "In the unfolded graph for $f(s) = 0.5 s + 1$ starting from $s_0 = 0$, what is $s_2$?"
         options:
           - "1.0"
           - "1.75"
           - "1.5"
           - "2.0"
         answer: C
-        explain: "s1 = 0.5 x 0 + 1 = 1 and s2 = 0.5 x 1 + 1 = 1.5. The same f is applied at every step, and the values settle toward 2."
+        explain: '$s_1 = 0.5 \times 0 + 1 = 1$ and $s_2 = 0.5 \times 1 + 1 = 1.5$. The same $f$ is applied at every step, and the values settle toward 2.'
 
   # ------------------------------------------------------------------ Part 2
   - slug: u4-p2
@@ -143,14 +143,14 @@ quizzes:
         answer: A
         explain: "Knowing only the current digit, the best possible accuracy is 75 percent on average. The backward state supplies the next digit, so the bidirectional network can compare the two."
 
-      - q: "In an encoder-decoder architecture, what is the context vector C?"
+      - q: "In an encoder-decoder architecture, what is the context vector $C$?"
         options:
           - "The set of all decoder outputs"
           - "The loss computed over the whole sequence"
           - "The final state of the encoder, a fixed-size summary of the input"
           - "A random vector used to start the decoder"
         answer: C
-        explain: "The encoder reads the input one symbol at a time and its last state becomes C. The decoder starts from C and writes the output."
+        explain: "The encoder reads the input one symbol at a time and its last state becomes $C$. The decoder starts from $C$ and writes the output."
 
       - q: "Why does the decoder have a special END symbol?"
         options:
@@ -177,7 +177,7 @@ quizzes:
           - "Train the encoder and decoder with different loss functions"
           - "Replace the decoder with a bidirectional layer"
         answer: B
-        explain: "Instead of one fixed C, the decoder scores which input positions matter at each step and uses a weighted mix as its context, so the context changes every step."
+        explain: "Instead of one fixed $C$, the decoder scores which input positions matter at each step and uses a weighted mix as its context, so the context changes every step."
 
       - q: "During training of the decoder with teacher forcing, what is fed in as the previous symbol?"
         options:
@@ -228,7 +228,7 @@ quizzes:
           - "They make the hidden state larger"
           - "They allow the network to read the future"
         answer: A
-        explain: "An extra link that jumps s steps shortens the route. With 12 steps and a skip of 4, the shortest path is 3 edges instead of 12."
+        explain: "An extra link that jumps $s$ steps shortens the route. With 12 steps and a skip of 4, the shortest path is 3 edges instead of 12."
 
       - q: "Over 12 time steps, what is the number of edges on the shortest path from step 0 to step 12 when there are skip links of length 4 as well as ordinary links?"
         options:
@@ -246,7 +246,7 @@ quizzes:
           - "2,080"
           - "1,024"
         answer: B
-        explain: "Input weights 10 x 32 = 320, recurrent weights 32 x 32 = 1,024 and 32 biases give 1,376."
+        explain: 'Input weights $10 \times 32 = 320$, recurrent weights $32 \times 32 = 1{,}024$ and 32 biases give 1,376.'
 
       - q: "What is a recursive neural network?"
         options:
@@ -264,16 +264,16 @@ quizzes:
           - "Tree 32, chain 64"
           - "Tree 63, chain 6"
         answer: A
-        explain: "A chain over n elements has n - 1 compositions, 63 here. A balanced tree has about log2 n levels, which is 6."
+        explain: 'A chain over $n$ elements has $n - 1$ compositions, 63 here. A balanced tree has about $\log_2 n$ levels, which is 6.'
 
       - q: "What is a drawback of always pairing neighboring elements to form a balanced tree?"
         options:
-          - "The depth becomes n - 1"
+          - "The depth becomes $n - 1$"
           - "It needs a separate weight matrix for each level"
           - "It ignores the meaning of the content, since the structure is not chosen from the data"
           - "It cannot be trained with back-propagation"
         answer: C
-        explain: "A balanced tree guarantees log n depth, but the pairing has nothing to do with the sentence. A parse supplies a meaningful tree, and a learned tree picks merges by score."
+        explain: 'A balanced tree guarantees $\log n$ depth, but the pairing has nothing to do with the sentence. A parse supplies a meaningful tree, and a learned tree picks merges by score.'
 
       - q: "How does depth through time differ from depth through layers in a recurrent network?"
         options:
@@ -293,14 +293,14 @@ quizzes:
         answer: A
         explain: "The bottom layer reads the input, each higher layer reads the layer below, and every layer also passes its own state to the next time step. The top layer feeds the output."
 
-      - q: "In the recursive network example, how many times is the same weight matrix W used to compose four words into a root?"
+      - q: "In the recursive network example, how many times is the same weight matrix $W$ used to compose four words into a root?"
         options:
           - "Once"
           - "Two times"
           - "Three times"
           - "Four times"
         answer: C
-        explain: "Two pairs are combined first, then the two phrases, giving three compositions with one shared W and a tree depth of two."
+        explain: "Two pairs are combined first, then the two phrases, giving three compositions with one shared $W$ and a tree depth of two."
 
   # ------------------------------------------------------------------ Part 4
   - slug: u4-p4
@@ -313,18 +313,18 @@ quizzes:
           - "It explodes"
           - "It stays exactly the same"
           - "It is replaced by noise"
-          - "It vanishes, shrinking roughly like rho to the power t"
+          - 'It vanishes, shrinking roughly like $\rho^t$'
         answer: D
-        explain: "The gradient is multiplied by roughly the same matrix at every step, so its size changes like rho^t. With rho below 1 it shrinks toward zero."
+        explain: 'The gradient is multiplied by roughly the same matrix at every step, so its size changes like $\rho^t$. With $\rho$ below 1 it shrinks toward zero.'
 
-      - q: "With the scalar recurrence h(t) = w h(t - 1) and w = 1.1, roughly what is the factor w^100 after 100 steps?"
+      - q: 'With the scalar recurrence $h(t) = w\,h(t-1)$ and $w = 1.1$, roughly what is the factor $w^{100}$ after 100 steps?'
         options:
           - "About 0.00003"
           - "About 13,781, so the gradient explodes"
           - "Exactly 1"
           - "About 0.35"
         answer: B
-        explain: "1.1 to the power 100 is about 13,781. A 10 percent change in the weight turns a vanishing signal into an exploding one."
+        explain: "$1.1^{100}$ is about 13,781. A 10 percent change in the weight turns a vanishing signal into an exploding one."
 
       - q: "Which statement describes how a vanishing gradient usually shows up during training?"
         options:
@@ -335,14 +335,14 @@ quizzes:
         answer: A
         explain: "Exploding gradients are easy to see because numbers blow up. Vanishing gradients just remove the learning signal from early steps."
 
-      - q: "For a symmetric recurrent matrix W = Q diag(lambda) Q^T, what is W^t?"
+      - q: 'For a symmetric recurrent matrix $W = Q \operatorname{diag}(\lambda) Q^\top$, what is $W^t$?'
         options:
-          - "t times W"
-          - "Q diag(t lambda) Q^T"
-          - "Q diag(lambda^t) Q^T, so the largest eigenvalue magnitude dominates"
-          - "The identity matrix for large t"
+          - "$t$ times $W$"
+          - '$Q \operatorname{diag}(t\lambda) Q^\top$'
+          - '$Q \operatorname{diag}(\lambda^t) Q^\top$, so the largest eigenvalue magnitude dominates'
+          - "The identity matrix for large $t$"
         answer: C
-        explain: "Powers of W only raise each eigenvalue to the power t. The eigenvalue with the largest magnitude, the spectral radius, decides whether the result grows or shrinks."
+        explain: "Powers of $W$ only raise each eigenvalue to the power $t$. The eigenvalue with the largest magnitude, the spectral radius, decides whether the result grows or shrinks."
 
       - q: "In an echo state network, which weights are trained?"
         options:
@@ -360,7 +360,7 @@ quizzes:
           - "By copying the weights of the reservoir"
           - "By solving a least squares (ridge regression) problem on the collected reservoir states"
         answer: D
-        explain: "The states are collected while the inputs run through the fixed reservoir, and Wout = (X^T X + cI)^-1 X^T Y gives the readout in one linear solve, with no vanishing gradient."
+        explain: 'The states are collected while the inputs run through the fixed reservoir, and $W_{\text{out}} = (X^\top X + cI)^{-1} X^\top Y$ gives the readout in one linear solve, with no vanishing gradient.'
 
       - q: "Why is the recurrent matrix of an echo state network scaled to a spectral radius near 1?"
         options:
@@ -380,14 +380,14 @@ quizzes:
         answer: C
         explain: "Having no gradient through time avoids vanishing, but the reservoir memory still fades after some steps (about twenty in the example), and the recurrent weights are random, not learned."
 
-      - q: "With the scalar recurrence and w = 1.0, what happens to the gradient factor w^t as t grows?"
+      - q: "With the scalar recurrence and $w = 1.0$, what happens to the gradient factor $w^t$ as $t$ grows?"
         options:
           - "It vanishes"
           - "It stays at exactly 1, but this is a knife edge"
           - "It explodes"
           - "It oscillates between positive and negative values"
         answer: B
-        explain: "The factor stays at 1, but any small change in w above or below 1 sends it to explode or vanish, so this balance is not reliable in practice."
+        explain: "The factor stays at 1, but any small change in $w$ above or below 1 sends it to explode or vanish, so this balance is not reliable in practice."
 
       - q: "Which of these is NOT one of the reasons the textbook gives for why long-term memory is hard to learn?"
         options:
@@ -404,23 +404,23 @@ quizzes:
     status: approved
     pass_percent: 70
     questions:
-      - q: "A leaky unit updates as mu(t) = alpha mu(t - 1) + (1 - alpha) v(t). What does an alpha close to 1 give?"
+      - q: 'A leaky unit updates as $\mu(t) = \alpha\,\mu(t-1) + (1-\alpha)\,v(t)$. What does an $\alpha$ close to 1 give?'
         options:
           - "A unit that follows the input closely and forgets quickly"
           - "A unit that ignores its old value completely"
           - "A unit with a long memory that changes slowly"
           - "A unit whose output is always zero"
         answer: C
-        explain: "A large alpha keeps most of the old value and mixes in only a little new input, so information lasts many steps. A small alpha forgets fast."
+        explain: 'A large $\alpha$ keeps most of the old value and mixes in only a little new input, so information lasts many steps. A small $\alpha$ forgets fast.'
 
-      - q: "After 20 steps, how much weight remains on an old input for a leaky unit with alpha = 0.99?"
+      - q: 'After 20 steps, how much weight remains on an old input for a leaky unit with $\alpha = 0.99$?'
         options:
           - "About 0.82, more than four fifths"
           - "About 0.12"
           - "About 0.000001"
           - "Exactly zero"
         answer: A
-        explain: "The remaining weight is alpha to the power 20, and 0.99^20 is about 0.8179. For alpha = 0.9 it is about 0.12 and for alpha = 0.5 about one in a million."
+        explain: 'The remaining weight is $\alpha^{20}$, and $0.99^{20}$ is about 0.8179. For $\alpha = 0.9$ it is about 0.12 and for $\alpha = 0.5$ about one in a million.'
 
       - q: "What does the forget gate of an LSTM control?"
         options:
@@ -433,10 +433,10 @@ quizzes:
 
       - q: "Which equation gives the new LSTM cell state?"
         options:
-          - "c = o times tanh(h)"
-          - "c = f times old c, plus i times g"
-          - "c = sigmoid(W x + U h + b)"
-          - "c = f times i times g"
+          - '$c = o \odot \tanh(h)$'
+          - '$c = f \odot c_{\text{old}} + i \odot g$'
+          - '$c = \sigma(Wx + Uh + b)$'
+          - '$c = f \odot i \odot g$'
         answer: B
         explain: "The cell is updated by addition: what survives the forget gate plus what the input gate lets in from the candidate. This additive path is central to why LSTMs keep gradients alive."
 
@@ -456,7 +456,7 @@ quizzes:
           - "The LSTM has exactly four times as many, because it has four weight blocks"
           - "The LSTM has one more than the plain RNN"
         answer: C
-        explain: "The forget, input, output and candidate computations each have the form n(n + d) + n. A GRU has three such blocks, so it has three times the plain RNN count."
+        explain: "The forget, input, output and candidate computations each have the form $n(n + d) + n$. A GRU has three such blocks, so it has three times the plain RNN count."
 
       - q: "Why do gated cells ease the vanishing gradient problem?"
         options:
@@ -465,7 +465,7 @@ quizzes:
           - "They make the input gate always open"
           - "The memory path is additive, so with a forget gate near 1 the gradient factor stays close to 1"
         answer: D
-        explain: "The derivative of the new cell with respect to the old cell is f, not a matrix raised to a high power. A large forget bias keeps f near 1, so the gradient survives many steps."
+        explain: "The derivative of the new cell with respect to the old cell is $f$, not a matrix raised to a high power. A large forget bias keeps $f$ near 1, so the gradient survives many steps."
 
       - q: "When might you prefer a GRU over an LSTM?"
         options:
@@ -483,16 +483,16 @@ quizzes:
           - "How much of the new candidate is written into the cell"
           - "How many time steps the cell remembers"
         answer: C
-        explain: "The input gate scales the candidate g before it is added to the cell. A closed input gate also protects the cell from irrelevant input."
+        explain: "The input gate scales the candidate $g$ before it is added to the cell. A closed input gate also protects the cell from irrelevant input."
 
-      - q: "In the GRU, the new state is u times the old state plus (1 - u) times the candidate. What does a large update gate u mean?"
+      - q: "In the GRU, the new state is $u$ times the old state plus $(1 - u)$ times the candidate. What does a large update gate $u$ mean?"
         options:
           - "Most of the new candidate is used"
           - "The state is reset to zero"
           - "The candidate sees none of the input"
           - "Most of the old state is kept"
         answer: D
-        explain: "With u near 1 the old state is mostly kept. In the worked step, u = 0.668 kept about two thirds of the old state, so the new state landed closer to the old value."
+        explain: "With $u$ near 1 the old state is mostly kept. In the worked step, $u = 0.668$ kept about two thirds of the old state, so the new state landed closer to the old value."
 
   # ------------------------------------------------------------------ Part 6
   - slug: u4-p6
@@ -534,7 +534,7 @@ quizzes:
           - "The gradient to keep a steady size as it flows back in time, with a ratio of consecutive sizes near 1"
           - "Fewer time steps in the sequence"
         answer: C
-        explain: "The penalty adds up (ratio - 1) squared over the steps, so gradient descent nudges the recurrent weights toward a ratio of 1, where the gradient neither vanishes nor explodes."
+        explain: 'The penalty adds up $(\text{ratio} - 1)^2$ over the steps, so gradient descent nudges the recurrent weights toward a ratio of 1, where the gradient neither vanishes nor explodes.'
 
       - q: "How does a second-order optimization method differ from plain gradient descent?"
         options:
@@ -579,7 +579,7 @@ quizzes:
           - "It deletes the slot completely"
           - "It copies the controller's weights into the slot"
         answer: A
-        explain: "Each slot keeps (1 - weight x erase) of its old content and then receives weight x add. A slot with weight near zero is left almost unchanged."
+        explain: 'Each slot keeps $(1 - \text{weight} \times \text{erase})$ of its old content and then receives $\text{weight} \times \text{add}$. A slot with weight near zero is left almost unchanged.'
 
       - q: "Why is a good starting scale for the recurrent matrix, with spectral radius close to 1, helpful?"
         options:

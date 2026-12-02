@@ -33,7 +33,7 @@
 
 ### From topics to a language model
 - Model: probability of a word = mix of topic distributions
-- Test: K = 1 is a plain unigram, perplexity 43.1
+- Test: $K = 1$ is a plain unigram, perplexity 43.1
 - Two topics: perplexity 29.4; more do not help here
 
 ### Why multilingual is harder
@@ -92,7 +92,7 @@
 
 ### Summary
 - Topic models: Documents are mixtures of hidden topics; Gibbs sampling
-- Topic language model: Word probability from a topic mix: K = 2 was best
+- Topic language model: Word probability from a topic mix: $K = 2$ was best
 - Multilingual: Word pieces tame rich morphology
 - Comparing: Same unit, or bits per character
 

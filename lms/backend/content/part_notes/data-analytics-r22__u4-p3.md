@@ -42,9 +42,9 @@
 
 ### Post-pruning: grow, then cut back
 - Grow a full tree: Let it overfit on purpose
-- Price each subtree: Error plus alpha times leaves
+- Price each subtree: Error plus $\alpha$ times leaves
 - Cut the weakest link: Remove the branch that helps least
-- Choose by validation: Pick the alpha with the best held-out score
+- Choose by validation: Pick the $\alpha$ with the best held-out score
 
 ### The pruning path
 - Full tree: twenty six leaves, CV 0.808
@@ -60,7 +60,7 @@
 - Stops the tree while it grows | Cuts back after the full tree exists
 - Fast: the big tree is never built | Slower: needs the full tree first
 - May stop too early, missing a later useful split | Sees the whole tree before deciding
-- Settings: depth, leaf size | Setting: alpha, chosen by validation
+- Settings: depth, leaf size | Setting: $\alpha$, chosen by validation
 
 ### Bagging: many trees, one vote
 - Draw rows with replacement: a bootstrap sample
@@ -98,13 +98,13 @@
 
 ### Exam tips and important questions
 - What is overfitting? How to detect it? | High training accuracy, low test accuracy; use a held-out set
-- Pre-pruning and post-pruning | Stop early versus cut back; cost is error plus alpha times leaves
+- Pre-pruning and post-pruning | Stop early versus cut back; cost is error plus $\alpha$ times leaves
 - What is bagging? | Bootstrap samples, one tree each, majority vote; reduces variance
 - Random forest versus bagging | Random subset of features at every split; trees less alike
 
 ### Summary
 - Overfitting: Training 1.000, test only 0.777
-- Pruning: Alpha chosen by CV: 10 leaves, test 0.824
+- Pruning: $\alpha$ chosen by CV: 10 leaves, test 0.824
 - Bagging: Bootstrap samples, majority vote
 - Random forest: Bagging plus random features at each split
 

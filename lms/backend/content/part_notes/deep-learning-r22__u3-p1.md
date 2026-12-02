@@ -29,10 +29,10 @@
 - Error spread: 0.71 raw, 0.37 smoothed
 
 ### The formulas
-- Continuous | s(t) = integral of x(a) w(t - a) da
-- Discrete | s(t) = sum over a of x(a) w(t - a)
-- Two dimensions | S(i, j) = sum of I(m, n) K(i - m, j - n)
-- Cross-correlation | S(i, j) = sum of I(i + m, j + n) K(m, n)
+- Continuous | $s(t) = \int x(a)\,w(t - a)\,da$
+- Discrete | $s(t) = \sum_a x(a)\,w(t - a)$
+- Two dimensions | $S(i, j) = \sum_{m,n} I(m, n)\,K(i - m, j - n)$
+- Cross-correlation | $S(i, j) = \sum_{m,n} I(i + m, j + n)\,K(m, n)$
 - Output size | input size - kernel size + 1
 
 ### Three names
@@ -57,7 +57,7 @@
 
 ### Convolution or cross-correlation?
 - Flips the kernel, then slides it | Slides the kernel as it is
-- Uses i - m and j - n on the image | Uses i + m and j + n on the image
+- Uses $i - m$ and $j - n$ on the image | Uses $i + m$ and $j + n$ on the image
 - Commutative: image and kernel can swap | Not commutative
 - The form in the textbook formulas | The form in most libraries
 
@@ -72,7 +72,7 @@
 - Equivariant representations: Shift the input, the output shifts
 
 ### Sparse interactions
-- Matrix multiplication: 7 x 5 = 35 links
+- Matrix multiplication: $7 \times 5 = 35$ links
 - Kernel of width 3: only 15 links
 - A small kernel still finds edges
 
@@ -124,7 +124,7 @@
 - Cross-correlation: State the difference from convolution
 - Three ideas: Sparse, shared, equivariant
 - Parameter count: Compare weights, fully connected versus kernel
-- Hand example: Output size n - k + 1; show every product
+- Hand example: Output size $n - k + 1$; show every product
 
 ### Summary and up next
 - Convolution slides a kernel and sums the products

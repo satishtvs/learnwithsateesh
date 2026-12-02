@@ -53,17 +53,17 @@
 - Pick the option that looks best now | Try an option you know little about
 - Gain: high reward today | Gain: information for tomorrow
 - Risk: stuck with a wrong favourite | Risk: wasted tries on poor options
-- Epsilon 0: always greedy | Epsilon above 0: random pick with that chance
+- $\epsilon$ 0: always greedy | $\epsilon$ above 0: random pick with that chance
 
 ### A bandit, pull by pull
 - Five arms, true values 0.2, 0.5, 1.0, 1.5 and 0.8
 - After 10 pulls: arm 1 has 7 pulls, arm 4 has 3
 - After 1000 pulls: arm 4 has 898, average reward 1.44
 
-### Four values of epsilon
-- Epsilon 0 and 0.01: average reward 0.96 and 1.23
-- Epsilon 0.1: 1.39, the best arm in 85 percent of pulls
-- Epsilon 0.3: 1.27, too much random exploring
+### Four values of $\epsilon$
+- $\epsilon$ 0 and 0.01: average reward 0.96 and 1.23
+- $\epsilon$ 0.1: 1.39, the best arm in 85 percent of pulls
+- $\epsilon$ 0.3: 1.27, too much random exploring
 
 ### Representing knowledge
 - Entities: Things: Paris, France, Delhi, India

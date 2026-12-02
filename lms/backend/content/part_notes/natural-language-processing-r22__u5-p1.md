@@ -21,7 +21,7 @@
 - Sentence probability = product of the steps
 
 ### The Markov assumption
-- Uses every earlier word | Uses only the last n minus one words
+- Uses every earlier word | Uses only the last $n - 1$ words
 - Needs counts of whole sentence prefixes | Needs counts of short word groups
 - Almost every history is new | Short groups repeat in a corpus
 - Exact, but impossible to estimate | An approximation we can estimate
@@ -80,14 +80,14 @@
 
 ### Exam tips and important questions
 - What is a language model? | Probability of a word string; uses; chain rule
-- Markov assumption | Keep n minus one words; why it is needed
+- Markov assumption | Keep $n - 1$ words; why it is needed
 - Unigram, bigram, trigram | Formula as count ratio; one worked example
 - Problems of n-gram models | Zero counts, sparsity, short memory
 
 ### Summary
 - Language model: Gives a probability to a word string
 - Chain rule: Sentence = product of next word steps
-- N-gram models: Keep n minus one words: counts give probabilities
+- N-gram models: Keep $n - 1$ words: counts give probabilities
 - Open problems: Zeros, sparse data, log space
 
 ### References

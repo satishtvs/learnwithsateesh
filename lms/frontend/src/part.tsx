@@ -1,6 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
+import 'katex/dist/katex.min.css'
 import Markdown from 'react-markdown'
+import rehypeKatex from 'rehype-katex'
+import remarkMath from 'remark-math'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ApiError, getCourse, getCourseProgress, getPart, getQuiz } from './api'
 import { isStaffUser, useAuth } from './auth'
@@ -99,6 +102,20 @@ export function PartPage() {
       {crumbs}
       {staff && <PreviewBanner />}
       <h1 className="part-title">{data.title}</h1>
+      {signedIn && !staff && data.completed && (
+        <div className="part-done-banner" role="status">
+          <Icon name="check" size={18} />
+          <div>
+            <strong>Part completed</strong>
+            <span>{data.quiz_slug ? 'Video watched and quiz passed.' : 'Video watched.'} Well done!</span>
+          </div>
+          {data.next && (
+            <Link className="btn small" to={`/courses/${slug}/parts/${data.next.slug}`}>
+              Next part <Icon name="chevron" size={14} />
+            </Link>
+          )}
+        </div>
+      )}
       <WatchedVideo
         key={`${slug}/${partSlug}/${user?.id ?? 'anon'}`}
         course={slug}
@@ -148,7 +165,7 @@ export function PartPage() {
       {data.notes_md && (
         <section className="panel notes">
           <h2 className="step-title"><span className="step-no">{++step}</span> Key points</h2>
-          <Markdown>{data.notes_md}</Markdown>
+          <Markdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{data.notes_md}</Markdown>
         </section>
       )}
 

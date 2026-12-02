@@ -23,13 +23,13 @@
 - 0.90 | 9.000 | 2.197
 
 ### The logistic model in three steps
-- A linear score z: z = b zero + b one x one + b two x two ...
+- A linear score $z$: $z = b_0 + b_1 x_1 + b_2 x_2 + \dots$
 - Odds: The odds of the event are e to the power z
-- Probability: p = 1 over (1 + e to the minus z): the sigmoid
+- Probability: $p = 1/(1 + e^{-z})$: the sigmoid
 - The idea: The log odds are a straight line in the x's
 
 ### The sigmoid: what the numbers do
-- Slope 0.5, 1, 2, 4: probability at x = 1 is 0.622, 0.731, 0.881, 0.982
+- Slope 0.5, 1, 2, 4: probability at $x = 1$ is 0.622, 0.731, 0.881, 0.982
 - Intercept minus 2: probability at 0 is 0.119
 - Intercept 2: probability at 0 is 0.881
 
@@ -69,7 +69,7 @@
 - Five complaints: odds 32.24, probability 0.970
 
 ### A worked probability
-- 1.103: Score z: 0.380 - 0.0713 x 12 + 0.790 x 2
+- 1.103: Score $z$: $0.380 - 0.0713 \times 12 + 0.790 \times 2$
 - 3.015: Odds of churn: e to the power z
 - 0.751: Probability of churn: odds over (1 + odds)
 - Churn: Predicted class at the 0.5 cut-off
@@ -82,7 +82,7 @@
 
 ### Exam tips and important questions
 - Why logistic and not linear regression? | Probability stays in 0 to 1; outcome is binary
-- Odds, log odds and the sigmoid | p over 1 minus p; logarithm; one over 1 plus e to minus z
+- Odds, log odds and the sigmoid | $p/(1 - p)$; logarithm; $1/(1 + e^{-z})$
 - Maximum likelihood | Likelihood, log-likelihood, iterative search, one peak
 - Interpret a coefficient | e to the coefficient is the odds ratio, others fixed
 

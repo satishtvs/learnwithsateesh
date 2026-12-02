@@ -61,7 +61,7 @@
 ### Numeric attributes: a threshold
 - 40 customers: orders per year, days since last order
 - Try every midpoint as a threshold, keep the best
-- Best first question: days <= 51.5
+- Best first question: $\text{days} \le 51.5$
 
 ### A tree cuts the plane into boxes
 - Depth 1: one cut, accuracy 0.950

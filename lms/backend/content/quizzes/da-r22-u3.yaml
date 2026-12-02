@@ -49,21 +49,21 @@ quizzes:
 
       - q: "Which formula gives the least squares slope?"
         options:
-          - "Mean of y divided by mean of x"
-          - "S x x divided by S x y"
-          - "Mean of x minus mean of y"
-          - "S x y divided by S x x"
+          - '$\bar{y}/\bar{x}$'
+          - "$S_{xx}/S_{xy}$"
+          - '$\bar{x} - \bar{y}$'
+          - "$S_{xy}/S_{xx}$"
         answer: D
-        explain: "The slope is the sum of products of deviations (S x y) divided by the sum of squared x deviations (S x x). For the six days it is 237 over 42."
+        explain: "The slope is the sum of products of deviations ($S_{xy}$) divided by the sum of squared $x$ deviations ($S_{xx}$). For the six days it is $237/42$."
 
-      - q: "Which formula gives the least squares intercept?"
+      - q: "With slope $b_1$, which formula gives the least squares intercept $b_0$?"
         options:
-          - "Slope minus mean of y"
-          - "Mean of y minus slope times mean of x"
-          - "Mean of x minus slope times mean of y"
-          - "S x y divided by the number of days"
+          - '$b_1 - \bar{y}$'
+          - '$\bar{y} - b_1\bar{x}$'
+          - '$\bar{x} - b_1\bar{y}$'
+          - "$S_{xy}/n$"
         answer: B
-        explain: "The intercept is b zero equals the mean of y minus b one times the mean of x, which makes the line pass through the point of means."
+        explain: 'The intercept is $b_0 = \bar{y} - b_1\bar{x}$, which makes the line pass through the point of means.'
 
       - q: "In the six-day example the fitted slope is 5.643. What does it mean?"
         options:
@@ -74,14 +74,14 @@ quizzes:
         answer: C
         explain: "The slope is the change in predicted sales for one extra unit of advertising. The data show association, not proof of cause."
 
-      - q: "The fitted line is sales = 34.31 + 5.643 times spend. What sales does it predict for a spend of 9?"
+      - q: 'The fitted line is $\text{sales} = 34.31 + 5.643 \times \text{spend}$. What sales does it predict for a spend of 9?'
         options:
           - "85.10 thousand rupees"
           - "39.95 thousand rupees"
           - "92.40 thousand rupees"
           - "50.79 thousand rupees"
         answer: A
-        explain: "34.31 plus 5.643 times 9 is 85.10 thousand rupees, and 9 lies inside the data range of 2 to 10."
+        explain: '$34.31 + 5.643 \times 9$ is 85.10 thousand rupees, and 9 lies inside the data range of 2 to 10.'
 
       - q: "Which statement about the least squares line is always true?"
         options:
@@ -90,7 +90,7 @@ quizzes:
           - "All residuals are positive"
           - "It passes through the point of the two means"
         answer: D
-        explain: "The first normal equation forces the line through the point (mean of x, mean of y). The residuals also add up to zero."
+        explain: 'The first normal equation forces the line through the point $(\bar{x}, \bar{y})$. The residuals also add up to zero.'
 
       - q: "Why is the prediction of 147.17 for a spend of 20 unreliable in the six-day example?"
         options:
@@ -179,14 +179,14 @@ quizzes:
         answer: A
         explain: "A value near 2 means no first order link between neighboring errors. A value as low as 0.43 signals strong positive linkage. A healthy case gave 2.03."
 
-      - q: "Two predictors have a correlation of 0.9. What is the variance inflation factor, one over one minus the correlation squared?"
+      - q: "Two predictors have a correlation of 0.9. What is the variance inflation factor, $1/(1 - r^2)$?"
         options:
           - "0.9"
           - "5.3"
           - "1.9"
           - "9.0"
         answer: B
-        explain: "One minus 0.81 is 0.19, and one divided by 0.19 is about 5.3. The standard deviation of the coefficient grew from 1.26 to 2.90."
+        explain: "$1 - 0.81$ is 0.19, and $1/0.19$ is about 5.3. The standard deviation of the coefficient grew from 1.26 to 2.90."
 
       - q: "Which change would make the estimated slope more precise?"
         options:
@@ -195,7 +195,7 @@ quizzes:
           - "Adding more noise to y"
           - "Spreading the x values over a wider range"
         answer: D
-        explain: "The variance of the slope is sigma squared over S x x. A wider spread of x raises S x x. Narrowing the range from 1 to 12 down to 5 to 8 raised the standard deviation from 0.54 to 1.96."
+        explain: 'The variance of the slope is $\sigma^2/S_{xx}$. A wider spread of $x$ raises $S_{xx}$. Narrowing the range from 1 to 12 down to 5 to 8 raised the standard deviation from 0.54 to 1.96.'
 
       - q: "If the true relationship is curved but we fit a straight line, what is damaged?"
         options:
@@ -351,7 +351,7 @@ quizzes:
           - "The model explains 6.06 percent of variation"
           - "There are 6.06 predictors"
         answer: A
-        explain: "The standard error is the square root of the sum of squared errors over n minus k minus one, in the units of y."
+        explain: 'The standard error is $\sqrt{\text{SSE}/(n - k - 1)}$, the square root of the sum of squared errors over $n - k - 1$, in the units of y.'
 
       - q: "With 60 days and 3 predictors, how many degrees of freedom does the error term have?"
         options:
@@ -360,7 +360,7 @@ quizzes:
           - "56"
           - "63"
         answer: C
-        explain: "Degrees of freedom for the errors are n minus k minus one, 60 minus 3 minus 1, which is 56."
+        explain: "Degrees of freedom for the errors are $n - k - 1$, $60 - 3 - 1$, which is 56."
 
       - q: "What is the null hypothesis of the F test in multiple regression?"
         options:
@@ -378,7 +378,7 @@ quizzes:
           - "Standard error divided by the coefficient"
           - "Coefficient divided by its standard error"
         answer: D
-        explain: "The t value is the estimate divided by its standard error, and it is compared with a t distribution on n minus k minus one degrees of freedom."
+        explain: "The t value is the estimate divided by its standard error, and it is compared with a t distribution on $n - k - 1$ degrees of freedom."
 
       - q: "Why is the prediction interval for one new day wider than the interval for the average of such days?"
         options:
@@ -415,10 +415,10 @@ quizzes:
 
       - q: "Odds of an event are defined as:"
         options:
-          - "p times (1 minus p)"
-          - "The logarithm of p"
-          - "p divided by (1 minus p)"
-          - "One divided by p"
+          - "$p(1 - p)$"
+          - '$\log p$'
+          - "$p/(1 - p)$"
+          - "$1/p$"
         answer: C
         explain: "Odds are the chance of the event over the chance of its opposite. A probability of 0.75 gives odds of 3."
 
@@ -429,16 +429,16 @@ quizzes:
           - "Minus one"
           - "0.5"
         answer: A
-        explain: "A probability of one half gives odds of 1, and the natural logarithm of 1 is 0."
+        explain: 'A probability of one half gives odds of 1, and $\ln 1 = 0$.'
 
-      - q: "Which function turns a score z into a probability?"
+      - q: "Which function turns a score $z$ into a probability?"
         options:
-          - "z squared"
-          - "The sigmoid, one over (1 plus e to the minus z)"
-          - "The logarithm of z"
-          - "The square root of z"
+          - "$z^2$"
+          - 'The sigmoid, $\dfrac{1}{1 + e^{-z}}$'
+          - '$\log z$'
+          - '$\sqrt{z}$'
         answer: B
-        explain: "The sigmoid, or logistic function, maps any score from minus infinity to plus infinity into a probability between 0 and 1."
+        explain: 'The sigmoid, or logistic function, maps any score from $-\infty$ to $+\infty$ into a probability between 0 and 1.'
 
       - q: "In the logistic regression model, which quantity is a straight-line function of the predictors?"
         options:
@@ -447,7 +447,7 @@ quizzes:
           - "The residual"
           - "The deviance"
         answer: B
-        explain: "The model says the log odds equal b zero plus b one x one and so on. The probability itself follows an S curve."
+        explain: 'The model says the log odds equal $b_0 + b_1 x_1 + \cdots$. The probability itself follows an S curve.'
 
       - q: "What does a larger slope in the sigmoid do to the curve?"
         options:
@@ -456,7 +456,7 @@ quizzes:
           - "It lowers the curve"
           - "It makes the curve steeper, a sharper switch from no to yes"
         answer: D
-        explain: "With the intercept at zero, a slope of 4 gave a probability of 0.982 at x equal to 1, against 0.622 for a slope of 0.5."
+        explain: "With the intercept at zero, a slope of 4 gave a probability of 0.982 at $x = 1$, against 0.622 for a slope of 0.5."
 
       - q: "What does maximum likelihood do?"
         options:
@@ -467,23 +467,23 @@ quizzes:
         answer: C
         explain: "Maximum likelihood searches for the coefficients with the highest likelihood, equivalently the highest log-likelihood, of the data actually seen."
 
-      - q: "In the churn model the complaints coefficient is 0.790, so e to the coefficient is 2.20. How do we read this?"
+      - q: "In the churn model the complaints coefficient is 0.790, so $e^{0.790}$ is 2.20. How do we read this?"
         options:
           - "Each extra complaint multiplies the odds of churn by about 2.2, with tenure fixed"
           - "Each extra complaint adds 2.2 percent to the probability of churn"
           - "Customers with complaints churn 2.2 months sooner"
           - "Complaints explain 2.2 percent of churn"
         answer: A
-        explain: "E to the power of a coefficient is the odds ratio for one more unit of that predictor, with the other predictors fixed."
+        explain: "$e$ to the power of a coefficient is the odds ratio for one more unit of that predictor, with the other predictors fixed."
 
-      - q: "The tenure coefficient is minus 0.0713, with odds ratio 0.931. What does this mean?"
+      - q: "The tenure coefficient is $-0.0713$, with odds ratio 0.931. What does this mean?"
         options:
           - "Tenure has no effect"
           - "Churn probability rises by 0.931 per month"
           - "Each extra month of tenure lowers the odds of churning by about 6.9 percent"
           - "Customers stay 0.931 months longer per complaint"
         answer: C
-        explain: "An odds ratio below one lowers the odds. One minus 0.931 is about 0.069, so the odds fall by about 6.9 percent per month."
+        explain: "An odds ratio below one lowers the odds. $1 - 0.931$ is about 0.069, so the odds fall by about 6.9 percent per month."
 
       - q: "A customer has 12 months of tenure and 2 complaints. The score z is 1.103. What is the probability of churn?"
         options:
@@ -492,7 +492,7 @@ quizzes:
           - "1.103"
           - "0.751"
         answer: D
-        explain: "The odds are e to the 1.103, about 3.02, and the probability is odds over 1 plus odds, 0.751."
+        explain: 'The odds are $e^{1.103}$, about 3.02, and the probability is $\text{odds}/(1 + \text{odds})$, 0.751.'
 
   # ------------------------------------------------------------------ Part 6
   - slug: u3-p6
@@ -505,9 +505,9 @@ quizzes:
           - "The sum of squared errors"
           - "The number of misclassified customers"
           - "The standard error of the intercept"
-          - "Minus two times the log-likelihood; smaller means a better fit"
+          - "$-2$ times the log-likelihood; smaller means a better fit"
         answer: D
-        explain: "Deviance is minus 2 times the log-likelihood. Our churn model has a deviance of 655.63 against a null deviance of 815.70."
+        explain: "Deviance is $-2$ times the log-likelihood. Our churn model has a deviance of 655.63 against a null deviance of 815.70."
 
       - q: "In the likelihood ratio test, what is the test statistic?"
         options:
@@ -516,7 +516,7 @@ quizzes:
           - "The largest Wald z value"
           - "The area under the ROC curve"
         answer: A
-        explain: "The statistic was 815.70 minus 655.63, which is 160.07, compared with chi-square on 2 degrees of freedom. The 5 percent cut-off is 5.99."
+        explain: "The statistic was $815.70 - 655.63$, which is 160.07, compared with chi-square on 2 degrees of freedom. The 5 percent cut-off is 5.99."
 
       - q: "McFadden pseudo R squared is calculated as:"
         options:
@@ -543,7 +543,7 @@ quizzes:
           - "True positives over (true positives plus false negatives)"
           - "False positives over true negatives"
         answer: C
-        explain: "Recall is the share of real churners that we catch. At cut-off 0.5 it was 43 out of 77, which is 0.558."
+        explain: "Recall is the share of real churners that we catch. At cut-off 0.5 it was $43/77$, which is 0.558."
 
       - q: "At cut-off 0.5 the model flagged 66 customers and 43 really churned. What is the precision?"
         options:
@@ -552,7 +552,7 @@ quizzes:
           - "0.777"
           - "0.683"
         answer: A
-        explain: "Precision is true positives over all flagged customers, 43 over 66, which is 0.652."
+        explain: "Precision is true positives over all flagged customers, $43/66$, which is 0.652."
 
       - q: "What happens when the cut-off is raised from 0.5 to 0.8?"
         options:

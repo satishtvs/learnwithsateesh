@@ -29,13 +29,13 @@
 
 ### The idea of momentum
 - Velocity: A running average of the past gradients
-- Friction: The factor beta keeps part of the old velocity
+- Friction: The factor $\beta$ keeps part of the old velocity
 - Smoothing: Zigzags across the valley cancel; steps along it add
 
 ### The momentum update
-- velocity = beta * velocity - step * gradient
-- weights = weights + velocity
-- beta = 0.9 in our runs; 0.5 to 0.99 is typical
+- $\text{velocity} = \beta \cdot \text{velocity} - \text{step} \cdot \text{gradient}$
+- $\text{weights} = \text{weights} + \text{velocity}$
+- $\beta = 0.9$ in our runs; 0.5 to 0.99 is typical
 
 ### Same valley, three methods
 - Plain steps: 215 steps to reach cost 0.01
@@ -48,9 +48,9 @@
 - Orange curve: momentum 0.9, loss 0.0363 at epoch 60
 
 ### Momentum multiplies the step
-- Small beta: 0.5: On a steady slope the step grows to 2 times
+- Small $\beta$: 0.5: On a steady slope the step grows to 2 times
 - The usual choice: 0.9: On a steady slope the step grows to 10 times
-- Very large beta: 0.99: On a steady slope the step grows to 100 times
+- Very large $\beta$: 0.99: On a steady slope the step grows to 100 times
 
 ### Nesterov: look before you measure
 - Momentum measures the slope where it stands
@@ -79,15 +79,15 @@
 - Twice the right spread: signal 1104 at layer 10
 
 ### Variance of one neuron
-- A sum of n independent terms: n times Var(w) times Var(x)
-- Fixed spread 0.1: predicted 10.24, measured 11.19 at n = 1024
+- A sum of $n$ independent terms: $n \cdot \mathrm{Var}(w) \cdot \mathrm{Var}(x)$
+- Fixed spread 0.1: predicted 10.24, measured 11.19 at $n = 1024$
 - Spread 1 over root n: measured 0.89 to 1.20
 
 ### Deriving the rule
-- One neuron: y = w1 x1 + ... + wn xn, with n inputs
+- One neuron: $y = w_1 x_1 + \dots + w_n x_n$, with $n$ inputs
 - Independent terms: The variances of independent terms add up
-- Variance of y: Var(y) = n Var(w) Var(x)
-- Choose Var(w): Var(w) = 1 / n keeps Var(y) = Var(x)
+- Variance of $y$: $\mathrm{Var}(y) = n\,\mathrm{Var}(w)\,\mathrm{Var}(x)$
+- Choose $\mathrm{Var}(w)$: $\mathrm{Var}(w) = 1/n$ keeps $\mathrm{Var}(y) = \mathrm{Var}(x)$
 
 ### Xavier and He
 - Tanh with Xavier style: settles near 0.235
@@ -95,9 +95,9 @@
 - Re L U with He, variance 2 over n: stays near 1
 
 ### Which rule for which unit
-- LeCun | 1 / n_in | Linear and tanh units
-- Xavier or Glorot | 2 / (n_in + n_out) | Tanh and sigmoid units
-- He | 2 / n_in | Re L U and its relatives
+- LeCun | $1/n_{\text{in}}$ | Linear and tanh units
+- Xavier or Glorot | $2/(n_{\text{in}} + n_{\text{out}})$ | Tanh and sigmoid units
+- He | $2/n_{\text{in}}$ | Re L U and its relatives
 - Fixed small number | Same everywhere | Breaks as width or depth grow
 
 ### What about the biases?
@@ -114,10 +114,10 @@
 
 ### Exam tips and important questions
 - Write the S G D loop: Minibatch, gradient, step; noise and decay
-- Momentum equations: Velocity and weight update; the role of beta
+- Momentum equations: Velocity and weight update; the role of $\beta$
 - Momentum or Nesterov: Gradient at the current or the look ahead weights
 - Why random initialisation: Symmetry breaking and signal size
-- Derive Xavier and He: Var(y) = n Var(w) Var(x), then 1/n or 2/n
+- Derive Xavier and He: $\mathrm{Var}(y) = n\,\mathrm{Var}(w)\,\mathrm{Var}(x)$, then $1/n$ or $2/n$
 
 ### Summary and up next
 - S G D: A noisy minibatch gradient, so decay the step

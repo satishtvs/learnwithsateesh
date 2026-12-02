@@ -24,7 +24,7 @@
 
 ### One decision in the chart
 - VP over words 3 to 7 has two ways
-- Way A: 0.333 x 0.00877 x 0.171 = 5.0e-04
+- Way A: $0.333 \times 0.00877 \times 0.171 = 5.0 \times 10^{-4}$
 - Way B is 5.67 times worse, so it is dropped
 
 ### The finished Viterbi chart

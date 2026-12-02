@@ -88,7 +88,7 @@ quizzes:
           - "Running the parser backwards"
           - "Adding noise to counts"
         answer: A
-        explain: "For chopsticks the noun was unseen, so the counts for the verb ate gave 11 of 23, or 0.48."
+        explain: "For chopsticks the noun was unseen, so the counts for the verb ate gave $11/23$, or 0.48."
 
       - q: "What does a discriminative parsing model model?"
         options:
@@ -330,14 +330,14 @@ quizzes:
         answer: C
         explain: "No combination of kick and bucket gives the meaning to die."
 
-      - q: "What does lambda x dot sleeps of x denote?"
+      - q: 'What does $\lambda x.\,\text{sleeps}(x)$ denote?'
         options:
           - "A finished fact"
           - "A noun phrase"
           - "A parse tree"
           - "A function waiting for one input"
         answer: D
-        explain: "Giving it the input ram gives sleeps of ram."
+        explain: 'Giving it the input ram gives $\text{sleeps}(\text{ram})$.'
 
       - q: "How many beta steps did Ram likes Sita take?"
         options:
@@ -346,7 +346,7 @@ quizzes:
           - "3"
           - "5"
         answer: A
-        explain: "First y was replaced by sita, then x by ram, giving likes of ram and sita."
+        explain: 'First $y$ was replaced by sita, then $x$ by ram, giving $\text{likes}(\text{ram}, \text{sita})$.'
 
       - q: "In the interface between syntax and semantics, what does the rule S to NP VP do?"
         options:

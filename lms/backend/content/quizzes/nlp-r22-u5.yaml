@@ -45,7 +45,7 @@ quizzes:
           - "Because words are always independent"
           - "Because a full history almost never repeats, so we keep only the last few words"
         answer: D
-        explain: "A long history almost never occurs twice, but short word groups repeat, so we keep only the last n minus one words, which gives estimates we can count."
+        explain: "A long history almost never occurs twice, but short word groups repeat, so we keep only the last $n - 1$ words, which gives estimates we can count."
 
       - q: "Each of our four sentences gets an end marker. How many tokens are predicted in the corpus?"
         options:
@@ -72,16 +72,16 @@ quizzes:
           - "0.50"
           - "1.00"
         answer: C
-        explain: "Two of the four sentences begin with the, so the probability is 2 divided by 4, which is 0.50."
+        explain: "Two of the four sentences begin with the, so the probability is $2/4$, which is 0.50."
 
       - q: "What probability does the bigram model give to the sentence the child plays football every day?"
         options:
           - "0.5"
-          - "0.0556, which is one over eighteen"
+          - "0.0556, which is $1/18$"
           - "0.33"
           - "0.0185"
         answer: B
-        explain: "The seven step probabilities are 0.5, 0.33, 1, 1, 0.33, 1 and 1. Their product is one over eighteen, which is 0.0556."
+        explain: "The seven step probabilities are 0.5, 0.33, 1, 1, 0.33, 1 and 1. Their product is $1/18$, which is 0.0556."
 
       - q: "Why does the bigram model give probability zero to the good sentence the children play football?"
         options:
@@ -99,7 +99,7 @@ quizzes:
           - "4096"
           - "25"
         answer: A
-        explain: "There are 16 choices for the first symbol and 16 for the second, so 16 times 16 equals 256. Our corpus contained only 25 of them."
+        explain: 'There are 16 choices for the first symbol and 16 for the second, so $16 \times 16 = 256$. Our corpus contained only 25 of them.'
 
       - q: "Why do we add logarithms of probabilities instead of multiplying the probabilities?"
         options:
@@ -159,7 +159,7 @@ quizzes:
           - "Perplexity equals the number of tokens"
           - "Perplexity equals two raised to the power of the cross-entropy"
         answer: D
-        explain: "In the worked sentence the total was 15.06 bits over six steps, a cross-entropy of 2.51 bits per word, so the perplexity was two to the power 2.51, which is 5.69."
+        explain: "In the worked sentence the total was 15.06 bits over six steps, a cross-entropy of 2.51 bits per word, so the perplexity was $2^{2.51}$, which is 5.69."
 
       - q: "A language model has perplexity 7 on a test text. This means it is as unsure as choosing among about:"
         options:
@@ -168,7 +168,7 @@ quizzes:
           - "7 equally likely words at every step"
           - "49 equally likely words at every step"
         answer: C
-        explain: "A fair choice among k words has perplexity exactly k, so perplexity can be read as a weighted average branching factor."
+        explain: "A fair choice among $k$ words has perplexity exactly $k$, so perplexity can be read as a weighted average branching factor."
 
       - q: "On our small test set, what perplexities did the unigram and the bigram model score?"
         options:
@@ -221,14 +221,14 @@ quizzes:
         answer: D
         explain: "In our test set 3 of 28 bigrams were never seen in training. One such pair is enough to make the whole text impossible."
 
-      - q: "In add-k smoothing with vocabulary size V, the probability of word w after history h is:"
+      - q: "In add-k smoothing with vocabulary size $V$, the probability of word $w$ after history $h$ is:"
         options:
-          - "(count of h and w plus k) divided by (count of h plus k times V)"
-          - "(count of h and w) divided by (count of h plus k)"
-          - "(count of h and w plus V) divided by (count of h plus k)"
-          - "k divided by V"
+          - '$\dfrac{\text{count}(h, w) + k}{\text{count}(h) + kV}$'
+          - '$\dfrac{\text{count}(h, w)}{\text{count}(h) + k}$'
+          - '$\dfrac{\text{count}(h, w) + V}{\text{count}(h) + k}$'
+          - "$k/V$"
         answer: A
-        explain: "We add k to every count and k times V to the total, so the probabilities still add up to one."
+        explain: "We add $k$ to every count and $kV$ to the total, so the probabilities still add up to one."
 
       - q: "After the word the (42 occurrences), 16 words were never seen next. How much probability do they share with add-one smoothing?"
         options:
@@ -237,16 +237,16 @@ quizzes:
           - "0.25"
           - "0.00"
         answer: C
-        explain: "With add-one the 16 unseen words receive 16 over 64, which is a quarter. That is far too generous, and add 0.05 gives them only 0.019."
+        explain: "With add-one the 16 unseen words receive $16/64$, which is a quarter. That is far too generous, and add 0.05 gives them only 0.019."
 
       - q: "Which value of k gave the lowest development perplexity among the values we tried?"
         options:
-          - "k = 1"
-          - "k = 0.05"
-          - "k = 2"
-          - "k = 0.001"
+          - "$k = 1$"
+          - "$k = 0.05$"
+          - "$k = 2$"
+          - "$k = 0.001$"
         answer: B
-        explain: "The development perplexity was 3.83 at k = 0.05, against 6.69 for add-one. A small k is usually better than one."
+        explain: "The development perplexity was 3.83 at $k = 0.05$, against 6.69 for add-one. A small $k$ is usually better than one."
 
       - q: "In Good-Turing smoothing, what is used to estimate the total probability of the unseen pairs?"
         options:
@@ -289,9 +289,9 @@ quizzes:
           - "The maximum likelihood estimate"
           - "A random guess"
           - "The estimate that ignores the counts"
-          - "The posterior mean, with alpha equal to k"
+          - 'The posterior mean, with $\alpha = k$'
         answer: D
-        explain: "The prior acts like alpha imaginary observations of each word. Add-one corresponds to alpha equal to one, a uniform prior."
+        explain: 'The prior acts like $\alpha$ imaginary observations of each word. Add-one corresponds to $\alpha = 1$, a uniform prior.'
 
       - q: "Among the five estimators on our test set, which had the highest (worst) perplexity?"
         options:
@@ -344,14 +344,14 @@ quizzes:
         answer: D
         explain: "Adaptation trades one domain for the other, so if you must serve both you should keep both models and let a topic signal choose the weights."
 
-      - q: "In the prior method, the adapted probability is the domain count plus tau times the background probability, divided by:"
+      - q: 'In the prior method, the adapted probability is the domain count plus $\tau$ times the background probability, divided by:'
         options:
           - "The background count of the history"
-          - "The domain count of the history plus tau"
-          - "Tau alone"
+          - 'The domain count of the history plus $\tau$'
+          - '$\tau$ alone'
           - "The size of the vocabulary"
         answer: B
-        explain: "The background model acts as a prior worth tau pseudo observations. Where the domain has many counts they dominate, and where it has few the background fills the gap."
+        explain: 'The background model acts as a prior worth $\tau$ pseudo observations. Where the domain has many counts they dominate, and where it has few the background fills the gap.'
 
       - q: "What does a cache model do?"
         options:
@@ -431,16 +431,16 @@ quizzes:
         answer: D
         explain: "Twenty one classes minus fifteen merges leaves six classes: the verbs, the nouns and places, the objects, a and every, in and with, and the."
 
-      - q: "In a variable-length model with minimum count T, which context is used for a token?"
+      - q: "In a variable-length model with minimum count $T$, which context is used for a token?"
         options:
           - "Always the last two words"
           - "Always the empty context"
-          - "The longest history that was seen at least T times"
+          - "The longest history that was seen at least $T$ times"
           - "The shortest history that was never seen"
         answer: C
         explain: "If the longest history is seen too few times we drop its oldest word and try again. The empty history always has enough counts, so the method never fails."
 
-      - q: "With T = 5 the variable-order model kept how many n-grams, against 277 with T = 1?"
+      - q: "With $T = 5$ the variable-order model kept how many n-grams, against 277 with $T = 1$?"
         options:
           - "14"
           - "39"

@@ -1,6 +1,6 @@
 ### Where we left off
 - Learning: T, P, E: A program learns when P improves on task T with experience E
-- Linear regression: Predict a number with the line w x + b
+- Linear regression: Predict a number with the line $w x + b$
 - Cost function: The mean squared error scores every line
 - The recipe: Dataset, model, cost, optimisation
 

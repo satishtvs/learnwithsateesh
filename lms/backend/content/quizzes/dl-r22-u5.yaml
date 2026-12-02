@@ -31,10 +31,10 @@ quizzes:
 
       - q: "Which formula gives precision?"
         options:
-          - "true positives / (true positives + false negatives)"
-          - "true positives / (true positives + false positives)"
-          - "(true positives + true negatives) / all examples"
-          - "true negatives / (true negatives + false positives)"
+          - '$\text{true positives} / (\text{true positives} + \text{false negatives})$'
+          - '$\text{true positives} / (\text{true positives} + \text{false positives})$'
+          - '$(\text{true positives} + \text{true negatives}) / \text{all examples}$'
+          - '$\text{true negatives} / (\text{true negatives} + \text{false positives})$'
         answer: B
         explain: "Precision asks what fraction of the flagged examples were really positive. The false negative version is recall."
 
@@ -45,14 +45,14 @@ quizzes:
           - "0.73"
           - "0.73 divided by 0.82"
         answer: C
-        explain: "Recall is true positives over all real positives, 73 / 100 = 0.73. The 0.82 figure is the precision, 73 / 89."
+        explain: "Recall is true positives over all real positives, $73 / 100 = 0.73$. The 0.82 figure is the precision, $73 / 89$."
 
       - q: "Why is the F score low whenever precision or recall is low?"
         options:
           - "It simply adds precision and recall together"
           - "It is the same thing as accuracy"
           - "It ignores false positives completely"
-          - "It is 2PR/(P+R), which stays close to the smaller of the two"
+          - 'It is $\frac{2PR}{P + R}$, which stays close to the smaller of the two'
         answer: D
         explain: "The harmonic style combination is pulled toward the smaller value, so one weak number cannot be hidden by a strong one."
 
@@ -239,12 +239,12 @@ quizzes:
         answer: D
         explain: "Any network that can learn at all should memorize a tiny dataset, so failure points to a bug."
 
-      - q: "In a gradient check, how is the numerical slope for a weight w computed?"
+      - q: "In a gradient check, how is the numerical slope for a weight $w$ computed?"
         options:
-          - "(loss at w + h plus loss at w - h) / 2"
-          - "loss at w divided by h"
-          - "(loss at w + h minus loss at w - h) / (2h)"
-          - "(loss at w + h minus loss at w) times h"
+          - '$\frac{\text{loss}(w + h) + \text{loss}(w - h)}{2}$'
+          - '$\text{loss}(w) / h$'
+          - '$\frac{\text{loss}(w + h) - \text{loss}(w - h)}{2h}$'
+          - '$\left(\text{loss}(w + h) - \text{loss}(w)\right) \times h$'
         answer: C
         explain: "The central difference needs only forward passes. It is then compared with the back-propagated value using the relative error."
 
@@ -422,14 +422,14 @@ quizzes:
         answer: C
         explain: "Columns are frames and rows are frequency bins, so it is a picture an acoustic model can read."
 
-      - q: "In a bigram model, how is P(next word | previous word) estimated?"
+      - q: 'In a bigram model, how is $P(\text{next word} \mid \text{previous word})$ estimated?'
         options:
           - "Count of the next word divided by the corpus size"
           - "Count of the pair divided by the count of the previous word"
           - "Count of the pair divided by the vocabulary size"
           - "Count of the previous word divided by the count of the pair"
         answer: B
-        explain: "For example, the appeared seven times as a previous word and cat followed it three times, so P(cat | the) = 3/7."
+        explain: 'For example, the appeared seven times as a previous word and cat followed it three times, so $P(\text{cat} \mid \text{the}) = 3/7$.'
 
       - q: "Why does a counting table for 3-word sequences fail with a 10,000 word vocabulary?"
         options:
@@ -522,19 +522,19 @@ quizzes:
         options:
           - "It always picks the best estimate"
           - "It always picks a random option"
-          - "With probability epsilon it picks a random option, otherwise the best estimate"
+          - 'With probability $\epsilon$ it picks a random option, otherwise the best estimate'
           - "It picks the worst option to learn faster"
         answer: C
-        explain: "It balances exploring and exploiting. Epsilon zero is purely greedy."
+        explain: 'It balances exploring and exploiting. $\epsilon = 0$ is purely greedy.'
 
-      - q: "In the bandit experiment, which epsilon gave the best average reward?"
+      - q: 'In the bandit experiment, which $\epsilon$ gave the best average reward?'
         options:
           - "0.1"
           - "0"
           - "0.01"
           - "0.3"
         answer: A
-        explain: "Epsilon 0 often locked onto a poor arm, while 0.3 explored too much. Epsilon 0.1 reached about 1.39."
+        explain: '$\epsilon = 0$ often locked onto a poor arm, while 0.3 explored too much. $\epsilon = 0.1$ reached about 1.39.'
 
       - q: "How is a fact stored in a knowledge base?"
         options:
@@ -552,7 +552,7 @@ quizzes:
           - "The tail vector equals the head vector"
           - "Head vector plus relation vector lands close to the tail vector"
         answer: D
-        explain: "With head (1,2) and relation (2,-1), the tail should be near (3,1). A far tail gives a large distance and a poor score."
+        explain: "With head $(1, 2)$ and relation $(2, -1)$, the tail should be near $(3, 1)$. A far tail gives a large distance and a poor score."
 
       - q: "How does the summary describe Unit II?"
         options:

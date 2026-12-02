@@ -29,23 +29,23 @@ quizzes:
         answer: A
         explain: "Regularization targets the gap between training and test performance. It may even leave the training error unchanged."
 
-      - q: "For one weight w, what is the gradient of the L2 penalty (alpha/2) x w^2?"
+      - q: 'For one weight $w$, what is the gradient of the L2 penalty $\frac{\alpha}{2} w^2$?'
         options:
-          - "alpha times the sign of w"
-          - "A constant equal to alpha"
-          - "alpha times w"
+          - '$\alpha$ times the sign of $w$'
+          - 'A constant equal to $\alpha$'
+          - '$\alpha$ times $w$'
           - "Zero for every weight"
         answer: C
-        explain: "The derivative of (alpha/2) w^2 is alpha w, so the pull on a weight is proportional to its size. The L1 gradient is alpha times sign(w) instead."
+        explain: 'The derivative of $\frac{\alpha}{2} w^2$ is $\alpha w$, so the pull on a weight is proportional to its size. The L1 gradient is $\alpha \cdot \operatorname{sign}(w)$ instead.'
 
       - q: "Why is L2 regularization called weight decay? In one gradient step the weight is first multiplied by which factor?"
         options:
-          - "1 + epsilon x alpha"
-          - "alpha divided by epsilon"
-          - "epsilon x alpha"
-          - "1 - epsilon x alpha"
+          - '$1 + \epsilon \alpha$'
+          - '$\alpha / \epsilon$'
+          - '$\epsilon \alpha$'
+          - '$1 - \epsilon \alpha$'
         answer: D
-        explain: "Each step shrinks the weight by the factor (1 - epsilon alpha), a number just below one, and then takes the usual downhill step. Only the data can push the weight back up."
+        explain: 'Each step shrinks the weight by the factor $(1 - \epsilon \alpha)$, a number just below one, and then takes the usual downhill step. Only the data can push the weight back up.'
 
       - q: "Which penalty tends to set many weights exactly to zero, giving a sparse model?"
         options:
@@ -56,23 +56,23 @@ quizzes:
         answer: B
         explain: "L1 has a sharp corner at zero and a constant-size pull, so small weights reach zero exactly. L2 makes weights small but rarely exactly zero."
 
-      - q: "What happens to the network if the penalty strength alpha is made extremely large?"
+      - q: 'What happens to the network if the penalty strength $\alpha$ is made extremely large?'
         options:
           - "It memorizes the training set even more closely"
           - "Its test error always reaches the noise floor"
           - "Every weight is driven near zero, the output is almost flat and the model underfits"
           - "Its training error becomes exactly zero"
         answer: C
-        explain: "With a huge alpha the cheapest solution is almost all-zero weights, so the model cannot fit even the training data."
+        explain: 'With a huge $\alpha$ the cheapest solution is almost all-zero weights, so the model cannot fit even the training data.'
 
-      - q: "How should the strength alpha be chosen in practice?"
+      - q: 'How should the strength $\alpha$ be chosen in practice?'
         options:
           - "By comparing the validation error for several values, usually powers of ten"
           - "By choosing the value that gives the lowest test error"
           - "By choosing the value that gives the lowest training error"
-          - "By always setting alpha equal to 1"
+          - 'By always setting $\alpha$ equal to 1'
         answer: A
-        explain: "Alpha is a hyperparameter, so it is tuned on a validation set. The test set must stay untouched until the end."
+        explain: '$\alpha$ is a hyperparameter, so it is tuned on a validation set. The test set must stay untouched until the end.'
 
       - q: "In the constrained view of regularization, what shape is the region of allowed weights for an L1 constraint in two dimensions?"
         options:
@@ -83,14 +83,14 @@ quizzes:
         answer: D
         explain: "The L1 region is a diamond. The best allowed point often lies at a corner, where one weight is zero, which is the geometric reason for sparsity."
 
-      - q: "When there are fewer examples than weights, X transpose X is singular. Why does adding alpha times the identity matrix help?"
+      - q: 'When there are fewer examples than weights, $X^\top X$ is singular. Why does adding $\alpha$ times the identity matrix help?'
         options:
           - "It creates extra training examples"
           - "It lifts the zero eigenvalues so the matrix can be inverted and one small-weight solution is picked"
           - "It removes the noise from the labels"
           - "It makes the cost function non-differentiable"
         answer: B
-        explain: "The zero eigenvalues mean a flat valley of equally good solutions. Adding alpha I makes every eigenvalue at least alpha, so the inverse exists."
+        explain: 'The zero eigenvalues mean a flat valley of equally good solutions. Adding $\alpha I$ makes every eigenvalue at least $\alpha$, so the inverse exists.'
 
       - q: "Which prior beliefs on the weights correspond to the L2 and L1 penalties?"
         options:
@@ -141,7 +141,7 @@ quizzes:
           - "Early stopping"
           - "Dropping hidden units"
         answer: A
-        explain: "The expected error becomes the ordinary error plus s^2 times the sum of squared weights, which is weight decay in disguise."
+        explain: "The expected error becomes the ordinary error plus $s^2$ times the sum of squared weights, which is weight decay in disguise."
 
       - q: "How does label smoothing change the training targets?"
         options:
@@ -150,7 +150,7 @@ quizzes:
           - "The right class gets a target slightly below 1 and the small remainder is spread over the wrong classes"
           - "It removes examples whose labels look wrong"
         answer: C
-        explain: "With ten classes and epsilon 0.1 the right class gets 0.9 and each wrong class about 0.0111. This stops the scores from being pushed apart without end."
+        explain: 'With ten classes and $\epsilon = 0.1$ the right class gets 0.9 and each wrong class about 0.0111. This stops the scores from being pushed apart without end.'
 
       - q: "What kind of data does semi-supervised learning use?"
         options:
@@ -216,7 +216,7 @@ quizzes:
         options:
           - "The sum of the weights of model A"
           - "The absolute value of the weights of model B"
-          - "A constant lambda times the squared distance between the parameters of A and those of B"
+          - 'A constant $\lambda$ times the squared distance between the parameters of A and those of B'
           - "The product of the two learning rates"
         answer: C
         explain: "The penalty only pulls the two parameter sets together. The data decides how far they may still differ."
@@ -225,8 +225,8 @@ quizzes:
         options:
           - "The thinned networks of dropout share one set of parameters"
           - "Dropout trains each member until it converges"
-          - "Dropout keeps k separate models in memory"
-          - "Dropout needs k forward passes at test time"
+          - "Dropout keeps $k$ separate models in memory"
+          - "Dropout needs $k$ forward passes at test time"
         answer: A
         explain: "Dropout is a single network that holds every thinned network inside it. Each thinned network gets only one small step, and a single pass with scaled weights is used at test time."
 
@@ -248,10 +248,10 @@ quizzes:
         answer: D
         explain: "A sparse representation has a hidden code that is mostly zeros, and it changes with each input. Sparse weights are the same for every input."
 
-      - q: "How does bootstrap resampling build a training set of m examples from m originals?"
+      - q: "How does bootstrap resampling build a training set of $m$ examples from $m$ originals?"
         options:
-          - "It draws m examples with replacement, so some repeat and some are left out"
-          - "It draws m examples without replacement"
+          - "It draws $m$ examples with replacement, so some repeat and some are left out"
+          - "It draws $m$ examples without replacement"
           - "It keeps only half of the examples"
           - "It copies the original set unchanged"
         answer: A
@@ -268,12 +268,12 @@ quizzes:
 
       - q: "If the errors of all the models in an ensemble are perfectly correlated, what does averaging achieve?"
         options:
-          - "The error falls like 1/k"
+          - "The error falls like $1/k$"
           - "The error becomes zero"
           - "The error doubles"
           - "No improvement at all"
         answer: D
-        explain: "The expected error is v/k + ((k-1)/k) c. With perfect correlation c equals v, so the result is v. Diversity matters more than the number of members."
+        explain: 'The expected error is $\frac{v}{k} + \frac{k-1}{k}\,c$. With perfect correlation $c$ equals $v$, so the result is $v$. Diversity matters more than the number of members.'
 
       - q: "At test time, a dropout network trained with hidden keep probability 0.5 is used with what rule?"
         options:
@@ -324,7 +324,7 @@ quizzes:
           - "The labels"
           - "The learning rate"
         answer: B
-        explain: "We take the sign of the gradient with respect to each input value and add epsilon times that sign to the input."
+        explain: 'We take the sign of the gradient with respect to each input value and add $\epsilon$ times that sign to the input.'
 
       - q: "Why can a tiny shift of every input flip the prediction of a model with many inputs?"
         options:
@@ -333,7 +333,7 @@ quizzes:
           - "Small shifts change the labels of the training data"
           - "The shifts delete the hidden units"
         answer: A
-        explain: "For a linear score the worst-case change is epsilon times the sum of absolute weights, which grows in proportion to the number of inputs."
+        explain: 'For a linear score the worst-case change is $\epsilon$ times the sum of absolute weights, which grows in proportion to the number of inputs.'
 
       - q: "In the adversarial training loop, how is the loss for each step formed?"
         options:
@@ -474,7 +474,7 @@ quizzes:
           - "Still 0.9"
           - "About 0.005, so it vanishes"
         answer: D
-        explain: "0.9 raised to the power 50 is about 0.0052, so early steps learn almost nothing. A weight of 1.1 would explode instead."
+        explain: "$0.9^{50}$ is about 0.0052, so early steps learn almost nothing. A weight of 1.1 would explode instead."
 
       - q: "Why are many local minima of a neural network not a worry?"
         options:
@@ -511,21 +511,21 @@ quizzes:
 
       - q: "Which pair of lines is the momentum update?"
         options:
-          - "w = w - epsilon x g, with no other state"
-          - "v = beta x v + epsilon x g, then w = v"
-          - "w = beta x w, then w = w - g"
-          - "v = beta x v - epsilon x g, then w = w + v"
+          - '$w \leftarrow w - \epsilon g$, with no other state'
+          - '$v \leftarrow \beta v + \epsilon g$, then $w \leftarrow v$'
+          - '$w \leftarrow \beta w$, then $w \leftarrow w - g$'
+          - '$v \leftarrow \beta v - \epsilon g$, then $w \leftarrow w + v$'
         answer: D
-        explain: "The velocity keeps a fraction beta of its old value and subtracts the new gradient step, and then the weights move by the velocity. With beta = 0 it is plain gradient descent."
+        explain: 'The velocity keeps a fraction $\beta$ of its old value and subtracts the new gradient step, and then the weights move by the velocity. With $\beta = 0$ it is plain gradient descent.'
 
-      - q: "If the gradient stays the same, momentum with beta = 0.9 makes the step about how many times the plain step?"
+      - q: 'If the gradient stays the same, momentum with $\beta = 0.9$ makes the step about how many times the plain step?'
         options:
           - "2 times"
           - "10 times"
           - "100 times"
           - "0.9 times"
         answer: B
-        explain: "The velocity grows to epsilon g divided by (1 - beta), which is ten times epsilon g for beta = 0.9."
+        explain: 'The velocity grows to $\frac{\epsilon g}{1 - \beta}$, which is ten times $\epsilon g$ for $\beta = 0.9$.'
 
       - q: "What is the difference between Nesterov momentum and ordinary momentum?"
         options:
@@ -545,20 +545,20 @@ quizzes:
         answer: D
         explain: "Equal units compute the same function and make the same updates, so they act as a single unit. Random initialization breaks this symmetry."
 
-      - q: "To keep the signal size constant from layer to layer, what variance should the weights have for a layer with n inputs (fan in)?"
+      - q: "To keep the signal size constant from layer to layer, what variance should the weights have for a layer with $n$ inputs (fan in)?"
         options:
-          - "1/n"
-          - "n"
-          - "2n"
-          - "1, regardless of n"
+          - "$1/n$"
+          - "$n$"
+          - "$2n$"
+          - "1, regardless of $n$"
         answer: A
-        explain: "The variance of a neuron sum is n times the weight variance times the input variance. Setting this equal to the input variance gives a weight variance of 1/n."
+        explain: "The variance of a neuron sum is $n$ times the weight variance times the input variance. Setting this equal to the input variance gives a weight variance of $1/n$."
 
       - q: "Which initialization is recommended for ReLU units?"
         options:
-          - "Variance 1/fan in"
-          - "Variance 2/fan in (He)"
-          - "Variance 2/(fan in + fan out) (Xavier)"
+          - 'Variance $1/\text{fan in}$'
+          - 'Variance $2/\text{fan in}$ (He)'
+          - 'Variance $2/(\text{fan in} + \text{fan out})$ (Xavier)'
           - "One fixed small number such as 0.01"
         answer: B
         explain: "ReLU zeroes half of the signal at every layer, so the factor of two restores it. The Xavier rule loses signal with ReLU."
@@ -612,7 +612,7 @@ quizzes:
           - "The square root of the sum of its squared gradients so far"
           - "The largest gradient it has seen"
         answer: C
-        explain: "The running total r adds the square of each gradient, and the step is the rate times the gradient over the square root of r plus a tiny constant."
+        explain: 'The running total $r$ adds the square of each gradient, and the step is the rate times the gradient over $\sqrt{r}$ plus a tiny constant.'
 
       - q: "What does RMSProp change compared with AdaGrad?"
         options:
@@ -630,7 +630,7 @@ quizzes:
           - "The current value of the loss"
           - "The number of steps taken so far"
         answer: A
-        explain: "With beta1 = 0.9, m is a moving average of g. The second moment, with beta2 = 0.999, averages the squared gradient."
+        explain: 'With $\beta_1 = 0.9$, $m$ is a moving average of $g$. The second moment, with $\beta_2 = 0.999$, averages the squared gradient.'
 
       - q: "Why does Adam apply a bias correction?"
         options:
@@ -639,14 +639,14 @@ quizzes:
           - "Because the moments start at zero, early averages are too small and the first steps would be too large"
           - "To avoid sign changes in the gradient"
         answer: C
-        explain: "Dividing by 1 - beta^t restores the right scale from the first step. The effect fades as t grows."
+        explain: 'Dividing by $1 - \beta^t$ restores the right scale from the first step. The effect fades as $t$ grows.'
 
       - q: "Which are the usual default settings for Adam?"
         options:
-          - "Rate 0.001, beta1 = 0.9, beta2 = 0.999"
-          - "Rate 0.1, beta1 = 0.5, beta2 = 0.5"
-          - "Rate 1, beta1 = 0.9, beta2 = 0.9"
-          - "Rate 0.001, beta1 = 0.999, beta2 = 0.9"
+          - 'Rate 0.001, $\beta_1 = 0.9$, $\beta_2 = 0.999$'
+          - 'Rate 0.1, $\beta_1 = 0.5$, $\beta_2 = 0.5$'
+          - 'Rate 1, $\beta_1 = 0.9$, $\beta_2 = 0.9$'
+          - 'Rate 0.001, $\beta_1 = 0.999$, $\beta_2 = 0.9$'
         answer: A
         explain: "Adam keeps a short memory for the gradient and a long memory for the squared gradient. A rate of 0.001 is the standard starting point."
 
@@ -666,16 +666,16 @@ quizzes:
           - "Momentum added the missing amount"
           - "The gradients were clipped to length 1"
         answer: B
-        explain: "In the first step r equals g squared, so g divided by the square root of r has size 1 for every parameter, and the gap between the steep and shallow directions disappears."
+        explain: 'In the first step $r$ equals $g^2$, so $g / \sqrt{r}$ has size 1 for every parameter, and the gap between the steep and shallow directions disappears.'
 
-      - q: "In RMSProp with decay rate rho = 0.9, roughly how many past steps does the average remember?"
+      - q: 'In RMSProp with decay rate $\rho = 0.9$, roughly how many past steps does the average remember?'
         options:
           - "About ten steps"
           - "About one step"
           - "About one thousand steps"
           - "All steps equally"
         answer: A
-        explain: "The weight on a gradient seen k steps ago is 0.1 times 0.9^k, so the memory is about ten steps."
+        explain: 'The weight on a gradient seen $k$ steps ago is $0.1 \times 0.9^k$, so the memory is about ten steps.'
 
       - q: "What can happen to the effective learning rate of AdaGrad over time?"
         options:

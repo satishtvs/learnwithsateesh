@@ -41,8 +41,8 @@
 
 ### Noise on features is a penalty
 - Add noise of size s to the features while training
-- Average loss = error + s squared times sum of w squared
-- Best test error 0.0859 at s = 0.21
+- Average loss $= \text{error} + s^2 \sum w^2$
+- Best test error 0.0859 at $s = 0.21$
 
 ### Label smoothing in numbers
 - 0.9000: Target for the right class, instead of 1

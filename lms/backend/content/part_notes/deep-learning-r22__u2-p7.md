@@ -6,8 +6,8 @@
 
 ### One rate for every parameter
 - Loss bowl stretched in one direction
-- SGD with rate 0.3 flips w2 every step
-- Meanwhile w1 shrinks slowly
+- SGD with rate 0.3 flips $w_2$ every step
+- Meanwhile $w_1$ shrinks slowly
 
 ### Steep and shallow directions
 - Gradient is large: 7.5 | Gradient is small: 0.8
@@ -22,7 +22,7 @@
 
 ### AdaGrad in four steps
 - Gradient: Compute g on the mini batch
-- Accumulate: r = r + g times g, for each parameter
+- Accumulate: $r = r + g \cdot g$, for each parameter
 - Scale: Step size is the rate times g over root r
 - Update: Subtract the step from the parameters
 
@@ -32,9 +32,9 @@
 - 3 | 0.48, 0.92 | 1.23, 63.34 | 0.43, 0.12 | 1.97, 0.07
 
 ### Step sizes, parameter by parameter
-- SGD: w2 step is 9 times w1 step at first
+- SGD: $w_2$ step is 9 times $w_1$ step at first
 - AdaGrad starts both at the same size
-- w2 settles quickly, w1 keeps moving
+- $w_2$ settles quickly, $w_1$ keeps moving
 
 ### Forgetting the distant past
 - AdaGrad: every old gradient counts fully
@@ -42,9 +42,9 @@
 - Memory of about 10 steps
 
 ### RMSProp in three layers
-- Moving average: r = rho r + (1 minus rho) g times g
+- Moving average: $r = \rho r + (1 - \rho)\,g \cdot g$
 - Scaled step: Step is rate times g over root r
-- Typical settings: rho 0.9, rate 0.001, small constant 1e-6
+- Typical settings: $\rho$ 0.9, rate 0.001, small constant 1e-6
 
 ### RMSProp worked by hand
 - 1 | 0.80, 7.50 | 0.064, 5.625 | 0.316, 0.316 | 3.68, 1.18
@@ -55,12 +55,12 @@
 - Gradient at the current point | Gradient at the looked ahead point
 - Subtract the scaled step directly | Add it into a velocity
 - No memory of direction | Velocity carries the update
-- Two hyperparameters | Three: rate, rho and momentum
+- Two hyperparameters | Three: rate, $\rho$ and momentum
 
 ### The effective rate over time
 - Effective rate: rate over root of r
-- AdaGrad w1: 1.25, then 0.76
-- RMSProp w2 climbs back from 0.03
+- AdaGrad $w_1$: 1.25, then 0.76
+- RMSProp $w_2$ climbs back from 0.03
 
 ### Adam: four ingredients
 - First moment: Moving average of the gradient, like momentum
@@ -70,19 +70,19 @@
 
 ### The Adam algorithm
 - Gradient: Compute g and count the step t
-- First moment: m = beta1 m + (1 minus beta1) g
-- Second moment: v = beta2 v + (1 minus beta2) g times g
-- Correct: m hat = m over (1 minus beta1 to the t), same for v
-- Update: Subtract rate times m hat over root of v hat
+- First moment: $m = \beta_1 m + (1 - \beta_1)\,g$
+- Second moment: $v = \beta_2 v + (1 - \beta_2)\,g \cdot g$
+- Correct: $\hat{m} = m / (1 - \beta_1^t)$, same for $v$
+- Update: Subtract rate times $\hat{m} / \sqrt{\hat{v}}$
 
 ### Adam worked by hand
 - Gradient g | 0.80, 7.50 | 0.74, 6.00
 - First moment m | 0.080, 0.750 | 0.146, 1.275
 - Second moment v | 0.00064, 0.05625 | 0.00119, 0.09219
-- Corrected m hat | 0.800, 7.500 | 0.768, 6.711
-- Corrected v hat | 0.640, 56.25 | 0.594, 46.12
+- Corrected $\hat{m}$ | 0.800, 7.500 | 0.768, 6.711
+- Corrected $\hat{v}$ | 0.640, 56.25 | 0.594, 46.12
 - Step size | 0.300, 0.300 | 0.299, 0.296
-- New (w1, w2) | 3.70, 1.20 | 3.40, 0.90
+- New $(w_1, w_2)$ | 3.70, 1.20 | 3.40, 0.90
 
 ### Why the correction is needed
 - Raw averages start near zero
@@ -112,7 +112,7 @@
 ### Choosing an algorithm
 - SGD with momentum | Well tuned, large vision models, best final accuracy | Rate, momentum 0.9, decay schedule
 - AdaGrad | Convex or sparse problems, rare features | Rate only
-- RMSProp | Recurrent nets, noisy and changing problems | Rate, rho 0.9
+- RMSProp | Recurrent nets, noisy and changing problems | Rate, $\rho$ 0.9
 - Adam | A strong default when you have little time to tune | Rate 0.001, beta1 0.9, beta2 0.999
 
 ### Unit II at a glance

@@ -20,14 +20,14 @@ quizzes:
     status: approved
     pass_percent: 70
     questions:
-      - q: "A program is said to learn from experience E with respect to task T and performance measure P when:"
+      - q: "A program is said to learn from experience $E$ with respect to task $T$ and performance measure $P$ when:"
         options:
           - "Its code is rewritten by a programmer after each run"
           - "It stores every example it has ever seen"
-          - "Its performance at T, measured by P, improves with E"
+          - "Its performance at $T$, measured by $P$, improves with $E$"
           - "Its training set grows larger than its test set"
         answer: C
-        explain: "Learning is defined by improvement: performance on the task, as measured by P, gets better as experience E increases."
+        explain: "Learning is defined by improvement: performance on the task, as measured by $P$, gets better as experience $E$ increases."
 
       - q: "In supervised learning, what does the dataset contain that unsupervised learning does not?"
         options:
@@ -38,14 +38,14 @@ quizzes:
         answer: A
         explain: "Supervised learning learns from labelled examples. Unsupervised learning, such as k means, has only the inputs and looks for structure."
 
-      - q: "A design matrix X holds m examples with n features each. What are its dimensions?"
+      - q: "A design matrix $X$ holds $m$ examples with $n$ features each. What are its dimensions?"
         options:
-          - "n rows and m columns"
-          - "m rows and m columns"
-          - "n rows and n columns"
-          - "m rows and n columns"
+          - "$n$ rows and $m$ columns"
+          - "$m$ rows and $m$ columns"
+          - "$n$ rows and $n$ columns"
+          - "$m$ rows and $n$ columns"
         answer: D
-        explain: "Each example is one row and each feature is one column, so X has m rows and n columns."
+        explain: "Each example is one row and each feature is one column, so $X$ has $m$ rows and $n$ columns."
 
       - q: "Why is the squared error used in the mean squared error cost instead of the plain error?"
         options:
@@ -56,7 +56,7 @@ quizzes:
         answer: B
         explain: "Squaring makes every term nonnegative, so errors of opposite sign do not cancel when we average."
 
-      - q: "The normal equation w = inverse(X^T X) X^T y is not used to train deep networks mainly because:"
+      - q: 'The normal equation $w = (X^\top X)^{-1} X^\top y$ is not used to train deep networks mainly because:'
         options:
           - "It applies only to linear models and needs a costly matrix inverse for many features"
           - "It always gives a worse cost than gradient descent"
@@ -74,7 +74,7 @@ quizzes:
         answer: D
         explain: "Steps that are too big jump across the valley and land higher each time, which is divergence. A rate that is too small only wastes time."
 
-      - q: "The linear regression cost surface over w and b has a single bowl and one minimum. This property is called:"
+      - q: "The linear regression cost surface over $w$ and $b$ has a single bowl and one minimum. This property is called:"
         options:
           - "Saturation"
           - "Convexity"
@@ -97,7 +97,7 @@ quizzes:
           - "The dataset of six students with hours studied and marks"
           - "Predicting marks from hours studied"
           - "The error measured on new students"
-          - "The line w x + b"
+          - "The line $wx + b$"
         answer: A
         explain: "The task is predicting marks, the performance measure is error on unseen students, and the experience is the dataset of six students."
 
@@ -108,7 +108,7 @@ quizzes:
           - "Regression"
           - "Anomaly detection"
         answer: C
-        explain: "Regression outputs a real number, while classification outputs one of k labels."
+        explain: "Regression outputs a real number, while classification outputs one of $k$ labels."
 
   # ------------------------------------------------------------------ Part 2
   - slug: u1-p2
@@ -217,7 +217,7 @@ quizzes:
           - "The polynomial degree"
           - "A weight learned by gradient descent"
           - "A bias learned from the data"
-          - "The slope w of a fitted line"
+          - "The slope $w$ of a fitted line"
         answer: A
         explain: "Hyperparameters such as degree, learning rate and weight decay are chosen by us before training. Weights and biases are learned."
 
@@ -324,7 +324,7 @@ quizzes:
           - "30"
           - "5"
         answer: B
-        explain: "The unbiased version divides by n minus 1, so 30 / 4 = 7.5. Dividing by n gives the biased value 6."
+        explain: "The unbiased version divides by $n - 1$, so $30 / 4 = 7.5$. Dividing by $n$ gives the biased value 6."
 
       - q: "What is the bias of an estimator?"
         options:
@@ -335,7 +335,7 @@ quizzes:
         answer: C
         explain: "Bias is the average miss. Variance, by contrast, describes how much the estimates spread."
 
-      - q: "The standard error of the sample mean is sigma divided by the square root of n. To halve it you must:"
+      - q: 'The standard error of the sample mean is $\sigma / \sqrt{n}$. To halve it you must:'
         options:
           - "Collect four times as much data"
           - "Collect twice as much data"
@@ -348,10 +348,10 @@ quizzes:
         options:
           - "They mean exactly the same thing"
           - "An unbiased estimator can be noisy and never improve with more data"
-          - "A consistent estimator must have zero bias for every n"
+          - "A consistent estimator must have zero bias for every $n$"
           - "Both variance estimators are inconsistent"
         answer: B
-        explain: "Using only the first sample value is unbiased but never improves. Consistency means the estimates converge to the truth as n grows."
+        explain: "Using only the first sample value is unbiased but never improves. Consistency means the estimates converge to the truth as $n$ grows."
 
       - q: "The mean squared error of an estimator equals:"
         options:
@@ -360,7 +360,7 @@ quizzes:
           - "Bias squared plus variance"
           - "Variance squared minus bias"
         answer: C
-        explain: "MSE = bias squared + variance, which lets us judge an estimator that has both kinds of error."
+        explain: 'MSE $= \text{bias}^2 + \text{variance}$, which lets us judge an estimator that has both kinds of error.'
 
       - q: "In the repeated-fit experiment, the stiff degree 1 model fits fresh datasets. What do the fits show?"
         options:
@@ -380,14 +380,14 @@ quizzes:
         answer: D
         explain: "A flexible model can match the truth, so bias drops, but it reacts to the quirks of each training set, so variance grows. The total is lowest in between."
 
-      - q: "Why does the variance estimator that divides by n underestimate the true variance?"
+      - q: "Why does the variance estimator that divides by $n$ underestimate the true variance?"
         options:
           - "Deviations are measured from the sample mean, which sits closer to the data than the true mean"
           - "It ignores the largest value"
-          - "It divides by the square root of n"
+          - 'It divides by $\sqrt{n}$'
           - "It uses the test set"
         answer: A
-        explain: "On average it gives (n - 1) / n times the truth. Dividing by n - 1 removes the bias."
+        explain: 'On average it gives $\frac{n - 1}{n}$ times the truth. Dividing by $n - 1$ removes the bias.'
 
       - q: "Half of the sample mean has a lower MSE (1.63) than the sample mean (2.47) in the example. What does this show?"
         options:
@@ -413,14 +413,14 @@ quizzes:
         answer: C
         explain: "Likelihood reads the probability of the data we actually saw as a function of the unknown parameter."
 
-      - q: "Ten coin flips give seven heads and three tails. What is the maximum likelihood estimate of p, the chance of heads?"
+      - q: "Ten coin flips give seven heads and three tails. What is the maximum likelihood estimate of $p$, the chance of heads?"
         options:
           - "0.5"
           - "0.3"
           - "0.64"
           - "0.7"
         answer: D
-        explain: "Setting the slope of the log likelihood to zero gives heads divided by flips, which is 7 / 10 = 0.7."
+        explain: "Setting the slope of the log likelihood to zero gives heads divided by flips, which is $7 / 10 = 0.7$."
 
       - q: "Why do we take the logarithm of the likelihood?"
         options:
@@ -431,14 +431,14 @@ quizzes:
         answer: A
         explain: "The log is increasing, so the maximiser stays put, and a sum of small terms avoids the tiny numbers a product of many probabilities would give."
 
-      - q: "If the target follows a Gaussian with mean w x + b and fixed spread, minimising the negative log likelihood is the same as minimising:"
+      - q: "If the target follows a Gaussian with mean $wx + b$ and fixed spread, minimising the negative log likelihood is the same as minimising:"
         options:
           - "The absolute error"
           - "The mean squared error"
           - "The number of weights"
           - "The learning rate"
         answer: B
-        explain: "With a fixed spread, only the squared error term depends on w and b, so MLE under Gaussian noise equals least squares."
+        explain: "With a fixed spread, only the squared error term depends on $w$ and $b$, so MLE under Gaussian noise equals least squares."
 
       - q: "Which is a known weakness of maximum likelihood?"
         options:
@@ -447,7 +447,7 @@ quizzes:
           - "It needs a prior"
           - "It can be biased, and extreme when data are few"
         answer: D
-        explain: "Two heads in a row give an estimate of p = 1, and the Gaussian variance MLE divides by n so it is biased."
+        explain: "Two heads in a row give an estimate of $p = 1$, and the Gaussian variance MLE divides by $n$ so it is biased."
 
       - q: "In the Bayesian view, the posterior is:"
         options:
@@ -461,11 +461,11 @@ quizzes:
       - q: "A Gaussian prior on the weights centred at zero makes the MAP estimate equivalent to:"
         options:
           - "Adding more hidden layers"
-          - "Squared error plus a weight decay penalty lambda times w squared"
+          - 'Squared error plus a weight decay penalty $\lambda w^2$'
           - "Removing the bias term"
           - "Using cross-entropy instead of squared error"
         answer: B
-        explain: "The log of a Gaussian prior is a negative constant times w squared, which becomes the weight decay penalty."
+        explain: "The log of a Gaussian prior is a negative constant times $w^2$, which becomes the weight decay penalty."
 
       - q: "For the ten flips with a prior equal to one imaginary head and one imaginary tail, the MAP estimate is 0.667. How is it obtained?"
         options:
@@ -476,7 +476,7 @@ quizzes:
         answer: D
         explain: "The prior adds two imaginary flips, so we get 8 heads out of 12 flips, which is 0.667. The posterior mean is 9 / 14, or 0.643."
 
-      - q: "As a coin is flipped 1000 times, the maximum likelihood estimates of p from five simulations do what?"
+      - q: "As a coin is flipped 1000 times, the maximum likelihood estimates of $p$ from five simulations do what?"
         options:
           - "Settle close to the true value, which shows consistency"
           - "Spread further apart"
@@ -492,7 +492,7 @@ quizzes:
           - "The first divides the sum of squares by 6 and the second by 5"
           - "They use different data"
         answer: C
-        explain: "The MLE of a Gaussian variance divides by n, which is the biased version from Part 4."
+        explain: "The MLE of a Gaussian variance divides by $n$, which is the biased version from Part 4."
 
   # ------------------------------------------------------------------ Part 6
   - slug: u1-p6
@@ -518,14 +518,14 @@ quizzes:
         answer: C
         explain: "The SVM picks the widest-margin separator, and only the few support vectors on the margin decide it."
 
-      - q: "In k nearest neighbours, a very small k such as 1 gives:"
+      - q: "In k nearest neighbours, a very small $k$ such as 1 gives:"
         options:
           - "A very smooth boundary and underfitting"
           - "A jagged boundary that memorises noise, with perfect training accuracy"
           - "No predictions at all"
           - "The same result as PCA"
         answer: B
-        explain: "With k = 1 every training point is classified correctly, but the boundary follows the noise and the test accuracy drops."
+        explain: "With $k = 1$ every training point is classified correctly, but the boundary follows the noise and the test accuracy drops."
 
       - q: "How is a decision tree grown?"
         options:
@@ -563,14 +563,14 @@ quizzes:
         answer: B
         explain: "A gradient is an average, so a small random minibatch estimates it well at a fraction of the cost, with a slightly noisy direction."
 
-      - q: "If each of d input axes is cut into 4 bins, how many cells are there?"
+      - q: "If each of $d$ input axes is cut into 4 bins, how many cells are there?"
         options:
-          - "4 times d"
-          - "d to the power 4"
-          - "d times d"
-          - "4 to the power d"
+          - '$4 \times d$'
+          - "$d^4$"
+          - '$d \times d$'
+          - "$4^d$"
         answer: D
-        explain: "Cells grow as 4^d. In 8 dimensions there are 65,536 cells, so a few hundred points leave most of them empty. This is the curse of dimensionality."
+        explain: "Cells grow as $4^d$. In 8 dimensions there are 65,536 cells, so a few hundred points leave most of them empty. This is the curse of dimensionality."
 
       - q: "Which of these algorithms is unsupervised?"
         options:
@@ -719,23 +719,23 @@ quizzes:
         answer: A
         explain: "Five layers with 10 units give 32 pieces, while a single layer with 14 units gives at most 15."
 
-      - q: "For a = 3, b = -2, c = 5 with u = a b, v = u + c and L = v squared, what is the gradient of L with respect to a?"
+      - q: "For $a = 3$, $b = -2$, $c = 5$ with $u = ab$, $v = u + c$ and $L = v^2$, what is the gradient of $L$ with respect to $a$?"
         options:
           - "-6"
           - "4"
           - "-2"
           - "1"
         answer: B
-        explain: "Here v = -1, so dL/dv = 2v = -2. The sum passes it to u, and the product gives dL/da = b x (-2) = 4."
+        explain: 'Here $v = -1$, so $\frac{\partial L}{\partial v} = 2v = -2$. The sum passes it to $u$, and the product gives $\frac{\partial L}{\partial a} = b \times (-2) = 4$.'
 
-      - q: "In the example where x feeds both p = x times x and q = 3 times x, how are the gradients arriving at x combined?"
+      - q: 'In the example where $x$ feeds both $p = x \times x$ and $q = 3 \times x$, how are the gradients arriving at $x$ combined?'
         options:
           - "They are multiplied"
           - "They are added"
           - "The larger one is kept"
           - "They are averaged"
         answer: B
-        explain: "When a value is used twice, the gradients from both paths add. Here 4 + 3 = 7 at x = 2."
+        explain: "When a value is used twice, the gradients from both paths add. Here $4 + 3 = 7$ at $x = 2$."
 
       - q: "In back-propagation, the gradient of a weight equals:"
         options:

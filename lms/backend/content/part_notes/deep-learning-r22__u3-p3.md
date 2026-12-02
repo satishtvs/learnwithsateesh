@@ -36,9 +36,9 @@
 - Two borders: 10 by 10 output
 
 ### Valid, same and full
-- Valid | 0 | 6 | Output shrinks by k minus 1
-- Same | (k minus 1) / 2 | 8 | Output as long as input
-- Full | k minus 1 | 10 | Every value seen k times
+- Valid | 0 | 6 | Output shrinks by $k - 1$
+- Same | $(k - 1)/2$ | 8 | Output as long as input
+- Full | $k - 1$ | 10 | Every value seen k times
 
 ### The output size formula
 - Pad: Add p zeros at both ends: length n plus 2 p
@@ -118,7 +118,7 @@
 
 ### Summary and up next
 - Stride skips positions: convolve, then downsample
-- Output size: floor of (n + 2p - k) / s, plus 1
+- Output size: $\lfloor (n + 2p - k)/s \rfloor + 1$
 - Padding: valid shrinks, same keeps, full grows
 - Tied, tiled and unshared: 1, a few, or all kernels
 - Next: structured outputs, data types, fast algorithms

@@ -18,6 +18,7 @@ import {
 } from './api'
 import { useAuth } from './auth'
 import { LoginGate } from './courses'
+import { MathText } from './math'
 import { Icon, Loading, PageHeader, type IconName } from './ui'
 
 const fmtWhen = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
@@ -518,7 +519,7 @@ export function QuizEditor() {
             ) : (
               <>
                 <div className="q-admin-head">
-                  <p className="q-text"><span className="q-num">{i + 1}</span>{q.prompt}</p>
+                  <p className="q-text"><span className="q-num">{i + 1}</span><MathText text={q.prompt} /></p>
                   <MoveButtons onMove={(d) => move.mutate({ qid: q.id, d })} disabled={move.isPending} />
                   <button type="button" className="btn ghost small" onClick={() => setEditing(q.id)}>Edit</button>
                   <button type="button" className="btn ghost small danger" onClick={() => ask('Delete this question?') && del.mutate(q.id)}>Delete</button>
@@ -526,12 +527,12 @@ export function QuizEditor() {
                 <ul className="opts">
                   {q.options.map((o, oi) => (
                     <li key={oi} className={`opt review${oi === q.correct_index ? ' is-correct' : ''}`}>
-                      <span className="letter">{'ABCDEF'[oi]}</span><span>{o}</span>
+                      <span className="letter">{'ABCDEF'[oi]}</span><span><MathText text={o} /></span>
                       {oi === q.correct_index && <span className="tag">Correct</span>}
                     </li>
                   ))}
                 </ul>
-                {q.explanation && <p className="explain"><strong>Why: </strong>{q.explanation}</p>}
+                {q.explanation && <p className="explain"><strong>Why: </strong><MathText text={q.explanation} /></p>}
               </>
             )}
           </div>

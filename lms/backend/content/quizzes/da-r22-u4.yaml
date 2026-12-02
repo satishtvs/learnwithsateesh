@@ -65,14 +65,14 @@ quizzes:
         answer: B
         explain: "Neither the assign step nor the update step can increase the S S E, so it is non-increasing. In our run it fell from 1675 to 121.75."
 
-      - q: "In the lesson, the S S E was 442.25 for k = 2 and 121.75 for k = 3, then fell only slowly. What does the elbow rule suggest?"
+      - q: "In the lesson, the S S E was 442.25 for $k = 2$ and 121.75 for $k = 3$, then fell only slowly. What does the elbow rule suggest?"
         options:
-          - "Choose k = 6, the largest k tried"
-          - "Choose k = 1, the smallest S S E per group"
-          - "Choose k = 2, because it is the first drop"
-          - "Choose k = 3, where the curve stops falling steeply"
+          - "Choose $k = 6$, the largest $k$ tried"
+          - "Choose $k = 1$, the smallest S S E per group"
+          - "Choose $k = 2$, because it is the first drop"
+          - "Choose $k = 3$, where the curve stops falling steeply"
         answer: D
-        explain: "The elbow rule picks the k after which extra groups bring only small drops. Here the big drop ends at k = 3."
+        explain: "The elbow rule picks the $k$ after which extra groups bring only small drops. Here the big drop ends at $k = 3$."
 
       - q: "Why should columns usually be standardized before k-means?"
         options:
@@ -88,7 +88,7 @@ quizzes:
           - "Use only one start and accept the answer"
           - "Delete the customers that cause the problem"
           - "Run k-means from many starts and keep the answer with the smallest S S E"
-          - "Always use k = 2"
+          - "Always use $k = 2$"
         answer: C
         explain: "K-means can stop at a poor local minimum. Running it from many starting centers and keeping the lowest S S E is the standard remedy."
 
@@ -99,7 +99,7 @@ quizzes:
           - "About 21"
           - "About 4"
         answer: A
-        explain: "The differences are 14 and 4, so the distance is the square root of 14 squared plus 4 squared, about 14.56. The value 18 is the Manhattan distance."
+        explain: 'The differences are 14 and 4, so the distance is $\sqrt{14^2 + 4^2}$, about 14.56. The value 18 is the Manhattan distance.'
 
       - q: "Which statement about a k-means center is correct?"
         options:
@@ -154,12 +154,12 @@ quizzes:
 
       - q: "How is the Gini index of a node computed?"
         options:
-          - "Minus the sum of p times the logarithm of p"
-          - "The largest share p"
-          - "One minus the sum of the squared shares"
+          - '$-\sum p_i \log p_i$'
+          - "The largest share $p_i$"
+          - '$1 - \sum p_i^2$'
           - "The number of classes divided by the number of rows"
         answer: C
-        explain: "Gini is one minus the sum of the squared class shares. For the root of our example, with shares 6/14 and 8/14, it is 0.490."
+        explain: 'Gini is one minus the sum of the squared class shares, $1 - \sum p_i^2$. For the root of our example, with shares $6/14$ and $8/14$, it is 0.490.'
 
       - q: "For two classes, what is the largest possible value of the entropy, measured in bits?"
         options:
@@ -243,19 +243,19 @@ quizzes:
         options:
           - "The number of leaves divided by the training error"
           - "The depth of the tree times the Gini index"
-          - "The training error plus alpha times the number of leaves"
+          - 'The training error plus $\alpha$ times the number of leaves'
           - "The test error minus the training error"
         answer: C
-        explain: "Alpha is the price of each leaf. A larger alpha makes leaves expensive, so the best subtree becomes smaller."
+        explain: '$\alpha$ is the price of each leaf. A larger $\alpha$ makes leaves expensive, so the best subtree becomes smaller.'
 
-      - q: "How was the value of alpha chosen in the lesson?"
+      - q: 'How was the value of $\alpha$ chosen in the lesson?'
         options:
           - "It was the value with the best test accuracy"
           - "It was always set to one"
           - "It was chosen by the teacher at random"
           - "By cross-validation on the training data, never using the test data"
         answer: D
-        explain: "Five-fold cross-validation picked alpha and gave a tree with 10 leaves. The test data were only used for the final check."
+        explain: 'Five-fold cross-validation picked $\alpha$ and gave a tree with 10 leaves. The test data were only used for the final check.'
 
       - q: "What is a bootstrap sample?"
         options:
@@ -382,12 +382,12 @@ quizzes:
 
       - q: "For a series of 48 values, what is the approximate 95 percent band for ACF bars of white noise?"
         options:
-          - "Plus or minus 0.05"
-          - "Plus or minus 0.5"
-          - "Plus or minus 1.96"
-          - "Plus or minus 1.96 divided by the square root of 48, about 0.283"
+          - '$\pm 0.05$'
+          - '$\pm 0.5$'
+          - '$\pm 1.96$'
+          - '$\pm 1.96/\sqrt{48}$, about 0.283'
         answer: D
-        explain: "Bars inside plus or minus 1.96 over the square root of n can be treated as zero."
+        explain: 'Bars inside $\pm 1.96/\sqrt{n}$ can be treated as zero.'
 
       - q: "What does the partial autocorrelation (PACF) at lag k measure?"
         options:

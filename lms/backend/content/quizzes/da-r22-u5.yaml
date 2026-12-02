@@ -132,7 +132,7 @@ quizzes:
           - "Tenure and returns"
           - "Basket and tenure"
         answer: A
-        explain: "Orders a year and app sessions a month had a correlation of 0.85. Basket and discount were the strongest opposite pair at minus 0.63."
+        explain: "Orders a year and app sessions a month had a correlation of 0.85. Basket and discount were the strongest opposite pair at $-0.63$."
 
       - q: "With six attributes, how many different pairs does a scatter-plot matrix show?"
         options:
@@ -179,7 +179,7 @@ quizzes:
         answer: A
         explain: "Orders and sessions were at opposite ends of the plot, so their strong link was hidden. Reordering the axes can reveal it."
 
-      - q: "In the distance experiment, what happened to (farthest minus nearest) divided by nearest as the number of attributes grew?"
+      - q: 'In the distance experiment, what happened to $(\text{farthest} - \text{nearest})/\text{nearest}$ as the number of attributes grew?'
         options:
           - "It grew without limit"
           - "It fell, so near and far points looked alike"

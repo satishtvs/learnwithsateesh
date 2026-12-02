@@ -37,8 +37,8 @@
 
 ### Spotting a redundant column
 - Correlation r measures a straight line link, from minus 1 to 1
-- Amount and amount with tax: r = 1.00
-- Amount and hour of the day: r = minus 0.01
+- Amount and amount with tax: $r = 1.00$
+- Amount and hour of the day: $r = -0.01$
 
 ### The transformation menu
 - Smoothing: Remove noise, as in Part Three

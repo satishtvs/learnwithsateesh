@@ -88,9 +88,9 @@
 ### The interquartile range rule
 - Q1, the 25th percentile | 29.5 minutes
 - Q3, the 75th percentile | 35.5 minutes
-- IQR = Q3 minus Q1 | 6.0 minutes
-- Lower fence = Q1 minus 1.5 IQR | 20.5 minutes
-- Upper fence = Q3 plus 1.5 IQR | 44.5 minutes
+- $\text{IQR} = Q_3 - Q_1$ | 6.0 minutes
+- Lower fence $= Q_1 - 1.5\,\text{IQR}$ | 20.5 minutes
+- Upper fence $= Q_3 + 1.5\,\text{IQR}$ | 44.5 minutes
 - Values outside the fences | 95 only
 
 ### A flagged value is not always an error

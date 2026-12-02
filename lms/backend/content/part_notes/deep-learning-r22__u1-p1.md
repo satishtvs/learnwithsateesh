@@ -40,20 +40,20 @@
 - y holds one target per example
 
 ### Linear regression and its cost
-- Model: y hat = w x + b
-- Matrix form: y hat = X w
+- Model: $\hat{y} = w x + b$
+- Matrix form: $\hat{y} = X w$
 - Cost: mean of squared errors
 
 ### Two ways to find the best line
 - One formula gives the answer | Many small steps reach the answer
-- w = (X^T X)^-1 X^T y | w = w - learning rate x gradient
+- $w = (X^\top X)^{-1} X^\top y$ | $w = w - \text{learning rate} \times \text{gradient}$
 - Slow when there are very many features | Works for any differentiable model
 - Exists only for linear regression | The method used for deep networks
 
 ### Gradient descent, step by step
-- Update: w = w - 0.02 x gradient
-- Start w = 0, b = 0: cost 22.96
-- Step 1: w = 0.742, b = 0.18, cost 3.13
+- Update: $w = w - 0.02 \times \text{gradient}$
+- Start $w = 0$, $b = 0$: cost 22.96
+- Step 1: $w = 0.742$, $b = 0.18$, cost 3.13
 
 ### The learning rate matters
 - 0.002: safe but slow
@@ -67,7 +67,7 @@
 
 ### The recipe for any learning algorithm
 - Dataset: The experience: examples X and targets y
-- Model: A formula with parameters, such as w x + b
+- Model: A formula with parameters, such as $w x + b$
 - Cost function: A number that measures how wrong the model is
 - Optimisation: A procedure that lowers the cost
 
@@ -81,7 +81,7 @@
 ### Summary and up next
 - Learning improves performance P on task T with experience E
 - Linear regression: cost is the mean squared error
-- Best line: y = 0.96 x + 1.14, by either method
+- Best line: $y = 0.96 x + 1.14$, by either method
 - Next: capacity, overfitting and underfitting
 
 ### References

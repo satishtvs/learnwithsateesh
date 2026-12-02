@@ -104,14 +104,14 @@ quizzes:
         answer: C
         explain: "P is the number we use to judge the program, here the percentage of words recognised correctly. The images with labels are E and recognising words is T."
 
-      - q: "A McCulloch and Pitts neuron has inputs x1 = 1, x2 = 1, x3 = 0 with weights 0.4, 0.5, 0.9 and a threshold of 1. What is its output?"
+      - q: "A McCulloch and Pitts neuron has inputs $x_1 = 1$, $x_2 = 1$, $x_3 = 0$ with weights 0.4, 0.5, 0.9 and a threshold of 1. What is its output?"
         options:
           - "0, because the weighted sum 0.9 is below the threshold"
           - "1, because the weighted sum 0.9 is above the threshold"
           - "1, because two of the three inputs are on"
           - "0, because the third weight is the largest"
         answer: A
-        explain: "Weighted sum = 0.4 + 0.5 + 0 = 0.9. The neuron fires only if the sum reaches the threshold of 1, so the output is 0."
+        explain: "Weighted sum $= 0.4 + 0.5 + 0 = 0.9$. The neuron fires only if the sum reaches the threshold of 1, so the output is 0."
 
   # ------------------------------------------------------------------ Part 2
   - slug: u1-p2
@@ -137,23 +137,23 @@ quizzes:
         answer: A
         explain: "A single win or loss at the end does not say which of the many moves were good or bad. Sorting this out is the credit assignment problem."
 
-      - q: "In the checkers example, what does the target function V(b) give?"
+      - q: "In the checkers example, what does the target function $V(b)$ give?"
         options:
           - "The number of moves in the game"
           - "The learning rate for the board b"
           - "The correct move for the board b"
           - "A score for the board b, where a higher score means a better board for us"
         answer: D
-        explain: "V(b) assigns a score to every board. The program then picks the move that leads to the board with the highest score."
+        explain: "$V(b)$ assigns a score to every board. The program then picks the move that leads to the board with the highest score."
 
-      - q: "The LMS rule is w_i ← w_i + η (V_train(b) − V(b)) x_i. If w_i = 0.5, η = 0.1, V_train(b) = 10, V(b) = 8 and x_i = 3, what is the new w_i?"
+      - q: 'The LMS rule is $w_i \leftarrow w_i + \eta\,(V_{\text{train}}(b) - V(b))\,x_i$. If $w_i = 0.5$, $\eta = 0.1$, $V_{\text{train}}(b) = 10$, $V(b) = 8$ and $x_i = 3$, what is the new $w_i$?'
         options:
           - "0.6"
           - "0.8"
           - "1.1"
           - "1.7"
         answer: C
-        explain: "Error = 10 − 8 = 2. Change = 0.1 × 2 × 3 = 0.6. New weight = 0.5 + 0.6 = 1.1. (0.6 alone is only the change, not the new weight.)"
+        explain: 'Error $= 10 - 8 = 2$. Change $= 0.1 \times 2 \times 3 = 0.6$. New weight $= 0.5 + 0.6 = 1.1$. (0.6 alone is only the change, not the new weight.)'
 
       - q: "A model scores very well on its training data but badly on new data because it has fitted the noise. This is called:"
         options:
@@ -182,32 +182,32 @@ quizzes:
         answer: D
         explain: "Direct feedback tells the learner the best move for each position. Indirect feedback gives only the final result, which leads to the credit assignment problem."
 
-      - q: "The checkers target function is V(b) = w0 + w1x1 + ... + w6x6, where x1 to x6 are board features. How many weights must be learned?"
+      - q: 'The checkers target function is $V(b) = w_0 + w_1 x_1 + \dots + w_6 x_6$, where $x_1$ to $x_6$ are board features. How many weights must be learned?'
         options:
           - "6"
           - "8"
           - "5"
           - "7"
         answer: D
-        explain: "There are six feature weights w1 to w6 plus the constant weight w0, so 7 weights in all."
+        explain: "There are six feature weights $w_1$ to $w_6$ plus the constant weight $w_0$, so 7 weights in all."
 
-      - q: "Using the LMS rule with w_i = 1, η = 0.1, V_train(b) = 6, V(b) = 10 and x_i = 2, what is the new w_i?"
+      - q: 'Using the LMS rule with $w_i = 1$, $\eta = 0.1$, $V_{\text{train}}(b) = 6$, $V(b) = 10$ and $x_i = 2$, what is the new $w_i$?'
         options:
           - "0.2"
           - "1.8"
           - "0.8"
           - "−0.8"
         answer: A
-        explain: "Error = 6 − 10 = −4. Change = 0.1 × (−4) × 2 = −0.8. New weight = 1 − 0.8 = 0.2."
+        explain: 'Error $= 6 - 10 = -4$. Change $= 0.1 \times (-4) \times 2 = -0.8$. New weight $= 1 - 0.8 = 0.2$.'
 
-      - q: "What happens if the learning rate η in the LMS rule is too large?"
+      - q: 'What happens if the learning rate $\eta$ in the LMS rule is too large?'
         options:
           - "Learning always becomes faster and more accurate"
           - "The weights never change"
           - "The error can swing wider instead of shrinking"
           - "The training experience is ignored"
         answer: C
-        explain: "Big steps can jump over the best weights again and again. So η must be small."
+        explain: 'Big steps can jump over the best weights again and again. So $\eta$ must be small.'
 
   # ------------------------------------------------------------------ Part 3
   - slug: u1-p3
@@ -240,7 +240,7 @@ quizzes:
           - "973"
           - "5120"
         answer: B
-        explain: "3 × 2 × 2 × 2 × 2 × 2 = 96 instances. 5120 counts syntactically distinct hypotheses and 973 the semantically distinct ones."
+        explain: '$3 \times 2 \times 2 \times 2 \times 2 \times 2 = 96$ instances. 5120 counts syntactically distinct hypotheses and 973 the semantically distinct ones.'
 
       - q: "Which hypothesis is more general?"
         options:
@@ -356,14 +356,14 @@ quizzes:
         answer: A
         explain: "A negative example pushes G downwards (more specific) so that it no longer covers the example. Members of S that cover it are removed."
 
-      - q: "In the EnjoySport trace, example 3 (Rainy, Cold, High, Strong, Warm, Change → No) arrives after two positives. How many hypotheses does G3 contain?"
+      - q: "In the EnjoySport trace, example 3 (Rainy, Cold, High, Strong, Warm, Change → No) arrives after two positives. How many hypotheses does $G_3$ contain?"
         options:
           - "1"
           - "2"
           - "6"
           - "3"
         answer: D
-        explain: "G3 = {<Sunny, ?, ?, ?, ?, ?>, <?, Warm, ?, ?, ?, ?>, <?, ?, ?, ?, ?, Same>}: three minimal specialisations that exclude the negative example."
+        explain: "$G_3$ = {<Sunny, ?, ?, ?, ?, ?>, <?, Warm, ?, ?, ?, ?>, <?, ?, ?, ?, ?, Same>}: three minimal specialisations that exclude the negative example."
 
       - q: "After all four EnjoySport examples, how many hypotheses are in the final version space?"
         options:
@@ -372,7 +372,7 @@ quizzes:
           - "4"
           - "973"
         answer: B
-        explain: "S4, G4 (two members) and three hypotheses between them make six."
+        explain: "$S_4$, $G_4$ (two members) and three hypotheses between them make six."
 
       - q: "What is inductive bias?"
         options:
@@ -407,41 +407,41 @@ quizzes:
     status: approved
     pass_percent: 70
     questions:
-      - q: "A perceptron has a bias input of −1 with weight w0 = 2, and inputs x1 = 1 and x2 = 0 with weights w1 = 2 and w2 = 1. It outputs 1 if a > 0, otherwise 0. What does it output?"
+      - q: "A perceptron has a bias input of $-1$ with weight $w_0 = 2$, and inputs $x_1 = 1$ and $x_2 = 0$ with weights $w_1 = 2$ and $w_2 = 1$. It outputs 1 if $a > 0$, otherwise 0. What does it output?"
         options:
-          - "0, because a = 0 which is not greater than 0"
-          - "1, because a = 2"
-          - "0, because a = −2"
-          - "1, because a = 1"
+          - "0, because $a = 0$ which is not greater than 0"
+          - "1, because $a = 2$"
+          - "0, because $a = -2$"
+          - "1, because $a = 1$"
         answer: A
-        explain: "a = w0(−1) + w1x1 + w2x2 = −2 + 2 + 0 = 0. The rule needs a > 0 to fire, so the output is 0."
+        explain: "$a = w_0(-1) + w_1 x_1 + w_2 x_2 = -2 + 2 + 0 = 0$. The rule needs $a > 0$ to fire, so the output is 0."
 
-      - q: "What is the role of the bias weight w0?"
+      - q: "What is the role of the bias weight $w_0$?"
         options:
           - "It sets the learning rate"
           - "It lets the decision boundary be moved away from the origin (it controls how easily the neuron fires)"
           - "It removes noisy examples"
           - "It counts the number of inputs"
         answer: B
-        explain: "Without a bias, the boundary w · x = 0 must pass through the origin. The bias is a weight that is learned like the others."
+        explain: 'Without a bias, the boundary $w \cdot x = 0$ must pass through the origin. The bias is a weight that is learned like the others.'
 
-      - q: "Perceptron rule: w_i ← w_i + η (t − y) x_i. With w_i = 0.3, η = 0.5, target t = 1, output y = 0 and input x_i = 1, what is the new w_i?"
+      - q: 'Perceptron rule: $w_i \leftarrow w_i + \eta\,(t - y)\,x_i$. With $w_i = 0.3$, $\eta = 0.5$, target $t = 1$, output $y = 0$ and input $x_i = 1$, what is the new $w_i$?'
         options:
           - "0.3"
           - "−0.2"
           - "0.8"
           - "1.3"
         answer: C
-        explain: "t − y = 1, so the change is 0.5 × 1 × 1 = 0.5 and the new weight is 0.3 + 0.5 = 0.8."
+        explain: '$t - y = 1$, so the change is $0.5 \times 1 \times 1 = 0.5$ and the new weight is $0.3 + 0.5 = 0.8$.'
 
-      - q: "When the perceptron's output is correct (y = t), what does the learning rule do to the weights?"
+      - q: "When the perceptron's output is correct ($y = t$), what does the learning rule do to the weights?"
         options:
           - "Leaves them unchanged"
           - "Increases them"
           - "Decreases them"
           - "Resets them to zero"
         answer: A
-        explain: "t − y = 0, so the update term is zero. Weights change only when there is an error."
+        explain: "$t - y = 0$, so the update term is zero. Weights change only when there is an error."
 
       - q: "If the perceptron outputs 1 but the target is 0, what happens to the weights on the inputs that are active (non-zero)?"
         options:
@@ -450,7 +450,7 @@ quizzes:
           - "They become 1"
           - "They go down"
         answer: D
-        explain: "t − y = −1 so η(t − y)x_i is negative for active inputs: the weights go down, making the neuron less likely to fire."
+        explain: '$t - y = -1$ so $\eta\,(t - y)\,x_i$ is negative for active inputs: the weights go down, making the neuron less likely to fire.'
 
       - q: "Which function can a single perceptron NOT learn?"
         options:
@@ -488,14 +488,14 @@ quizzes:
         answer: D
         explain: "An epoch is a full pass through the training set. Training stops when a whole pass gives no errors."
 
-      - q: "A perceptron trained on AND has w = (2, 2, 1) for the bias (input −1), x1 and x2. For the input x1 = 0, x2 = 1, what does it output?"
+      - q: "A perceptron trained on AND has $w = (2, 2, 1)$ for the bias (input $-1$), $x_1$ and $x_2$. For the input $x_1 = 0$, $x_2 = 1$, what does it output?"
         options:
-          - "0, because a = −1"
-          - "1, because a = 1"
-          - "1, because a = 3"
-          - "0, because a = 3"
+          - "0, because $a = -1$"
+          - "1, because $a = 1$"
+          - "1, because $a = 3$"
+          - "0, because $a = 3$"
         answer: A
-        explain: "a = 2(−1) + 2(0) + 1(1) = −1. This is not greater than 0, so the output is 0, which is correct for AND."
+        explain: "$a = 2(-1) + 2(0) + 1(1) = -1$. This is not greater than 0, so the output is 0, which is correct for AND."
 
   # ------------------------------------------------------------------ Part 6
   - slug: u1-p6
@@ -503,14 +503,14 @@ quizzes:
     status: approved
     pass_percent: 70
     questions:
-      - q: "What is the sum-of-squares error for targets t_i and predictions y_i?"
+      - q: "What is the sum-of-squares error for targets $t_i$ and predictions $y_i$?"
         options:
-          - "Σ (t_i − y_i)²"
-          - "Σ (t_i − y_i)"
-          - "Σ |t_i| + |y_i|"
-          - "(Σ t_i) − (Σ y_i)"
+          - '$\sum (t_i - y_i)^2$'
+          - '$\sum (t_i - y_i)$'
+          - '$\sum |t_i| + |y_i|$'
+          - '$(\sum t_i) - (\sum y_i)$'
         answer: A
-        explain: "E = Σ (t_i − y_i)². Each error is squared, then added up."
+        explain: '$E = \sum (t_i - y_i)^2$. Each error is squared, then added up.'
 
       - q: "Why are the errors squared in least squares?"
         options:
@@ -521,41 +521,41 @@ quizzes:
         answer: D
         explain: "Squaring stops positive and negative errors cancelling and makes big mistakes count more than small ones."
 
-      - q: "For data x = 1, 2, 3, 4, 5 and t = 2, 4, 5, 4, 5, we have Σ(x − x̄)(t − t̄) = 6 and Σ(x − x̄)² = 10. What is the slope β1?"
+      - q: 'For data $x = 1, 2, 3, 4, 5$ and $t = 2, 4, 5, 4, 5$, we have $\sum (x - \bar{x})(t - \bar{t}) = 6$ and $\sum (x - \bar{x})^2 = 10$. What is the slope $\beta_1$?'
         options:
           - "1.6"
           - "0.6"
           - "2.2"
           - "6"
         answer: B
-        explain: "β1 = Σ(x − x̄)(t − t̄) / Σ(x − x̄)² = 6 / 10 = 0.6."
+        explain: '$\beta_1 = \sum (x - \bar{x})(t - \bar{t}) \,/\, \sum (x - \bar{x})^2 = 6/10 = 0.6$.'
 
-      - q: "For the same data x̄ = 3, t̄ = 4 and β1 = 0.6. What is the intercept β0?"
+      - q: 'For the same data $\bar{x} = 3$, $\bar{t} = 4$ and $\beta_1 = 0.6$. What is the intercept $\beta_0$?'
         options:
           - "1.8"
           - "3.4"
           - "4"
           - "2.2"
         answer: D
-        explain: "β0 = t̄ − β1 x̄ = 4 − 0.6 × 3 = 2.2."
+        explain: '$\beta_0 = \bar{t} - \beta_1 \bar{x} = 4 - 0.6 \times 3 = 2.2$.'
 
-      - q: "Using the fitted line y = 2.2 + 0.6x, what is the prediction for x = 6?"
+      - q: "Using the fitted line $y = 2.2 + 0.6x$, what is the prediction for $x = 6$?"
         options:
           - "5.8"
           - "3.6"
           - "6.8"
           - "2.8"
         answer: A
-        explain: "y = 2.2 + 0.6 × 6 = 2.2 + 3.6 = 5.8."
+        explain: '$y = 2.2 + 0.6 \times 6 = 2.2 + 3.6 = 5.8$.'
 
-      - q: "Fit a line to x = 1, 2, 3 and t = 2, 4, 6 by least squares. Which line do you get?"
+      - q: "Fit a line to $x = 1, 2, 3$ and $t = 2, 4, 6$ by least squares. Which line do you get?"
         options:
-          - "y = 1 + x"
-          - "y = 2x"
-          - "y = 0.5x"
-          - "y = 2 + 2x"
+          - "$y = 1 + x$"
+          - "$y = 2x$"
+          - "$y = 0.5x$"
+          - "$y = 2 + 2x$"
         answer: B
-        explain: "x̄ = 2, t̄ = 4. Σ(x − x̄)(t − t̄) = (−1)(−2) + 0 + (1)(2) = 4 and Σ(x − x̄)² = 2, so β1 = 2 and β0 = 4 − 2 × 2 = 0. The points lie exactly on y = 2x."
+        explain: '$\bar{x} = 2$, $\bar{t} = 4$. $\sum (x - \bar{x})(t - \bar{t}) = (-1)(-2) + 0 + (1)(2) = 4$ and $\sum (x - \bar{x})^2 = 2$, so $\beta_1 = 2$ and $\beta_0 = 4 - 2 \times 2 = 0$. The points lie exactly on $y = 2x$.'
 
       - q: "How does training linear regression differ from training a perceptron?"
         options:
@@ -564,7 +564,7 @@ quizzes:
           - "Linear regression has a closed-form solution (the normal equations), while the perceptron learns by repeated weight updates"
           - "They are identical"
         answer: C
-        explain: "Least squares can be solved directly: β = (XᵀX)⁻¹ Xᵀ t. The perceptron adjusts its weights example by example over many passes."
+        explain: 'Least squares can be solved directly: $\beta = (X^\top X)^{-1} X^\top t$. The perceptron adjusts its weights example by example over many passes.'
 
       - q: "How can linear regression be used for classification?"
         options:
@@ -579,7 +579,7 @@ quizzes:
         options:
           - "The slope of the line"
           - "The intercept of the line"
-          - "The vertical gap t − y between a point and the line"
+          - "The vertical gap $t - y$ between a point and the line"
           - "The number of data points"
         answer: C
         explain: "A residual is the error for one point. Least squares chooses the line that makes the sum of squared residuals smallest."
@@ -587,8 +587,8 @@ quizzes:
       - q: "Which point does the least squares line always pass through?"
         options:
           - "(0, 0)"
-          - "(the largest x, the largest t)"
-          - "(the first x, the first t)"
-          - "(x̄, t̄), the means of x and t"
+          - "(the largest $x$, the largest $t$)"
+          - "(the first $x$, the first $t$)"
+          - '$(\bar{x}, \bar{t})$, the means of $x$ and $t$'
         answer: D
-        explain: "Since β0 = t̄ − β1x̄, putting x = x̄ gives y = t̄. For the example line y = 2.2 + 0.6x, the point is (3, 4)."
+        explain: 'Since $\beta_0 = \bar{t} - \beta_1 \bar{x}$, putting $x = \bar{x}$ gives $y = \bar{t}$. For the example line $y = 2.2 + 0.6x$, the point is $(3, 4)$.'

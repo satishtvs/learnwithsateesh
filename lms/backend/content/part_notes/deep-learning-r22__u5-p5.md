@@ -46,7 +46,7 @@
 
 ### Counting words: a bigram model
 - Four sentences, nine words and an end symbol
-- P(next | previous) = pair count / count of previous
+- $P(\text{next} \mid \text{previous}) = \text{pair count} / \text{count of previous}$
 - After the: cat 3/7, dog 2/7, log 1/7, mat 1/7
 
 ### Scoring a sentence
@@ -97,7 +97,7 @@
 ### Hierarchical softmax
 - Words are the leaves of a binary tree
 - Each node makes one left or right choice
-- P(mat) = 0.8 x 0.7 x 0.7 = 0.392
+- $P(\text{mat}) = 0.8 \times 0.7 \times 0.7 = 0.392$
 
 ### Sampling instead of summing
 - True word: Take the real next word as the positive

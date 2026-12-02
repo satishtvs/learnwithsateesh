@@ -110,7 +110,7 @@
 - Structured outputs: One label per pixel; feed labels back to refine
 - Data types: Examples for one, two and three axes, with channels
 - Varying size: Same kernel on any size; pooling regions fix the end
-- Separable kernels: Outer product; cost falls from k times k to k plus k
+- Separable kernels: Outer product; cost falls from $k \times k$ to $k + k$
 - Fourier route: Pad, transform, multiply, invert
 
 ### Summary and up next

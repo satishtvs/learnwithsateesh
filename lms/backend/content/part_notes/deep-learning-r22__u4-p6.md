@@ -15,7 +15,7 @@
 - Weight 0.8: it shrinks to 0.0015
 
 ### Clip by value or clip by norm
-- Cut each number into the range minus c to c | Shrink the whole vector if its length exceeds c
+- Cut each number into the range $-c$ to $c$ | Shrink the whole vector if its length exceeds $c$
 - Every component is treated on its own | All components get the same scale factor
 - The direction can change | The direction is kept, only the length changes
 - Very cheap | One extra length computation per step
@@ -34,7 +34,7 @@
 
 ### Twelve steps on the loss map
 - Star: the start, w 1.1 and u 0.5
-- Red arrow: no clipping lands at w = -1201.6
+- Red arrow: no clipping lands at $w = -1201.6$
 - Orange and green: clipped paths into the valley
 
 ### Training for forty steps

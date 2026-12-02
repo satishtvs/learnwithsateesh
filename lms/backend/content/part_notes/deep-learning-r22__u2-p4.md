@@ -20,7 +20,7 @@
 - Forward pass: Run the input and compute the loss
 - Input gradient: How does the loss change with each input value?
 - Take the sign: Keep only plus one or minus one for each input
-- Push: Add epsilon times the sign to the input
+- Push: Add $\epsilon$ times the sign to the input
 
 ### One point, pushed step by step
 - Every input shifted by the same small size
@@ -34,7 +34,7 @@
 
 ### The adversarial training loop
 - Take a batch: Clean examples with their true labels
-- Craft the attack: Shift each input by epsilon times the gradient sign
+- Craft the attack: Shift each input by $\epsilon$ times the gradient sign
 - Mix the losses: Average the loss on clean and shifted inputs
 - Update the weights: A normal step of gradient descent
 
@@ -76,7 +76,7 @@
 - Tangent: 0.476 to seven, 2.363 to one
 
 ### Tangent propagation
-- Twelve training points, one spurious link to x2
+- Twelve training points, one spurious link to $x_2$
 - v means slide up, a change that should not matter
 - Test accuracy 0.8075 rises to 1.000
 

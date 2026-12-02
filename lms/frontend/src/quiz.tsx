@@ -4,6 +4,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { ApiError, getQuiz, listAllQuizzes, submitAttempt, type AttemptResult, type QuizDetail } from './api'
 import { isStaffUser, useAuth } from './auth'
 import { LoginGate, QuizStatus } from './courses'
+import { MathText } from './math'
 import { usePageMeta } from './meta'
 import { Icon, PageHeader } from './ui'
 
@@ -93,7 +94,7 @@ function Result({
         const r = byId.get(q.id)!
         return (
           <section key={q.id} className={`q-card ${r.correct ? 'right' : 'wrong'}`}>
-            <p className="q-text"><span className="q-num">{i + 1}</span>{q.prompt}</p>
+            <p className="q-text"><span className="q-num">{i + 1}</span><MathText text={q.prompt} /></p>
             <ul className="opts">
               {q.options.map((o, oi) => {
                 const isCorrect = oi === r.correct_index
@@ -101,7 +102,7 @@ function Result({
                 return (
                   <li key={oi} className={`opt review${isCorrect ? ' is-correct' : ''}${isChosen && !isCorrect ? ' is-wrong' : ''}`}>
                     <span className="letter">{LETTERS[oi]}</span>
-                    <span>{o}</span>
+                    <span><MathText text={o} /></span>
                     {isCorrect && <span className="tag">Correct answer</span>}
                     {isChosen && !isCorrect && <span className="tag">Your answer</span>}
                   </li>
@@ -109,7 +110,7 @@ function Result({
               })}
             </ul>
             {r.chosen === null && <p className="note small">You skipped this question.</p>}
-            {r.explanation && <p className="explain"><strong>Why: </strong>{r.explanation}</p>}
+            {r.explanation && <p className="explain"><strong>Why: </strong><MathText text={r.explanation} /></p>}
           </section>
         )
       })}
@@ -256,7 +257,7 @@ export function QuizRunner({
           </p>
           {data.questions.map((q, i) => (
             <fieldset key={q.id} className="q-card">
-              <legend className="q-text"><span className="q-num">{i + 1}</span>{q.prompt}</legend>
+              <legend className="q-text"><span className="q-num">{i + 1}</span><MathText text={q.prompt} /></legend>
               <div className="opts">
                 {q.options.map((o, oi) => (
                   <label key={oi} className={`opt${answers[q.id] === oi ? ' selected' : ''}`}>
@@ -267,7 +268,7 @@ export function QuizRunner({
                       onChange={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
                     />
                     <span className="letter">{LETTERS[oi]}</span>
-                    <span>{o}</span>
+                    <span><MathText text={o} /></span>
                   </label>
                 ))}
               </div>

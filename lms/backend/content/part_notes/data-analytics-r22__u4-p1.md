@@ -73,9 +73,9 @@
 - Groups of eight, two and two customers
 
 ### Choosing k: the elbow
-- k = 1: S S E 1,057.25
-- k = 3: S S E 121.75
-- k = 6: S S E 38.17
+- $k = 1$: S S E 1,057.25
+- $k = 3$: S S E 121.75
+- $k = 6$: S S E 38.17
 
 ### Scaling changes the groups
 - Basket in rupees: values near 1000

@@ -30,15 +30,15 @@
 - With no memory, every a is a coin flip
 
 ### The recurrence
-- Classical recurrence | s(t) = f(s(t - 1); theta)
-- Unfolded for 3 steps | s(3) = f(f(f(s(0))))
-- With an external input | s(t) = f(s(t - 1), x(t); theta)
-- Hidden state | h(t) = f(h(t - 1), x(t); theta)
+- Classical recurrence | $s(t) = f(s(t - 1); \theta)$
+- Unfolded for 3 steps | $s(3) = f(f(f(s(0))))$
+- With an external input | $s(t) = f(s(t - 1), x(t); \theta)$
+- Hidden state | $h(t) = f(h(t - 1), x(t); \theta)$
 
 ### Circuit and unfolded graph
 - Left: one node with a loop and a delay of one step
 - Right: the same computation written out in time
-- f(s) = 0.5 s + 1 from s0 = 0 gives 0, 1, 1.5, 1.75
+- $f(s) = 0.5 s + 1$ from $s_0 = 0$ gives 0, 1, 1.5, 1.75
 
 ### Unrolling, step by step
 - Start: one node with a loop
@@ -68,22 +68,22 @@
 - Pattern 3: one summary output at the end
 
 ### Equations of the first pattern
-- Pre-activation | a(t) = b + W h(t - 1) + U x(t)
-- Hidden state | h(t) = tanh(a(t))
-- Output | o(t) = c + V h(t)
-- Prediction | y-hat(t) = softmax(o(t))
+- Pre-activation | $a(t) = b + W h(t - 1) + U x(t)$
+- Hidden state | $h(t) = \tanh(a(t))$
+- Output | $o(t) = c + V h(t)$
+- Prediction | $\hat{y}(t) = \text{softmax}(o(t))$
 
 ### A tiny network to compute by hand
 - U | Input to hidden | [0.5, -0.4] and [0.3, 0.8]
 - W | Hidden to hidden | [0.6, -0.2] and [0.4, 0.5]
 - b | Hidden bias | [0.1, -0.1]
-- V and c | Output layer | V = [0.7, -0.5], c = 0.05
+- V and c | Output layer | $V = [0.7, -0.5]$, $c = 0.05$
 - Inputs | Three time steps | [1, 0], [0, 1], [1, 1]
 
 ### The forward pass, three steps
-- Step 1: h1 = [0.537, 0.197], output 0.327
-- Step 2: h2 = [-0.017, 0.767], output -0.346
-- Step 3: h3 = [0.036, 0.880], output -0.365
+- Step 1: $h_1 = [0.537, 0.197]$, output 0.327
+- Step 2: $h_2 = [-0.017, 0.767]$, output -0.346
+- Step 3: $h_3 = [0.036, 0.880]$, output -0.365
 
 ### Counting the parameters
 - Input weights U: Hidden size times input size
@@ -129,7 +129,7 @@
 - Hand gradient against numerical gradient: error 4e-10
 
 ### Exam tips and important questions
-- Unfolding: Draw the circuit and the unfolded graph; write s(3)
+- Unfolding: Draw the circuit and the unfolded graph; write $s(3)$
 - Parameter sharing: Why one f at every step gives any length
 - Three patterns: Sketch all three; know the equations of the first
 - Parameter count: Name U, W, b, V, c; give the formula
