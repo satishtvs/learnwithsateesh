@@ -146,6 +146,21 @@ async def test_position_is_saved_for_resume(client):
     assert r["position_seconds"] == 312
 
 
+async def test_rewatching_never_changes_completion(client):
+    await signin(client)
+    r = await blocks(client, list(range(0, 120)))  # the whole video
+    assert r["watched"] and r["completed"]
+    before = (await client.get(f"{C}/progress")).json()
+    r = await blocks(client, [0, 1, 2], position=15)  # revision: a few blocks from the start again
+    assert r["watched"] and r["completed"] and r["watched_seconds"] == 600 and r["position_seconds"] == 15
+    r = (await watch(client, C, PART, seconds=10, duration=600)).json()  # even an old-style small report
+    assert r["watched"] and r["completed"] and r["watched_seconds"] == 600
+    after = (await client.get(f"{C}/progress")).json()
+    assert after["percent"] == before["percent"] and after["completed_slugs"] == before["completed_slugs"]
+    part = (await client.get(f"{C}/parts/{PART}")).json()
+    assert part["watched"] and part["completed"]
+
+
 async def test_old_count_is_kept_when_blocks_start(client):
     await signin(client)
     await watch(client, C, PART, seconds=300, duration=600)  # counted by an older player

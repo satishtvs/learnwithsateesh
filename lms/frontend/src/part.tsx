@@ -125,6 +125,7 @@ export function PartPage() {
         videoId={data.youtube_id}
         title={data.title}
         track={signedIn && !staff}
+        alreadyWatched={data.watched}
         initialSeconds={data.watched_seconds}
         initialMap={data.watched_map}
         initialPosition={data.position_seconds}

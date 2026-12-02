@@ -135,6 +135,7 @@ export function WatchedVideo({
   videoId,
   title,
   track,
+  alreadyWatched,
   initialSeconds,
   initialMap,
   initialPosition,
@@ -148,6 +149,8 @@ export function WatchedVideo({
   videoId: string
   title: string
   track: boolean
+  /** The server already counts this video as watched (90% reached once); that never goes back. */
+  alreadyWatched: boolean
   initialSeconds: number
   initialMap: string | null
   initialPosition: number
@@ -169,6 +172,7 @@ export function WatchedVideo({
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [leaveTo, setLeaveTo] = useState<{ href: string; at: number } | null>(null)
+  const [watchedFull, setWatchedFull] = useState(alreadyWatched) // stays true: re-watching never undoes it
   const onResultRef = useRef(onResult)
   onResultRef.current = onResult
   const onPlayRef = useRef(onPlay)
@@ -211,6 +215,7 @@ export function WatchedVideo({
         // The server holds every block watched so far (other devices and tabs too): show that.
         for (const b of decodeBlocks(r.watched_map)) blocks.add(b)
         setSeconds(Math.max(initialSeconds, r.watched_seconds, coveredSeconds(blocks, dur)))
+        if (r.watched) setWatchedFull(true)
         onResultRef.current(r)
       } catch {
         pending = batch.concat(pending) // try again at the next report
@@ -371,7 +376,14 @@ export function WatchedVideo({
           <button type="button" className="link-btn" onClick={startOver}>Start from the beginning</button>
         </p>
       )}
-      {track && duration > 0 && <p className="muted small watch-note">Watched {pct}%. The video counts once you have watched at least 90%.</p>}
+      {track && (watchedFull ? (
+        <p className="small watch-note watched-full">
+          <Icon name="check" size={14} /> You have already watched this video fully. Watching it again is for revision and
+          does not change your progress.
+        </p>
+      ) : duration > 0 && (
+        <p className="muted small watch-note">Watched {pct}%. The video counts once you have watched at least 90%.</p>
+      ))}
       {leaveTo && (
         <LeaveDialog
           at={leaveTo.at}
