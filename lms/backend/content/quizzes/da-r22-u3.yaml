@@ -71,7 +71,7 @@ quizzes:
           - "Each extra thousand rupees of advertising goes with about 5.64 thousand rupees more sales"
           - "Advertising explains 5.643 percent of sales"
           - "Sales fall by 5.643 for each extra day"
-        answer: C
+        answer: B
         explain: "The slope is the change in predicted sales for one extra unit of advertising. The data show association, not proof of cause."
 
       - q: 'The fitted line is $\text{sales} = 34.31 + 5.643 \times \text{spend}$. What sales does it predict for a spend of 9?'
