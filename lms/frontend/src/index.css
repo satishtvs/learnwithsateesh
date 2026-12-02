@@ -103,7 +103,9 @@ button, select, input, textarea { font: inherit; }
 .main-col { min-width: 0; min-height: 100vh; display: flex; flex-direction: column; }
 
 .topbar { display: flex; align-items: center; gap: 12px; padding: 14px 32px 0; min-height: 56px; }
-.top-logo, .sem-btn { display: none !important; }
+.sem-btn { display: none !important; }
+.top-logo { display: inline-block; line-height: 0; flex: none; }
+.top-logo img { height: 36px; width: auto; }
 .top-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 .who { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; padding: 4px 10px 4px 4px; border-radius: 999px; }
 .who:hover { background: var(--surface); }
@@ -141,8 +143,7 @@ button, select, input, textarea { font: inherit; }
     position: sticky; top: 0; z-index: 30; padding: 8px 16px; min-height: 56px; gap: 10px;
     background: var(--surface); border-bottom: 1px solid var(--border);
   }
-  .top-logo { display: inline-block !important; line-height: 0; }
-  .top-logo img { height: 28px; width: auto; }
+  .top-logo img { height: 28px; }
   .sem-btn { display: inline-flex !important; padding: 6px 10px; white-space: nowrap; }
   .top-right { gap: 10px; white-space: nowrap; }
   .top-right .btn { padding: 6px 10px; }
