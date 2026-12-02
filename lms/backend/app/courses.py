@@ -1,4 +1,6 @@
 """Course catalogue API. Outlines and free-preview parts are public; other parts need a signed-in user."""
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import and_, func, or_, select
@@ -90,6 +92,9 @@ class PartOut(BaseModel):
     completed: bool = False  # for the signed-in user; always False for anonymous visitors
     watched: bool = False  # the signed-in user has watched the whole video
     watched_seconds: int = 0
+    watched_map: str | None = None  # base64 bitmap of the 5-second blocks played (signed-in learner)
+    position_seconds: int = 0  # where the signed-in learner left the video
+    position_at: datetime | None = None
     duration_seconds: int | None = None
     quiz_slug: str | None = None  # the part's own published quiz (quiz slug == part slug), if any
     unit_code: str | None
@@ -275,6 +280,7 @@ async def get_part(
     hearts = await like_state(session, part.id, user)
     completed = False
     watched, watched_seconds = False, 0
+    watched_map, position_seconds, position_at = None, 0, None
     if user is not None:  # lazy import: progress.py imports this module
         from app.progress import completed_part_ids, record_visit
 
@@ -283,7 +289,11 @@ async def get_part(
         pp = await session.get(PartProgress, (user.id, part.id))
         if pp is not None:
             watched, watched_seconds = pp.watched_at is not None, pp.watched_seconds or 0
+            watched_map, position_seconds, position_at = pp.watched_map, pp.position_seconds or 0, pp.position_at
     return PartOut(
+        watched_map=watched_map,
+        position_seconds=position_seconds,
+        position_at=position_at,
         id=part.id,
         like_count=hearts.count,
         liked=hearts.liked,

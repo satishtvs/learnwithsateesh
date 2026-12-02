@@ -101,6 +101,58 @@ async def test_watch_requires_a_learner_and_a_known_length(client):
     assert (await watch(client, C, "nope")).status_code == 404
 
 
+async def blocks(client, covered, position=None, duration=600):
+    body = {"duration": duration, "covered": covered}
+    if position is not None:
+        body["position"] = position
+    return (await client.post(f"{C}/parts/{PART}/watch", json=body)).json()
+
+
+async def test_rewatching_counts_each_block_once(client):
+    await signin(client)
+    r = await blocks(client, list(range(0, 24)))  # the first 2 minutes
+    assert r["watched_seconds"] == 120 and r["watched_map"]
+    r = await blocks(client, list(range(0, 24)))  # the same 2 minutes again
+    assert r["watched_seconds"] == 120
+    r = await blocks(client, list(range(60, 72)))  # 5:00 to 6:00 after skipping ahead
+    assert r["watched_seconds"] == 180
+    r = await blocks(client, [-1, 500, 120])  # out-of-range blocks are ignored
+    assert r["watched_seconds"] == 180
+    part = (await client.get(f"{C}/parts/{PART}")).json()
+    assert part["watched_seconds"] == 180 and part["watched_map"] == r["watched_map"]
+
+
+async def test_last_block_is_shorter(client):
+    await signin(client)
+    r = await blocks(client, list(range(0, 121)), duration=603)  # 120 full blocks + one 3-second block
+    assert r["watched_seconds"] == 603
+
+
+async def test_covering_the_video_completes_it(client):
+    await signin(client)
+    r = await blocks(client, list(range(0, 108)))  # 540 s = 90%
+    assert r["watched"] and r["completed"]
+
+
+async def test_position_is_saved_for_resume(client):
+    await signin(client)
+    r = await blocks(client, [0, 1, 2], position=754)
+    assert r["position_seconds"] == 600  # clamped to the video length
+    r = await blocks(client, [], position=312)
+    assert r["position_seconds"] == 312
+    part = (await client.get(f"{C}/parts/{PART}")).json()
+    assert part["position_seconds"] == 312 and part["position_at"]
+    r = (await watch(client, C, PART, seconds=0, duration=600)).json()  # an old player sends no position
+    assert r["position_seconds"] == 312
+
+
+async def test_old_count_is_kept_when_blocks_start(client):
+    await signin(client)
+    await watch(client, C, PART, seconds=300, duration=600)  # counted by an older player
+    r = await blocks(client, [0, 1])
+    assert r["watched_seconds"] == 300  # never goes backwards
+
+
 async def test_percent_blends_minutes_watched_and_quizzes_passed(client):
     await add_quiz()
     await signin(client)

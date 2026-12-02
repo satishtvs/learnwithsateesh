@@ -107,6 +107,9 @@ export function PartPage() {
         title={data.title}
         track={signedIn && !staff}
         initialSeconds={data.watched_seconds}
+        initialMap={data.watched_map}
+        initialPosition={data.position_seconds}
+        initialPositionAt={data.position_at}
         knownDuration={data.duration_seconds}
         onResult={(r) => {
           if (r.watched || r.completed) refresh()

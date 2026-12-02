@@ -183,6 +183,10 @@ class PartProgress(Base):
     watch_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     watched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     watched_seconds: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # Resume: where the learner last was in the video. Coverage: base64 bitmap of the 5-second blocks played.
+    position_seconds: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    position_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    watched_map: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class Quiz(Base):

@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { reportWatch, type WatchResult } from './api'
+import { Icon } from './ui'
 
 /** Minimal slice of the YouTube IFrame Player API that we use. */
 interface YTPlayer {
   getDuration(): number
-  getPlaybackRate(): number
+  getCurrentTime(): number
+  seekTo(seconds: number, allowSeekAhead: boolean): void
   destroy(): void
 }
 interface YTApi {
@@ -50,12 +53,81 @@ function loadYouTubeApi(): Promise<YTApi> {
   return apiPromise
 }
 
+const ENDED = 0
 const PLAYING = 1
-const SEND_EVERY_S = 15
+const BUFFERING = 3
+const SEND_EVERY_S = 15 // report to the server every 15 seconds of playing (and on pause or leaving)
+const LOCAL_EVERY_MS = 5000 // remember the position in this browser every 5 seconds
+const BLOCK_S = 5 // the video is counted in 5-second blocks; each block counts once however often it is played
+const MIN_RESUME_S = 10 // left closer to the start than this: just start from the beginning
+const END_MARGIN_S = 20 // left this close to the end: the video was finished, start from the beginning
+
+/** The 5-second blocks played, from the server's base64 bitmap. */
+function decodeBlocks(b64: string | null): Set<number> {
+  const out = new Set<number>()
+  if (!b64) return out
+  try {
+    const raw = atob(b64)
+    for (let byte = 0; byte < raw.length; byte++) {
+      const v = raw.charCodeAt(byte)
+      for (let bit = 0; bit < 8; bit++) if (v & (1 << bit)) out.add(byte * 8 + bit)
+    }
+  } catch {
+    /* unreadable: start counting afresh */
+  }
+  return out
+}
+
+function coveredSeconds(blocks: Set<number>, duration: number): number {
+  let total = 0
+  for (const i of blocks) if (i * BLOCK_S < duration) total += Math.min(BLOCK_S, duration - i * BLOCK_S)
+  return total
+}
+
+/** 754 -> "12:34", 3725 -> "1:02:05" */
+export function clock(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds))
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  const ss = String(s % 60).padStart(2, '0')
+  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`
+}
+
+// The position is also kept in this browser, so visitors (and anyone offline for a moment) resume too.
+const localKey = (videoId: string) => `lws.pos.${videoId}`
+function readLocal(videoId: string): { s: number; t: number } | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(localKey(videoId)) || 'null')
+    if (v && typeof v.s === 'number' && typeof v.t === 'number') return v
+  } catch {
+    /* storage blocked */
+  }
+  return null
+}
+function writeLocal(videoId: string, seconds: number) {
+  try {
+    localStorage.setItem(localKey(videoId), JSON.stringify({ s: Math.floor(seconds), t: Date.now() }))
+  } catch {
+    /* storage blocked */
+  }
+}
+
+/** Where to start: the more recent of the server's position and this browser's; 0 near the start or the end. */
+function pickResume(server: number, serverAt: string | null, videoId: string, duration: number): number {
+  const local = readLocal(videoId)
+  const serverTime = serverAt ? Date.parse(serverAt) : 0
+  let pos = server || 0
+  if (local && (!serverTime || local.t > serverTime)) pos = local.s
+  if (pos < MIN_RESUME_S) return 0
+  if (duration && pos > duration - END_MARGIN_S) return 0
+  return Math.floor(pos)
+}
 
 /**
- * The lesson video. For a signed-in student it counts the seconds actually played (seeking ahead earns nothing) and
- * reports them to the server, which decides when the video counts as watched. Everyone else gets a plain player.
+ * The lesson video. It resumes where the learner left it (saved on the server for a signed-in student, and in this
+ * browser for everyone). For a signed-in student it also records which 5-second blocks were really played (seeking
+ * ahead earns nothing, playing a block again adds nothing) and reports them, so the server can decide when the video
+ * counts as watched. While the video plays, leaving the page asks for confirmation first.
  */
 export function WatchedVideo({
   course,
@@ -64,6 +136,9 @@ export function WatchedVideo({
   title,
   track,
   initialSeconds,
+  initialMap,
+  initialPosition,
+  initialPositionAt,
   knownDuration,
   onResult,
   onPlay,
@@ -74,53 +149,89 @@ export function WatchedVideo({
   title: string
   track: boolean
   initialSeconds: number
+  initialMap: string | null
+  initialPosition: number
+  initialPositionAt: string | null
   knownDuration: number | null
   onResult: (r: WatchResult) => void
   /** Called the first time the video starts playing (used to count free-preview starts for visitors). */
   onPlay?: () => void
 }) {
   const host = useRef<HTMLDivElement>(null)
-  const [seconds, setSeconds] = useState(initialSeconds)
+  const playerRef = useRef<YTPlayer | null>(null)
+  const navigate = useNavigate()
+  const [resumeAt] = useState(() => pickResume(initialPosition, initialPositionAt, videoId, knownDuration ?? 0))
+  const [showResume, setShowResume] = useState(resumeAt > 0)
+  const [seconds, setSeconds] = useState(() =>
+    Math.max(initialSeconds, coveredSeconds(decodeBlocks(initialMap), knownDuration ?? Infinity)),
+  )
   const [duration, setDuration] = useState(knownDuration ?? 0)
   const [failed, setFailed] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [leaveTo, setLeaveTo] = useState<{ href: string; at: number } | null>(null)
   const onResultRef = useRef(onResult)
   onResultRef.current = onResult
   const onPlayRef = useRef(onPlay)
   onPlayRef.current = onPlay
-  const watching = track || !!onPlay // visitors on a free part get the player API too, only to notice the first play
 
   useEffect(() => {
-    if (!watching) return
     let player: YTPlayer | null = null
     let timer = 0
     let dead = false
-    let playing = false
-    let acc = initialSeconds // media seconds played, counting what the server already has
-    let sent = initialSeconds
-    let dur = 0
-    let lastTick = 0
+    let isPlaying = false
     let started = false
+    let ended = false
+    let dur = 0
+    let sinceSend = 0
+    let lastLocal = 0
+    let sentPos = -1
+    const blocks = decodeBlocks(initialMap)
+    let pending: number[] = [] // blocks played since the last report
 
-    const send = async () => {
-      if (!track || acc === sent || dur < 30) return
-      const mine = acc
-      sent = mine
+    const position = () => {
+      if (ended) return 0 // finished: next time starts from the beginning
       try {
-        onResultRef.current(await reportWatch(course, part, mine, dur))
+        return player?.getCurrentTime() ?? 0
       } catch {
-        sent = -1 // try again at the next tick
+        return 0
+      }
+    }
+    const saveLocal = () => {
+      if (player) writeLocal(videoId, position())
+    }
+    const send = async () => {
+      if (!track || dur < 30 || !player) return
+      const pos = position()
+      if (!pending.length && Math.abs(pos - sentPos) < 2) return
+      const batch = pending
+      pending = []
+      sentPos = pos
+      try {
+        onResultRef.current(
+          await reportWatch(course, part, { covered: batch, position: pos, duration: dur, seconds: coveredSeconds(blocks, dur) }),
+        )
+      } catch {
+        pending = batch.concat(pending) // try again at the next report
+        sentPos = -1
       }
     }
     const tick = () => {
-      const now = Date.now()
-      if (track && playing && player) {
-        const rate = Math.min(player.getPlaybackRate() || 1, 2)
-        acc += ((now - lastTick) / 1000) * rate
-        if (dur) acc = Math.min(acc, dur)
-        setSeconds(Math.floor(acc))
-        if (acc - sent >= SEND_EVERY_S) void send()
+      if (!isPlaying || !player) return
+      const t = position()
+      const b = Math.floor(t / BLOCK_S)
+      if (track && !blocks.has(b) && (!dur || b * BLOCK_S < dur)) {
+        blocks.add(b)
+        pending.push(b)
+        setSeconds(Math.max(initialSeconds, coveredSeconds(blocks, dur || Infinity)))
       }
-      lastTick = now
+      if (Date.now() - lastLocal >= LOCAL_EVERY_MS) {
+        lastLocal = Date.now()
+        writeLocal(videoId, t)
+      }
+      if (++sinceSend >= SEND_EVERY_S) {
+        sinceSend = 0
+        void send()
+      }
     }
 
     loadYouTubeApi()
@@ -131,7 +242,7 @@ export function WatchedVideo({
         player = new YT.Player(mount, {
           videoId,
           host: 'https://www.youtube-nocookie.com',
-          playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+          playerVars: { rel: 0, modestbranding: 1, playsinline: 1, ...(resumeAt ? { start: resumeAt } : {}) },
           events: {
             onReady: () => {
               dur = player?.getDuration() || 0
@@ -142,44 +253,104 @@ export function WatchedVideo({
                 dur = player.getDuration() || 0
                 setDuration(dur)
               }
-              lastTick = Date.now()
-              playing = e.data === PLAYING
-              if (playing && !started) {
-                started = true
-                onPlayRef.current?.()
+              isPlaying = e.data === PLAYING
+              setPlaying(isPlaying || e.data === BUFFERING) // a short buffering pause still counts for the leave prompt
+              if (isPlaying) {
+                ended = false
+                if (!started) {
+                  started = true
+                  onPlayRef.current?.()
+                }
               }
-              // Reaching the end earns nothing by itself: only seconds really played count.
-              if (e.data !== PLAYING) void send()
+              if (e.data === ENDED) {
+                ended = true
+                setShowResume(false)
+              }
+              if (!isPlaying) {
+                saveLocal()
+                void send()
+              }
             },
           },
         })
+        playerRef.current = player
         timer = window.setInterval(tick, 1000)
-        lastTick = Date.now()
       })
       .catch(() => setFailed(true))
 
-    const leaving = () => void send()
+    const leaving = () => {
+      saveLocal()
+      void send()
+    }
+    const hidden = () => {
+      if (document.visibilityState === 'hidden') leaving()
+    }
     window.addEventListener('pagehide', leaving)
+    document.addEventListener('visibilitychange', hidden)
     return () => {
       dead = true
       window.clearInterval(timer)
       window.removeEventListener('pagehide', leaving)
-      void send()
+      document.removeEventListener('visibilitychange', hidden)
+      leaving() // reads the position before the player goes away
       try {
         player?.destroy()
       } catch {
         /* already gone */
       }
+      playerRef.current = null
       if (host.current) host.current.innerHTML = ''
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track, watching, course, part, videoId])
+  }, [track, course, part, videoId])
 
-  if (!watching || failed) {
+  // While the video is playing, ask before leaving the page: links inside the site open a dialog first; closing the
+  // tab, reloading or going to another site gets the browser's own "Leave site?" prompt.
+  useEffect(() => {
+    if (!playing) return
+    const onClick = (ev: MouseEvent) => {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
+      const a = (ev.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
+      const url = new URL(a.href, window.location.href)
+      if (url.origin !== window.location.origin) return // another site in this tab: the browser prompt asks
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return
+      ev.preventDefault()
+      ev.stopPropagation() // before React Router's link handler
+      let at = 0
+      try {
+        at = playerRef.current?.getCurrentTime() ?? 0
+      } catch {
+        /* player gone */
+      }
+      setLeaveTo({ href: url.pathname + url.search + url.hash, at })
+    }
+    const onBeforeUnload = (ev: BeforeUnloadEvent) => {
+      ev.preventDefault()
+      ev.returnValue = ''
+    }
+    document.addEventListener('click', onClick, true)
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [playing])
+
+  const startOver = () => {
+    try {
+      playerRef.current?.seekTo(0, true)
+    } catch {
+      /* player not ready */
+    }
+    setShowResume(false)
+  }
+
+  if (failed) {
     return (
       <div className="video">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+          src={`https://www.youtube-nocookie.com/embed/${videoId}${resumeAt ? `?start=${resumeAt}` : ''}`}
           title={title}
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -192,7 +363,55 @@ export function WatchedVideo({
   return (
     <>
       <div className="video" ref={host} aria-label={title} />
+      {showResume && (
+        <p className="resume-note small">
+          <Icon name="play" size={14} /> Continuing from where you left off ({clock(resumeAt)}).{' '}
+          <button type="button" className="link-btn" onClick={startOver}>Start from the beginning</button>
+        </p>
+      )}
       {track && duration > 0 && <p className="muted small watch-note">Watched {pct}%. The video counts once you have watched at least 90%.</p>}
+      {leaveTo && (
+        <LeaveDialog
+          at={leaveTo.at}
+          onStay={() => setLeaveTo(null)}
+          onLeave={() => {
+            const href = leaveTo.href
+            setLeaveTo(null)
+            navigate(href)
+          }}
+        />
+      )}
     </>
+  )
+}
+
+function LeaveDialog({ at, onStay, onLeave }: { at: number; onStay: () => void; onLeave: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (d && !d.open) d.showModal()
+    return () => d?.close()
+  }, [])
+  return (
+    <dialog
+      ref={ref}
+      className="leave-dialog"
+      aria-labelledby="leave-h"
+      aria-describedby="leave-d"
+      onCancel={(e) => {
+        e.preventDefault() // Esc means "keep watching"
+        onStay()
+      }}
+    >
+      <h2 id="leave-h">Leave this video?</h2>
+      <p id="leave-d">
+        The video is still playing. Your place{at >= 1 ? ` (${clock(at)})` : ''} is saved, so next time it continues from
+        there.
+      </p>
+      <div className="leave-actions">
+        <button type="button" className="btn ghost" onClick={onLeave}>Leave</button>
+        <button type="button" className="btn" autoFocus onClick={onStay}>Keep watching</button>
+      </div>
+    </dialog>
   )
 }

@@ -1,8 +1,11 @@
 """Per-user learning progress: which parts are complete, and where to resume."""
+import base64
+import binascii
+import math
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -36,8 +39,12 @@ class CompletedBody(BaseModel):
 
 
 class WatchBody(BaseModel):
-    seconds: int  # media seconds actually played by this learner (seeking ahead does not count)
+    # Older players send only `seconds` (media seconds played, re-watching counted again). Current players send
+    # `covered`: the 5-second blocks of the video they played since the last report, so each block counts once.
+    seconds: int = 0
     duration: int  # video length as reported by the player
+    covered: list[int] | None = Field(default=None, max_length=3000)
+    position: int | None = None  # where the learner is in the video now (for resume)
 
 
 class WatchOut(BaseModel):
@@ -46,6 +53,42 @@ class WatchOut(BaseModel):
     duration_seconds: int
     completed: bool
     quiz_pending: bool  # the video is done but the part's quiz is not passed yet
+    watched_map: str | None = None
+    position_seconds: int = 0
+
+
+BLOCK_S = 5  # coverage is kept in 5-second blocks
+
+
+def decode_map(value: str | None) -> bytearray:
+    if not value:
+        return bytearray()
+    try:
+        return bytearray(base64.b64decode(value, validate=True))
+    except (binascii.Error, ValueError):
+        return bytearray()
+
+
+def covered_seconds(bits: bytearray, duration: int) -> int:
+    """Seconds of the video inside the played blocks (the last block may be shorter than 5 s)."""
+    total = 0
+    for i in range(min(len(bits) * 8, math.ceil(duration / BLOCK_S))):
+        if bits[i >> 3] >> (i & 7) & 1:
+            total += min(BLOCK_S, duration - i * BLOCK_S)
+    return total
+
+
+def add_blocks(value: str | None, blocks: list[int], duration: int) -> tuple[str, int]:
+    """OR the newly played blocks into the stored bitmap; return the new bitmap and the seconds it covers."""
+    n = math.ceil(duration / BLOCK_S)
+    bits = decode_map(value)
+    need = (n + 7) // 8
+    if len(bits) < need:
+        bits.extend(bytes(need - len(bits)))
+    for i in blocks:
+        if 0 <= i < n:
+            bits[i >> 3] |= 1 << (i & 7)
+    return base64.b64encode(bytes(bits)).decode(), covered_seconds(bits, duration)
 
 
 WATCH_FRACTION = 0.9  # share of the video that must be played
@@ -269,7 +312,15 @@ async def report_watch(
     row.last_seen_at = now
     if row.watch_started_at is None:
         row.watch_started_at = now
-    row.watched_seconds = max(row.watched_seconds or 0, min(max(body.seconds, 0), duration))
+    if body.covered is not None:
+        row.watched_map, covered = add_blocks(row.watched_map, body.covered, duration)
+        # max(): rows from before block tracking keep their old count; it never goes backwards
+        row.watched_seconds = max(row.watched_seconds or 0, covered)
+    else:
+        row.watched_seconds = max(row.watched_seconds or 0, min(max(body.seconds, 0), duration))
+    if body.position is not None:
+        row.position_seconds = min(max(body.position, 0), duration)
+        row.position_at = now
     if row.watched_at is None and row.watched_seconds >= WATCH_FRACTION * duration:
         elapsed = (now - _aware(row.watch_started_at)).total_seconds()
         if not WALL_CLOCK_CHECK or elapsed >= WATCH_FRACTION * duration / MAX_SPEED:
@@ -282,4 +333,6 @@ async def report_watch(
         duration_seconds=duration,
         completed=completed,
         quiz_pending=row.watched_at is not None and not completed,
+        watched_map=row.watched_map,
+        position_seconds=row.position_seconds or 0,
     )

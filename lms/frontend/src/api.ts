@@ -118,6 +118,9 @@ export interface Part {
   completed: boolean
   watched: boolean
   watched_seconds: number
+  watched_map: string | null // base64 bitmap of the 5-second blocks played
+  position_seconds: number // where the signed-in learner left the video
+  position_at: string | null
   duration_seconds: number | null
   quiz_slug: string | null
   unit_code: string | null
@@ -269,14 +272,29 @@ export interface WatchResult {
   duration_seconds: number
   completed: boolean
   quiz_pending: boolean
+  watched_map: string | null
+  position_seconds: number
 }
-/** Tell the server how much of the video this learner has really played (seeking ahead does not count). */
-export async function reportWatch(course: string, part: string, seconds: number, duration: number): Promise<WatchResult> {
+/**
+ * Tell the server which 5-second blocks of the video this learner has really played since the last report (each block
+ * counts once; seeking ahead earns nothing) and where they are now, so the video can resume there.
+ */
+export async function reportWatch(
+  course: string,
+  part: string,
+  report: { covered: number[]; position: number; duration: number; seconds: number },
+): Promise<WatchResult> {
   return (
     await request(`/courses/${encodeURIComponent(course)}/parts/${encodeURIComponent(part)}/watch`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ seconds: Math.floor(seconds), duration: Math.floor(duration) }),
+      keepalive: true, // still delivered when the tab is closing
+      body: JSON.stringify({
+        covered: report.covered,
+        position: Math.floor(report.position),
+        duration: Math.floor(report.duration),
+        seconds: Math.floor(report.seconds),
+      }),
     })
   ).json()
 }
