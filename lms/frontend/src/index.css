@@ -403,6 +403,7 @@ a.row:hover { background: var(--surface-2); }
 .resume-card.compact { padding: 14px 20px; gap: 16px; }
 .resume-card.compact .rc-body h2 { font-size: 1.12rem; }
 .resume-card.compact .rc-body { gap: 2px; }
+.resume-card.compact .tile { width: 64px; height: 64px; flex: none; border-radius: 14px; font-size: 1.35rem; }
 .page-head + .setup-card { margin-bottom: 20px; }
 @container content (max-width: 820px) {
   .hero { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
@@ -411,7 +412,7 @@ a.row:hover { background: var(--surface-2); }
   .hero { padding: 18px; border-radius: 18px; }
   .trust { border-radius: 16px; justify-content: flex-start; flex-direction: column; gap: 8px; }
   .resume-card { flex-wrap: wrap; gap: 14px; }
-  .resume-card .tile.lg { width: 56px; height: 56px; font-size: 1.2rem; border-radius: 12px; }
+  .resume-card .tile.lg, .resume-card.compact .tile { width: 56px; height: 56px; font-size: 1.2rem; border-radius: 12px; }
   .rc-body { flex-basis: calc(100% - 72px); }
   .rc-action, .rc-action .btn { width: 100%; }
   .cta-band { padding: 20px; }
