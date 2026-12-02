@@ -271,25 +271,45 @@ function VisitorHome() {
   )
 }
 
-/** Continue where you stopped: the next unfinished part of the most recent course. */
-function ResumeCard() {
+/**
+ * Continue where you stopped: one row per course the student has started (any semester), most recently opened first,
+ * each with its own progress and Resume button. Before anything is started: the first course of their semester.
+ */
+function ResumeCards() {
   const progress = useAllProgress()
   const semester = useSemesterCourses()
   if (progress.isLoading) return <Loading />
   const rows = progress.data ?? []
-  const recent = rows
-    .filter((p) => p.started && p.last_seen_at)
-    .sort((a, b) => (a.last_seen_at! < b.last_seen_at! ? 1 : -1))[0] as CourseProgress | undefined
-  const firstOfSemester = semester.data?.map((c) => rows.find((p) => p.course_slug === c.slug)).find((p) => p?.resume)
-  const p = recent ?? firstOfSemester
-  if (!p) return null
-  const started = p.started
+  const started = rows
+    .filter((p) => p.started)
+    .sort((a, b) => ((a.last_seen_at ?? '') < (b.last_seen_at ?? '') ? 1 : -1))
+  if (!started.length) {
+    const firstOfSemester = semester.data?.map((c) => rows.find((p) => p.course_slug === c.slug)).find((p) => p?.resume)
+    return firstOfSemester ? <ResumeCard p={firstOfSemester} eyebrow="Start your semester" /> : null
+  }
   return (
-    <section className="card resume-card" aria-labelledby="resume-h">
-      <CourseTile title={p.course_title} size="lg" />
+    <div className="resume-list">
+      {started.map((p, i) => (
+        <ResumeCard
+          key={p.course_slug}
+          p={p}
+          compact={i > 0}
+          eyebrow={i === 0 ? 'Continue where you stopped' : p.resume ? 'Also in progress' : 'Completed'}
+        />
+      ))}
+    </div>
+  )
+}
+
+function ResumeCard({ p, eyebrow, compact = false }: { p: CourseProgress; eyebrow: string; compact?: boolean }) {
+  const started = p.started
+  const hid = `resume-h-${p.course_slug}`
+  return (
+    <section className={`card resume-card${compact ? ' compact' : ''}`} aria-labelledby={hid}>
+      <CourseTile title={p.course_title} size={compact ? 'md' : 'lg'} />
       <div className="rc-body">
-        <span className="eyebrow">{started ? 'Continue where you stopped' : 'Start your semester'}</span>
-        <h2 id="resume-h">{shortTitle(p.course_title)}</h2>
+        <span className="eyebrow">{eyebrow}</span>
+        <h2 id={hid}>{shortTitle(p.course_title)}</h2>
         {p.resume ? <p className="rc-next">{started ? 'Next' : 'First'}: {p.resume.title}</p> : <p className="rc-next">You have completed every part.</p>}
         {started && (
           <div className="card-progress">
@@ -342,11 +362,11 @@ function StudentHome() {
       <div className="page-head">
         <div>
           <h1>Welcome back{first ? `, ${first}` : ''}</h1>
-          <p className="sub">Pick up where you stopped, or open any course of your semester.</p>
+          <p className="sub">Pick up where you stopped in any of your courses, or open a course of your semester.</p>
         </div>
       </div>
       {ready && !complete && <SetupCard />}
-      <ResumeCard />
+      <ResumeCards />
       <SemesterSection />
       <OtherCourses />
     </>
