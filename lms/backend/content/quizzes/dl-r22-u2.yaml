@@ -482,7 +482,7 @@ quizzes:
           - "The cost at a minimum is always zero"
           - "Many are copies of the same solution, such as swapped units or flipped signs, with the same cost"
           - "Local minima do not exist in networks"
-        answer: B
+        answer: C
         explain: "One layer of five tanh units has 3,840 equivalent copies of each minimum. Only minima with a much higher cost are a concern."
 
       - q: "What is an epoch in minibatch training?"
