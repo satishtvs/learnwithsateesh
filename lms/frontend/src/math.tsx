@@ -15,7 +15,7 @@ function loadKatex(): Promise<void> {
 }
 
 const PIECES = /(\$[^$\n]+\$)/g
-export const hasMath = (text: string) => /\$[^$\n]+\$/.test(text)
+const hasMath =(text: string) => /\$[^$\n]+\$/.test(text)
 
 export function MathText({ text }: { text: string }) {
   const need = hasMath(text)
