@@ -42,14 +42,14 @@ quizzes:
     - "Almost every word in the text is a new word"
     answer: D
     explain: "The ratio is types divided by tokens. Near 1 means almost every token is a new type, and a small ratio means words repeat a lot."
-  - q: "In our table, the lemma of happier is happy. What stem did the toy stripper give?"
+  - q: "In our table, the lemma of happier is happy. What stem did the toy stemmer give?"
     options:
     - "happy"
     - "happi, which is not a real word"
     - "happier"
     - "hap"
     answer: B
-    explain: "The toy stripper removed i e r and added i, giving happi. A stem is whatever the rules leave, and it need not be a word."
+    explain: "The toy stemmer removed i e r and added i, giving happi. A stem is whatever the rules leave, and it need not be a word."
   - q: "Why did the toy stemmer leave children and child as two different stems?"
     options:
     - "Its rules look only at letters and no rule joins child with children"
@@ -135,7 +135,7 @@ quizzes:
     - "The word has no root"
     answer: C
     explain: "The first reading means can be unlocked, the second means cannot be locked. A program must choose between structures, not only between pieces."
-  - q: "In the affix grid, which suffixes worked for all six adjectives?"
+  - q: "In the affix grid, which affixes worked for all six roots?"
     options:
     - "un and e n"
     - "ness and e n"

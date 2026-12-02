@@ -50,7 +50,7 @@ quizzes:
         answer: C
         explain: "LDA is supervised. The Fisher criterion is the ratio of between-class scatter to within-class scatter, and we want it large."
 
-      - q: "In the worked example, the projected class means differ by 3.58 and the total projected spread inside the classes is 6.06. What is the Fisher ratio $J$ (to two decimals)?"
+      - q: "In the worked example, the projected class means differ by 3.58 and the total projected spread inside the classes is 6.06. What is the Fisher ratio $J$, the squared difference of the means divided by the spread (to two decimals)?"
         options:
           - "0.59"
           - "3.58"

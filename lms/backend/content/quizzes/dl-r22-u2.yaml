@@ -581,7 +581,7 @@ quizzes:
         answer: C
         explain: "Larger steps overshoot across the valley more each time, and the cost explodes."
 
-      - q: "What happened when a deep tanh network was started with tiny weights, spread 0.01?"
+      - q: "What happened when the Unit II tanh network (one hidden layer of 10 units) was started with tiny weights, spread 0.01?"
         options:
           - "It trained fastest of all"
           - "The loss exploded at once"
