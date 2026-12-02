@@ -162,6 +162,7 @@ export function QuizRunner({
   const qc = useQueryClient()
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [result, setResult] = useState<AttemptResult | null>(null)
+  const [practise, setPractise] = useState(false) // a passed quiz stays folded away until the learner asks for it
 
   const { data, error, isLoading } = useQuery({
     queryKey: ['quiz', slug, quizSlug, user?.id ?? 'anon'],
@@ -207,11 +208,39 @@ export function QuizRunner({
   const retake = () => {
     setAnswers({})
     setResult(null)
+    setPractise(true)
     if (!embedded) window.scrollTo({ top: 0 })
+  }
+
+  if (data.passed && !result && !practise) {
+    return (
+      <section className="score-card pass passed-card" aria-label="Quiz passed">
+        <div className="score-ring" style={{ ['--p' as string]: `${data.best_percent ?? 100}%` }}>
+          <span>{data.best_percent ?? 100}%</span>
+        </div>
+        <div>
+          <h2><Icon name="check" size={18} /> Quiz passed</h2>
+          <p>
+            Your best score is <strong>{data.best_percent ?? 100}%</strong> (pass mark {data.pass_percent}%). You can take
+            it again any time to practise; your best score is kept.
+          </p>
+          <div className="cta">
+            <button type="button" className="btn ghost" onClick={() => setPractise(true)}>Take the quiz again</button>
+            {!embedded && <Link className="btn ghost" to={`/courses/${slug}`}>Back to course</Link>}
+          </div>
+        </div>
+      </section>
+    )
   }
 
   return (
     <>
+      {data.passed && !result && (
+        <p className="note small">
+          You have already passed this quiz (best score {data.best_percent ?? 100}%). This try is for practice.{' '}
+          <button type="button" className="link-btn" onClick={() => setPractise(false)}>Hide the quiz</button>
+        </p>
+      )}
       {result ? (
         <Result quiz={data} result={result} course={slug} embedded={embedded} onRetake={retake} />
       ) : (

@@ -153,8 +153,11 @@ export function PartPage() {
       )}
 
       {data.quiz_slug && (
-        <section className="panel part-quiz" id="quiz">
-          <h2 className="step-title"><span className="step-no">{++step}</span> Check yourself</h2>
+        <section className={`panel part-quiz${signedIn && quizPassed ? ' is-passed' : ''}`} id="quiz">
+          <h2 className="step-title">
+            <span className="step-no">{++step}</span> Check yourself
+            {signedIn && quizPassed && <span className="passed-badge"><Icon name="check" size={13} /> Passed</span>}
+          </h2>
           <QuizRunner
             slug={slug}
             quizSlug={data.quiz_slug}
