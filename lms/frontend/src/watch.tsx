@@ -207,9 +207,11 @@ export function WatchedVideo({
       pending = []
       sentPos = pos
       try {
-        onResultRef.current(
-          await reportWatch(course, part, { covered: batch, position: pos, duration: dur, seconds: coveredSeconds(blocks, dur) }),
-        )
+        const r = await reportWatch(course, part, { covered: batch, position: pos, duration: dur, seconds: coveredSeconds(blocks, dur) })
+        // The server holds every block watched so far (other devices and tabs too): show that.
+        for (const b of decodeBlocks(r.watched_map)) blocks.add(b)
+        setSeconds(Math.max(initialSeconds, r.watched_seconds, coveredSeconds(blocks, dur)))
+        onResultRef.current(r)
       } catch {
         pending = batch.concat(pending) // try again at the next report
         sentPos = -1

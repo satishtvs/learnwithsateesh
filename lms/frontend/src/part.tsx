@@ -24,7 +24,7 @@ export function PartPage() {
   const staff = isStaffUser(user)
   const loc = useLocation()
   const qc = useQueryClient()
-  const { data, error, isLoading } = useQuery({
+  const { data, error, isLoading, isFetchedAfterMount } = useQuery({
     // user id in the key: re-fetch after signing in or out
     queryKey: ['part', slug, partSlug, user?.id ?? 'anon'],
     queryFn: () => getPart(slug, partSlug),
@@ -116,7 +116,9 @@ export function PartPage() {
           )}
         </div>
       )}
-      <WatchedVideo
+      {/* Coming back to a part shows the cached page at once; the player waits for the fresh copy so that it starts
+          from the latest position and watched blocks, not the ones from before this visit. */}
+      {!isFetchedAfterMount ? <div className="video" aria-busy="true" /> : <WatchedVideo
         key={`${slug}/${partSlug}/${user?.id ?? 'anon'}`}
         course={slug}
         part={partSlug}
@@ -132,7 +134,7 @@ export function PartPage() {
           if (r.watched || r.completed) refresh()
         }}
         onPlay={!signedIn && data.is_preview ? () => track('preview_start', { course: slug, part: partSlug }) : undefined}
-      />
+      />}
       {!signedIn && data.is_preview && (
         <p className="free-banner small"><Icon name="sparkle" size={14} /> You are watching a free preview. No account needed.</p>
       )}
